@@ -74,3 +74,23 @@ test('radioSpoken reads numbers the radio way', async () => {
   assert.equal(radioSpoken('CONTACT 126.100', 'en'), 'CONTACT one two six decimal one zero zero');
   assert.equal(radioSpoken('OKABC, QNH 1009', 'en'), 'oscar kilo alfa bravo charlie, QNH one zero zero niner');
 });
+
+test('importing an old or partial backup fills in defaults', () => {
+  store.importJSON('{"settings":{"theme":"light"}}');
+  assert.equal(store.settings().aircraft, 'B23');
+  assert.equal(store.settings().theme, 'light');
+  assert.equal(store.cardState('x').box, 0);
+  assert.throws(() => store.importJSON('[1,2]'));
+});
+
+test('ps28wb reproduces the POH 6.6 example', async () => {
+  const { ps28wb } = await import('../js/modules/planning.js');
+  const r = ps28wb({ emptyKg: 387, emptyArmMm: 432.4, pilot: 85, pax: 65, bagRear: 10, bagWing: 10, fuelL: 43 / 0.72 });
+  assert.ok(Math.abs(r.tot - 600) < 0.01);
+  assert.ok(Math.abs(r.cgMm - 498.6) < 0.1, String(r.cgMm));
+  assert.ok(Math.abs(r.cg - 33.2) < 0.05);
+  assert.ok(Math.abs(r.zfCgMm - 523.2) < 0.1, String(r.zfCgMm));
+  assert.equal(r.issues.length, 0);
+  const aft = ps28wb({ emptyKg: 387, emptyArmMm: 432.4, pilot: 85, pax: 65, bagRear: 18, bagWing: 10, fuelL: 20 });
+  assert.ok(aft.issues.some((x) => x.includes('bez paliva')), aft.issues.join());
+});

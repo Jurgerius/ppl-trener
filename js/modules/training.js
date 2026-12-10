@@ -28,6 +28,10 @@ function decks() {
   ];
 }
 
+export function newCount() {
+  return allItems().filter((i) => !cardState(i.id).seen).length;
+}
+
 export function dueCount() {
   const now = Date.now();
   return allItems().filter((i) => cardState(i.id).seen && isDue(i.id, now)).length;

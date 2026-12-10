@@ -1,13 +1,14 @@
 import { h } from '../lib/dom.js';
 import { streak, todayCount, settings } from '../lib/store.js';
-import { dueCount } from './training.js';
+import { dueCount, newCount } from './training.js';
 import { AIRCRAFT } from '../data/aircraft.js';
 
 export async function render(view) {
   const ac = AIRCRAFT[settings().aircraft] || AIRCRAFT.B23;
   const due = dueCount();
+  const fresh = newCount();
   const tiles = [
-    ['#/trenink', '★', 'Dnešní trénink', due ? `${due} položek k opakování` : 'Vše zopakováno, přidej nové', 'emph'],
+    ['#/trenink', '★', 'Dnešní trénink', due ? `${due} k opakování` : fresh ? `Začni: ${fresh} nových otázek a kartiček` : 'Vše zopakováno 👌', 'emph'],
     ['#/navrat', '🧭', 'Návrat do vzduchu', 'Plán po pauze, strach, chair flying'],
     ['#/mise', '🎬', 'Mise', 'Celé lety: rozhodnutí, rádio, checklisty'],
     ['#/priprava', '🗺️', 'Předletová příprava', 'Počasí, NOTAM, palivo, hmotnost'],

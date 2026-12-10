@@ -4,14 +4,22 @@ const KEY = 'ppl-trener-v1';
 export const INTERVALS = [0, 1, 3, 7, 16, 35];
 const DAY = 86400000;
 
+const DEFAULTS = { lang: 'cs', aircraft: 'B23', tts: true, theme: 'dark' };
+
+// Fill in anything missing, so data saved by an older version (or a backup) still works.
+function normalize(s) {
+  const o = s && typeof s === 'object' && !Array.isArray(s) ? s : {};
+  for (const k of ['cards', 'done']) if (!o[k] || typeof o[k] !== 'object') o[k] = {};
+  if (!Array.isArray(o.log)) o.log = [];
+  o.settings = { ...DEFAULTS, ...(o.settings || {}) };
+  if (!['B23', 'PS28'].includes(o.settings.aircraft)) o.settings.aircraft = 'B23';
+  return o;
+}
+
 function load() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
+  try { return normalize(JSON.parse(localStorage.getItem(KEY))); } catch { return normalize({}); }
 }
 let state = load();
-state.cards ??= {};
-state.log ??= [];
-state.settings ??= { lang: 'cs', aircraft: 'B23', tts: true, theme: 'dark' };
-state.done ??= {};
 
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage full or disabled: progress is not kept */ }
@@ -74,5 +82,5 @@ export function markDone(key) { state.done[key] = Date.now(); save(); }
 export function doneAt(key) { return state.done[key] || 0; }
 
 export function exportJSON() { return JSON.stringify(state); }
-export function importJSON(text) { const s = JSON.parse(text); if (typeof s !== 'object' || !s) throw new Error('bad'); state = s; save(); }
+export function importJSON(text) { const s = JSON.parse(text); if (typeof s !== 'object' || !s || Array.isArray(s)) throw new Error('bad'); state = normalize(s); save(); }
 export function resetAll() { state = { cards: {}, log: [], settings: state.settings, done: {} }; save(); }

@@ -55,7 +55,7 @@ export async function render(view) {
       return el;
     })]),
     h('h2', {}, 'Kalkulačka paliva'), fuelCalc(),
-    ac === 'B23' ? [h('h2', {}, 'Hmotnost a vyvážení – B23'), wbCalc()] : h('p', { class: 'muted' }, 'Kalkulačka hmotnosti a vyvážení je zatím pro B23 (v nastavení přepni letadlo).'),
+    ac === 'B23' ? [h('h2', {}, 'Hmotnost a vyvážení – B23'), wbCalc()] : [h('h2', {}, 'Hmotnost a vyvážení – PS-28'), ps28Calc()],
     sourceLine([EXTRA_SRC.NCO, SRC_B23, { t: 'ŘLP ČR VFR Příručka ENR 5.1 (letový plán)', url: 'https://aim.rlp.cz/vfrmanual/actual/enr_5_cz.html' }, { t: 'FAA PHAK kap. 2 (IMSAFE, PAVE)', url: 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf' }]),
   );
 }
@@ -111,6 +111,50 @@ export function b23wb({ emptyKg, emptyArm, crew, bagSeat, bagWing, fuelL }) {
     if (c > aftLimit(m)) issues.push(`těžiště (${lab}) ${c.toFixed(1)} % je za zadní mezí ${aftLimit(m).toFixed(1)} %`);
   }
   return { tot, cg, zw, zwCg, fuelKg, issues };
+}
+
+// PS-28 POH 6.3–6.6: datum = wing leading edge (rib 4), arms in mm: occupants 700, baggage compartment 1310,
+// wing lockers 600, fuel 180; MAC 1500 mm, CG % = arm / 1500 * 100. Operating CG range 28–35 % MAC (420–525 mm)
+// at every mass. MTOW 600 kg, fuel max 82 kg, baggage 18 kg, wing lockers 10 kg each, 55–115 kg per seat.
+export function ps28wb({ emptyKg, emptyArmMm, pilot, pax, bagRear, bagWing, fuelL }) {
+  const fuelKg = fuelL * 0.72;
+  const zf = [[emptyKg, emptyArmMm], [pilot, 700], [pax, 700], [bagRear, 1310], [bagWing, 600]];
+  const zfm = zf.reduce((s, [m]) => s + m, 0), zfM = zf.reduce((s, [m, a]) => s + m * a, 0);
+  const tot = zfm + fuelKg, totM = zfM + fuelKg * 180;
+  const cgMm = totM / tot, zfCgMm = zfM / zfm;
+  const pct = (x) => (x / 1500) * 100;
+  const issues = [];
+  if (tot > 600) issues.push(`hmotnost ${tot.toFixed(0)} kg > MTOW 600 kg`);
+  if (fuelKg > 82.1) issues.push('palivo nad 114 l (82 kg)');
+  if (bagRear > 18) issues.push('zavazadlový prostor > 18 kg');
+  if (bagWing > 20) issues.push('křídelní schránky > 2 × 10 kg');
+  if (pilot < 55) issues.push('pilot pod minimální hmotností osádky 55 kg');
+  if (pilot > 115 || pax > 115) issues.push('víc než 115 kg na sedadle');
+  for (const [lab, c] of [['vzletová', cgMm], ['bez paliva', zfCgMm]]) {
+    if (c < 420) issues.push(`těžiště (${lab}) ${pct(c).toFixed(1)} % je před přední mezí 28 %`);
+    if (c > 525) issues.push(`těžiště (${lab}) ${pct(c).toFixed(1)} % je za zadní mezí 35 %`);
+  }
+  return { tot, fuelKg, cgMm, cg: pct(cgMm), zfm, zfCgMm, zfCg: pct(zfCgMm), issues };
+}
+
+function ps28Calc() {
+  const ek = num('Prázdná hmotnost (vážní protokol)', 387, 'kg');
+  const ea = num('Rameno těžiště prázdného letadla', 432.4, 'mm');
+  const pi = num('Pilot', 85, 'kg');
+  const pa = num('Cestující', 65, 'kg');
+  const br = num('Zavazadlový prostor (max 18)', 10, 'kg');
+  const bw = num('Křídelní schránky celkem (max 2 × 10)', 10, 'kg');
+  const fl = num('Palivo (max 114)', 60, 'l');
+  const out = h('div', { class: 'explain' });
+  const calc = () => {
+    const r = ps28wb({ emptyKg: ek.get(), emptyArmMm: ea.get(), pilot: pi.get(), pax: pa.get(), bagRear: br.get(), bagWing: bw.get(), fuelL: fl.get() });
+    out.className = `explain ${r.issues.length ? 'bad' : 'ok'}`;
+    out.innerHTML = `Vzletová hmotnost <b>${r.tot.toFixed(0)} kg</b>, těžiště <b>${r.cgMm.toFixed(0)} mm = ${r.cg.toFixed(1)} % SAT</b> · bez paliva ${r.zfm.toFixed(0)} kg / ${r.zfCg.toFixed(1)} %<br>${r.issues.length ? '⚠ ' + r.issues.join('; ') : 'V mezích podle POH 6.3–6.5.'}`;
+  };
+  const box = h('div', { class: 'card', onchange: calc }, h('p', { class: 'muted' }, 'Výchozí hodnoty jsou příklad z POH 6.6 (vyjde 600 kg a 33,2 %; bez paliva 34,9 % – těsně u zadní meze). Prázdnou hmotnost a rameno vezmi z vážního protokolu konkrétního letadla (POH sekce 9, doplněk 02). Ramena: sedadla 700 mm, zavazadla 1310 mm, křídelní schránky 600 mm, palivo 180 mm od náběžné hrany křídla; 0,72 kg/l.'), ek, ea, pi, pa, br, bw, fl, out,
+    h('p', { class: 'muted', style: { fontSize: '.8rem' } }, 'POH 6.6: kontroluj i stav bez paliva – to je nejzadnější těžiště.'));
+  calc();
+  return box;
 }
 
 function wbCalc() {

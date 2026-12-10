@@ -185,6 +185,7 @@ const PS28 = [
     { c: 'Řízení', r: 'VOLNÉ A SPRÁVNÉ VÝCHYLKY' },
     { c: 'Překryt kabiny', r: 'ČISTÝ, ZAVŘENÝ, ZAMČENÝ', k: true },
     { c: 'Pásy', r: 'ZAPNUTY' },
+    { c: 'Pojistka padáku BRS (je-li instalován)', r: 'VYJMOUT', why: 'POH dodatek 4: pojistka se před spuštěním motoru vyjímá a po vypnutí motoru vrací.' },
     { c: 'Brzdy', r: 'PLNĚ ZABRŽDĚNY' },
     { c: 'Parkovací brzda', r: 'POUŽÍT' },
   ] },
@@ -266,11 +267,12 @@ const PS28 = [
     { c: 'Klapky', r: 'ZATÁHNOUT (0°)' },
     { c: 'Plyn', r: 'otáčky pro pojíždění' },
     { c: 'Vyvážení', r: 'NEUTRÁL' },
-    { c: 'Před vypnutím', r: 'plyn VOLNOBĚH, přístroje v mezích (chladit 2100–2300 ot. dle potřeby)' },
+    { c: 'Před vypnutím', r: 'plyn VOLNOBĚH, přístroje v mezích (chladit 2000–2200 ot. dle potřeby)' },
     { c: 'Zapalování', r: 'OFF', k: true },
     { c: 'Vypínače', r: 'OFF' },
     { c: 'MASTER BAT & GEN', r: 'OFF' },
     { c: 'Palivový kohout', r: 'OFF' },
+    { c: 'Pojistka padáku BRS (je-li instalován)', r: 'VLOŽIT po vypnutí motoru' },
   ] },
 ];
 

@@ -124,6 +124,22 @@ const PS28 = [
     mem: ['NEZAVÍRAT překryt!', 'Pokračovat ve vzletu', 'Stoupat na bezpečnou výšku 62 KIAS', 'Normální okruh max. 75 KIAS, bez skluzů', 'Přistát, pak zavřít a zamknout'] },
   { id: 'ps28-rizeni', cat: 'Řízení', sev: 'red', title: 'Ztráta řízení / táhla plynu', ref: 'POH 3.24–3.25', src: SRC_PS28,
     steps: ['Selhání příčného řízení: náklon trimem křidélek a směrovkou, max. 15° náklonu, klapky nevysouvat', 'Selhání podélného řízení: trim výškovky a plyn, bez prudkých manévrů, delší dráha, klapky nevysouvat', 'Nelze nastavit výkon (táhlo plynu): zapalování OFF, 60 KIAS, nouzové přistání 3.9'] },
+  { id: 'ps28-vysoky-tlak-oleje', cat: 'Motor', sev: 'amber', title: 'Vysoký tlak oleje', ref: 'POH 3.8', src: SRC_PS28,
+    steps: ['Plyn – snížit na minimum pro let', 'Tlak oleje – sledovat', 'Přistát co nejdříve to bude možné'] },
+  { id: 'ps28-nouzove-klesani', cat: 'Řízení', sev: 'amber', title: 'Nouzové klesání', ref: 'POH 3.14', src: SRC_PS28,
+    steps: ['Rychlost – max. VNE 138 KIAS (VNO 108, v turbulenci max. VA 88 KIAS)', 'Otáčky – nepřekročit 5800 ot./min'] },
+  { id: 'ps28-prepeti', cat: 'Elektrika', sev: 'amber', title: 'Přepětí (nad 14,6 V)', ref: 'POH 3.16', src: SRC_PS28,
+    steps: ['Otáčky – snížit na minimum použitelné pro let', 'Trvá-li indikace: MASTER GEN – OFF', 'Veškerá nepotřebná elektrická zařízení – OFF', 'Voltmetr – sledovat napětí baterie'] },
+  { id: 'ps28-vibrace', cat: 'Motor', sev: 'amber', title: 'Vibrace motoru', ref: 'POH 3.20', src: SRC_PS28,
+    steps: ['Nastavit otáčky, při kterých jsou vibrace nejmenší', 'Přistát na nejbližším letišti nebo preventivní přistání (3.10)'] },
+  { id: 'ps28-pneu', cat: 'Přistání', sev: 'amber', title: 'Prasklá pneumatika / poškozený podvozek', ref: 'POH 3.21–3.22', src: SRC_PS28,
+    steps: ['Prasklá pneumatika: poškozené kolo držet křidélky co nejdéle nad zemí, směr na dojezdu udržet směrovkou', 'Poškozený hlavní podvozek: dosednout co nejmenší rychlostí, udržet směr', 'Poškozené příďové kolo: dosednout co nejmenší rychlostí a výškovkou držet příďové kolo co nejdéle nad zemí'] },
+  { id: 'ps28-pristroje', cat: 'Elektrika', sev: 'amber', title: 'Ztráta primárních přístrojů (EFIS / EMS)', ref: 'POH 3.23', src: SRC_PS28,
+    steps: ['EFIS: jistič EFIS – ON, vypínač AVIONICS – ON', 'Létat podle záložního rychloměru, výškoměru, kompasu a GPS', 'Přistát co nejdříve to bude praktické', 'EMS: jistič EMS – ON, vypínač EMS – ON, přistát co nejdříve to bude praktické'],
+    notes: ['GPS ukazuje jen traťovou rychlost – počítej s větrem u země!'] },
+  { id: 'ps28-brs', cat: 'Řízení', sev: 'red', title: 'Záchranný padák BRS (je-li instalován)', ref: 'POH dopl. 4, 3.28', src: SRC_PS28,
+    mem: ['Zapalování – OFF', 'Palivový kohout – OFF', 'MASTER BAT & GEN – OFF', 'Kryt rukojeti – sejmout', 'Rukojeť – zatáhnout silně a plynule', 'Pásy – utáhnout', 'Poloha těla pro nouzové přistání'],
+    notes: ['Jen v krajní nouzi: letadlo neovladatelné nebo nouzové přistání do extrémně nepřístupného terénu nelze odvrátit. Je-li letadlo ovladatelné a schopné doletět k bezpečnému přistání, BRS NEPOUŽÍVAT.', 'Schváleno do 612 kg a max. 120 kt. Aktivuj včas – ne až v extrémní poloze nebo nízko nad zemí.', 'Před spuštěním motoru vyjmout pojistku BRS, po vypnutí ji vrátit (dopl. 4).'] },
 ];
 
 // Procedures that do not depend on the aircraft type.
