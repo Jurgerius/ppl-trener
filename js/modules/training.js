@@ -51,6 +51,7 @@ export async function renderHub(view) {
         h('p', {}, due ? `${due} k opakování + nové položky ze všech oblastí` : 'Mix nových položek ze všech oblastí')))),
     h('div', { class: 'section-title' }, 'Interaktivní'),
     h('div', { class: 'grid' },
+      tile('#/mise', '🎬', 'Mise', 'Celý let jako příběh: rozhodnutí, rádio, checklisty'),
       tile('#/okruh', '⟲', 'Okruh LKLN', 'Animace: co dělat a říkat v každé fázi'),
       tile('#/nouzove-pristani', '🌾', 'Nouzové přistání', 'Simulace klouzání a výběru plochy'),
       tile('#/metar', '☁', 'METAR / TAF', 'Dekódování a go/no-go'),

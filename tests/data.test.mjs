@@ -85,3 +85,35 @@ test('service worker caches every app file', async () => {
   const root = new URL('..', import.meta.url).pathname;
   for (const f of appFiles(root)) assert.ok(sw.includes(`'./${f}'`), `sw.js misses ${f}; run node tools/sw-files.mjs`);
 });
+
+test('no Cyrillic look-alike letters in the sources', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { appFiles } = await import('../tools/sw-files.mjs');
+  const root = new URL('..', import.meta.url).pathname;
+  for (const f of appFiles(root).filter((x) => /\.(js|css|html)$/.test(x))) {
+    const m = readFileSync(root + f, 'utf8').match(/.{0,20}[Ѐ-ӿ].{0,20}/);
+    assert.equal(m, null, `${f}: ${m}`);
+  }
+});
+
+test('missions: valid steps, answers, checklist references and radio calls', async () => {
+  const { MISSIONS } = await import('../js/data/missions.js');
+  const ids = new Set(Object.values(CHECKLISTS).flat().map((c) => c.id));
+  unique(MISSIONS.map((m) => m.id), 'mission');
+  for (const m of MISSIONS) {
+    for (const [i, st] of m.steps.entries()) {
+      const where = `${m.id}#${i}`;
+      assert.ok(['info', 'atc', 'mc', 'radio', 'order'].includes(st.t), `${where}: unknown type ${st.t}`);
+      if (st.t === 'mc') {
+        assert.ok(st.a >= 0 && st.a < st.opts.length, `${where}: bad answer index`);
+        assert.ok(st.ex && hasSrc(st.src), `${where}: needs explanation and source`);
+      }
+      if (st.t === 'radio') {
+        assert.ok(st.say && st.alts.every((a) => a.t && a.why && a.t !== st.say), `${where}: radio options`);
+        assert.ok(hasSrc(st.src), `${where}: radio needs source`);
+      }
+      if (st.t === 'order') assert.ok(st.items?.length || ids.has(st.cl), `${where}: unknown checklist ${st.cl}`);
+      if (st.t === 'atc') assert.ok(['cs', 'en'].includes(st.lang), `${where}: atc language`);
+    }
+  }
+});

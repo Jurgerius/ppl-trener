@@ -9,11 +9,13 @@ export async function render(view) {
   const tiles = [
     ['#/trenink', '★', 'Dnešní trénink', due ? `${due} položek k opakování` : 'Vše zopakováno, přidej nové', 'emph'],
     ['#/navrat', '🧭', 'Návrat do vzduchu', 'Plán po pauze, strach, chair flying'],
+    ['#/mise', '🎬', 'Mise', 'Celé lety: rozhodnutí, rádio, checklisty'],
     ['#/priprava', '🗺️', 'Předletová příprava', 'Počasí, NOTAM, palivo, hmotnost'],
     ['#/obchuzka', '🔍', 'Obchůzka letadla', 'Interaktivní walk-around'],
     ['#/checklisty', '☑', 'Checklisty', `${ac.name}: od startu po odstavení`],
     ['#/okruh', '⟲', 'Okruh LKLN', 'Animovaný okruh: úkony a hlášení'],
     ['#/radio', '📻', 'Rádio', 'LKLN, řízená letiště, FIS — CZ i EN'],
+    ['#/vary', '🗼', 'Vary VĚŽ', 'Nekonečný trenažér řízeného letiště'],
     ['#/nouze', '⚠', 'Nouzové postupy', 'Paměťové úkony a drily', 'danger'],
     ['#/nouzove-pristani', '🌾', 'Nouzové přistání', 'Výběr plochy, klouzání, high/low key'],
     ['#/metar', '☁', 'METAR / TAF', 'Dekódování a rozhodnutí go / no-go'],

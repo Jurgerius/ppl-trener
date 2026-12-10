@@ -34,4 +34,10 @@ export const SCENES = {
   imc: { text: 'Pod tebou se zavřely mraky a před tebou je šedo. Horizont mizí.', i: { ias: 105, alt: 2800 }, bad: [] },
   pad: { text: 'Na finále jsi moc pomalu, zatáčíš a ozve se varování pádu, letadlo se třese.', i: { ias: 48, alt: 1500 }, bad: ['ias'] },
   spirala: { text: 'Po ztrátě orientace: rychlost roste k VNO, náklon 60°, výška rychle klesá.', i: { ias: 140, alt: 2600 }, bad: ['ias', 'alt'] },
+  'b23-klouzani': { text: 'Motor ve 3000 ft nad terénem náhle utichl a restart nepomohl. Musíš klouzat.', i: { rpm: 0, ias: 95, alt: 3000 }, bad: ['rpm'] },
+  'b23-autopilot': { text: 'Při zapnutém autopilotu letadlo samo začne zatáčet a klopit nos dolů.', i: { ias: 115, alt: 4000 }, bad: [] },
+  'b23-sbernice': { text: 'Všechny displeje a rádio najednou zhasly, napětí nelze odečíst.', i: { volt: 0 }, bad: ['volt'] },
+  'b23-pristroje': { text: 'Oba displeje Garmin ukazují červené křížky, EFIS funguje.', i: { ias: 105, alt: 3500 }, bad: [] },
+  'b23-otacky': { text: 'Otáčky samy kolísají mezi 4900 a 5600 a vrtule vibruje.', i: { rpm: 5600, ias: 110 }, bad: ['rpm'] },
+  'b23-egt': { text: 'Při stoupání naskočí varování EGT HIGH.', i: { rpm: 5500, ias: 75, alt: 3000 }, bad: [] },
 };
