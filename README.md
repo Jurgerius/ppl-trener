@@ -1,2 +1,38 @@
-# ppl-trener
-Interaktivní trenažér praxe PPL(A) – Bristell B23 / Cruiser PS28, LKLN
+# PPL trenér
+
+Interaktivní webová aplikace na opakování **praxe PPL(A)** po delší pauze. Letadla: **Bristell B23** (hlavní) a **Cruiser PS-28**. Domovské letiště **LKLN Plzeň/Líně**, rádio česky i anglicky, hodně cvičení pro **řízená letiště** (LKKV, LKPR).
+
+Funguje v mobilu i v počítači, jde nainstalovat jako aplikace a po prvním načtení běží i offline. Bez účtu a bez serveru: postup se ukládá jen v prohlížeči.
+
+## Co v ní je
+
+| Oddíl | Obsah |
+|---|---|
+| **Checklisty** | 17 checklistů B23 a 9 checklistů PS-28 podle letových příruček. Režimy: projít, zpaměti, seřadit. Obchůzka letadla na nákresu, předletová příprava, rychlosti s animovaným rychloměrem, hmotnost a vyvážení B23. |
+| **Rádio** | 14 scénářů: LKLN RADIO, FIS, LKKV TWR (česky i anglicky), průlet CTR Vary, LKPR (Ruzyně RADAR → TWR), MAYDAY, PAN PAN. Režimy: výběr, skládání z bloků, psaní, mluvení mikrofonem. Hlas věže přes syntézu řeči. Dril na zpětné čtení a frazeologie CZ/EN. |
+| **Okruh** | Animovaný okruh LKLN (RWY 24/06): letadlo letí a na klíčových místech se ptá, co uděláš a co řekneš. |
+| **Nouze** | Všechny nouzové postupy B23 (AFM kap. 3) a PS-28 (POH kap. 3) a obecné postupy. Časovaný dril „co uděláš jako první“ s přístroji. Nouzové přistání: výběr plochy z letadla. |
+| **Trénink** | Denní mix s opakováním v intervalech (Leitnerův systém), kvízy s vysvětlením a zdrojem, kartičky, METAR, témata (okruh, pády, námraza karburátoru, zkouška), plán návratu k létání a „létání na židli“. |
+
+## Spuštění na GitHub Pages (zdarma)
+
+1. Na GitHubu otevři repozitář **ppl-trener** → **Settings** → dole **Danger Zone** → **Change visibility** → **Public**. GitHub Pages je u soukromých repozitářů zdarma jen s placeným účtem.
+2. **Settings → Pages** → *Build and deployment* → **Source: Deploy from a branch** → **Branch: `main`**, složka **`/ (root)`** → **Save**.
+3. Za 1–2 minuty bude aplikace na `https://jurgerius.github.io/ppl-trener/`.
+
+## Instalace do telefonu
+
+- **iPhone (Safari):** otevři adresu → tlačítko Sdílet → **Přidat na plochu**.
+- **Android (Chrome):** otevři adresu → menu ⋮ → **Instalovat aplikaci** / **Přidat na plochu**.
+
+Mikrofon (rádio „mluvit“) funguje v Chrome a v Safari; při prvním použití povol přístup.
+
+## Zdroje a omezení
+
+Obsah vychází z letových příruček (Bristell B23 AFM ADxC-73-001 rev. B4, PS-28 POH PS-POH-1-1-11), VFR Příručky ŘLP ČR (AIRAC 10. 12. 2026), SERA, Part-NCO, Part-FCL a příruček FAA. Každá otázka a postup uvádí zdroj; celý seznam je v aplikaci v části **Zdroje**.
+
+**Tohle je pomůcka k opakování, ne náhrada výcviku.** Závazná je letová příručka a checklist konkrétního letadla (imatrikulace), aktuální AIP/VFR Příručka, NOTAM a pokyny instruktora. Repliky věží v rádiových scénářích jsou ilustrativní, sestavené z oficiálních frází.
+
+## Pro vývoj
+
+Čisté HTML, CSS a JavaScript (ES moduly), bez sestavování. Lokálně: `python3 -m http.server` a otevřít `http://localhost:8000`. Testy: `npm test` (Node 20+). Po změně souborů zvyš `VERSION` v `sw.js`, aby se offline cache obnovila.
