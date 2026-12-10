@@ -77,3 +77,11 @@ test('topics have blocks and sources', () => {
   unique(TOPICS.map((t) => t.id), 'topic');
   for (const t of TOPICS) { assert.ok(t.blocks.length); assert.ok(hasSrc(t.src), `no source for topic ${t.id}`); }
 });
+
+test('service worker caches every app file', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { appFiles } = await import('../tools/sw-files.mjs');
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  const root = new URL('..', import.meta.url).pathname;
+  for (const f of appFiles(root)) assert.ok(sw.includes(`'./${f}'`), `sw.js misses ${f}; run node tools/sw-files.mjs`);
+});

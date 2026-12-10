@@ -16,7 +16,8 @@ export async function renderList(view) {
   view.append(
     h('p', { class: 'muted' }, 'Mluv nahlas, jako bys držel PTT. Repliky stanic jsou ilustrativní, sestavené z oficiálních frází VFR Příručky ŘLP. Frekvence a body jsou skutečné (AIRAC 10. 12. 2026), ATIS, QNH a kódy jsou smyšlené.'),
     h('div', { class: 'grid' },
-      h('a', { class: 'card emph', href: '#/radio/readback' }, h('div', { class: 'big' }, '🔁'), h('h3', {}, 'Rychlé opakování (readback)'), h('p', {}, 'Co se musí zopakovat a jak')),
+      h('a', { class: 'card emph', href: '#/vary' }, h('div', { class: 'big' }, '🗼'), h('h3', {}, 'Vary VĚŽ – nekonečný trenažér'), h('p', {}, 'Náhodné pokyny řízeného letiště CZ/EN: zpětné čtení i poslech')),
+      h('a', { class: 'card', href: '#/radio/readback' }, h('div', { class: 'big' }, '🔁'), h('h3', {}, 'Rychlé opakování (readback)'), h('p', {}, 'Co se musí zopakovat a jak')),
       h('a', { class: 'card', href: '#/frazeologie' }, h('div', { class: 'big' }, '📖'), h('h3', {}, 'Frazeologie a letiště'), h('p', {}, 'Fráze CZ/EN, čísla, LKLN, LKKV, LKPR, FIS')),
     ),
     Object.entries(groups).map(([place, arr]) => [
@@ -59,7 +60,7 @@ export async function renderOne(view, [id]) {
     if (st.atc) {
       add('atc', station(), st.atc);
       i++;
-      await speak(st.atc, lang);
+      await speak(st.atc, lang, { radio: true });
       return step();
     }
     total++;
@@ -137,14 +138,30 @@ function norm(s) {
   return s.toLowerCase().normalize('NFC').replace(/[.,;:!?–-]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 // Spoken numbers come back from speech recognition as words; accept digits written out too.
-const NUM_WORDS = { nula: '0', jedna: '1', jeden: '1', dva: '2', dvě: '2', tři: '3', čtyři: '4', čtyry: '4', pět: '5', šest: '6', sedm: '7', sedum: '7', osm: '8', osum: '8', devět: '9', zero: '0', one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', niner: '9' };
-function digitsJoined(s) { return norm(s).split(' ').map((w) => NUM_WORDS[w] ?? w).join(' ').replace(/(\d) (?=\d)/g, '$1'); }
+const NUM_WORDS = { nula: '0', jedna: '1', jeden: '1', dva: '2', dvě: '2', tři: '3', čtyři: '4', čtyry: '4', pět: '5', šest: '6', sedm: '7', sedum: '7', osm: '8', osum: '8', devět: '9', zero: '0', one: '1', tree: '3', fife: '5', niner: '9', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9' };
+const DROP = new Set(['celá', 'cela', 'decimal', 'desetinná', 'čárka']);
+const LETTERS = { alfa: 'a', alpha: 'a', bravo: 'b', charlie: 'c', delta: 'd', echo: 'e', foxtrot: 'f', golf: 'g', hotel: 'h', india: 'i', juliett: 'j', juliet: 'j', kilo: 'k', lima: 'l', mike: 'm', november: 'n', oscar: 'o', oskar: 'o', papa: 'p', quebec: 'q', romeo: 'r', sierra: 's', tango: 't', uniform: 'u', victor: 'v', whiskey: 'w', whisky: 'w', 'x-ray': 'x', yankee: 'y', zulu: 'z' };
+// Words to digits, joined into numbers; a spelled callsign ("oscar kilo alfa bravo charlie") to "okabc".
+function digitsJoined(s) {
+  const w = norm(s).split(' ').filter((x) => !DROP.has(x)).map((x) => NUM_WORDS[x] ?? x).join(' ').replace(/(\d) (?=\d)/g, '$1');
+  const words = w.split(' ');
+  const out = [];
+  for (let i = 0; i < words.length; i++) {
+    let j = i, run = '';
+    while (j < words.length && LETTERS[words[j]]) run += LETTERS[words[j++]];
+    if (run.length >= 3) { out.push(run); i = j - 1; } else out.push(words[i]);
+  }
+  return out.join(' ');
+}
 
+// must: list of required items; an item may be an array of accepted alternatives.
 export function checkFree(input, must) {
   const a = norm(input), b = digitsJoined(input);
-  const missing = must.filter((k) => !a.includes(norm(k)) && !b.includes(norm(k).replace(/ /g, '')) && !b.includes(norm(k)));
+  const hit = (k) => a.includes(norm(k)) || b.includes(norm(k).replace(/ /g, '')) || b.includes(norm(k));
+  const missing = must.filter((k) => !(Array.isArray(k) ? k : [k]).some(hit)).map((k) => (Array.isArray(k) ? k.join(' / ') : k));
   return { ok: missing.length === 0, missing };
 }
+
 
 function typeUI(t, lang, done) {
   const ta = h('textarea', { rows: 3, placeholder: lang === 'en' ? 'Type what you would say…' : 'Napiš, co bys řekl…' });
@@ -179,7 +196,7 @@ function readbackDrill(view) {
     const it = items[i];
     const id = 'rb:' + READBACK_DRILL.indexOf(it);
     box.append(h('div', { class: 'msg atc', style: { maxWidth: '100%' } }, h('span', { class: 'who' }, 'Řízení'), it.q));
-    speak(it.q, /[ěščřžýáíéůú]/i.test(it.q) ? 'cs' : 'en');
+    speak(it.q, /[ěščřžýáíéůú]/i.test(it.q) ? 'cs' : 'en', { radio: true });
     const opts = h('div', { class: 'opts' });
     shuffle([it.ok, ...it.bad]).forEach((o) => opts.append(h('button', { class: 'opt mono', onclick: (e) => {
       if (opts.dataset.done) return;

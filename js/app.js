@@ -11,6 +11,7 @@ const routes = [
   { re: /^\/rychlosti$/, tab: 'checklisty', title: 'Rychlosti a limity', load: () => import('./modules/speeds.js'), back: '#/checklisty' },
   { re: /^\/radio$/, tab: 'radio', title: 'Radiotelefonie', load: () => import('./modules/radio.js'), fn: 'renderList' },
   { re: /^\/radio\/([\w-]+)$/, tab: 'radio', title: 'Rádio', load: () => import('./modules/radio.js'), fn: 'renderOne', back: '#/radio' },
+  { re: /^\/vary$/, tab: 'radio', title: 'Vary VĚŽ – trenažér', load: () => import('./modules/atcgen.js'), back: '#/radio' },
   { re: /^\/frazeologie$/, tab: 'radio', title: 'Frazeologie', load: () => import('./modules/phrasebook.js'), back: '#/radio' },
   { re: /^\/okruh$/, tab: 'trenink', title: 'Okruh LKLN', load: () => import('./modules/circuit.js'), back: '#/trenink' },
   { re: /^\/nouze$/, tab: 'nouze', title: 'Nouzové postupy', load: () => import('./modules/emergency.js'), fn: 'renderList' },

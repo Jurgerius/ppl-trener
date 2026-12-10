@@ -132,7 +132,7 @@ function run(box, ac, rwy, setRaf) {
         grade(`okruh:${ac}:${k}`, ok);
         e.currentTarget.classList.add(ok ? 'right' : 'wrong');
         [...e.currentTarget.parentElement.children].forEach((c) => { if (c.textContent === s.ok) c.classList.add('right'); });
-        if (s.radio) speak(s.ok, 'cs');
+        if (s.radio) speak(s.ok, 'cs', { radio: true });
         ex.append(h('div', { class: `explain ${ok ? 'ok' : 'bad'}`, html: md(s.ex) }), h('div', { class: 'btn-row' }, h('button', { class: 'btn primary', onclick: () => { card.innerHTML = ''; paused = false; last = performance.now(); after(); } }, 'Pokračovat ✈')));
       } }, o.t))), ex));
   };

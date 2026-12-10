@@ -58,7 +58,7 @@ export async function render(view) {
     h('p', { class: 'muted' }, 'Označení VĚŽ/TOWER se nesmí použít pro stanici AFIS ani RADIO.'),
     h('h2', {}, 'Fráze'),
     h('table', { class: 't' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'Česky'), h('th', {}, 'English')),
-      PHRASES.map(([k, cz, en]) => h('tr', {}, h('th', {}, k), h('td', { class: 'mono', onclick: () => speak(cz, 'cs') }, cz), h('td', { class: 'mono', onclick: () => speak(en, 'en') }, en)))),
+      PHRASES.map(([k, cz, en]) => h('tr', {}, h('th', {}, k), h('td', { class: 'mono', onclick: () => speak(cz, 'cs', { radio: true }) }, cz), h('td', { class: 'mono', onclick: () => speak(en, 'en', { radio: true }) }, en)))),
     h('p', { class: 'muted' }, 'Klepnutím na frázi si ji necháš přečíst. Běžně používané „SPLNÍM“ (WILCO) a „OPAKUJTE“ (SAY AGAIN) nejsou v citovaném textu VFR Příručky; závazná je ÚCL „L – Frazeologie“.'),
     h('h2', {}, 'Odpovídač'),
     h('table', { class: 't' }, [

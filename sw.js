@@ -19,6 +19,7 @@ const FILES = [
   './js/lib/dom.js',
   './js/lib/speech.js',
   './js/lib/store.js',
+  './js/modules/atcgen.js',
   './js/modules/checklists.js',
   './js/modules/circuit.js',
   './js/modules/comeback.js',

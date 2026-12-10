@@ -59,3 +59,18 @@ test('Leitner grading: right answers climb boxes, a wrong one resets', () => {
   store.grade('t1', false, now);
   assert.equal(store.cardState('t1').box, 0);
 });
+
+test('checkFree understands spoken callsign, decimals and alternatives', () => {
+  assert.ok(checkFree('Praha Information jedna dva šest celá jedna nula nula, oscar kilo alfa bravo charlie', ['praha information', '126.100', 'okabc']).ok);
+  assert.ok(checkFree('Praha Information one two six decimal one zero zero OKABC', ['126.100', 'okabc']).ok);
+  assert.ok(checkFree('provoz negativ kontakt, OKABC', [['vidím', 'negativ'], 'okabc']).ok);
+  assert.deepEqual(checkFree('OKABC', [['vidím', 'negativ']]).missing, ['vidím / negativ']);
+});
+
+test('radioSpoken reads numbers the radio way', async () => {
+  const { radioSpoken } = await import('../js/lib/speech.js');
+  assert.equal(radioSpoken('SQUAWK 4521', 'cs'), 'SQUAWK čtyry pět dva jedna');
+  assert.equal(radioSpoken('NEJVÝŠE 3500 STOP', 'cs'), 'NEJVÝŠE tři tisíce pět set STOP');
+  assert.equal(radioSpoken('CONTACT 126.100', 'en'), 'CONTACT one two six decimal one zero zero');
+  assert.equal(radioSpoken('OKABC, QNH 1009', 'en'), 'oscar kilo alfa bravo charlie, QNH one zero zero niner');
+});
