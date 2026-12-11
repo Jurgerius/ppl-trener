@@ -8,7 +8,7 @@ Funguje v mobilu i v počítači, jde nainstalovat jako aplikace a po prvním na
 
 | Oddíl | Obsah |
 |---|---|
-| **Za kniplem** | 23 praktických lekcí: pojíždění ve větru, motorová zkouška, okruh LKLN úsek po úseku, přílet a odlet, vzlet a prvních 60 s, finále a energie, podrovnání a chyby, boční vítr, průlet, krátká a měkká plocha, poloha a výkon, zatáčky, pády, simulovaná porucha motoru, preventivní přistání, navigace, rychlé počty, řízené letiště LKKV, rozdíly PS-28 proti B23, první let s instruktorem a kritéria zkoušky. Každá lekce má čísla z AFM, tipy, typické chyby a kvíz. |
+| **Za kniplem** | 22 praktických lekcí: pojíždění ve větru, motorová zkouška, okruh LKLN úsek po úseku, přílet a odlet, vzlet a prvních 60 s, finále a energie, podrovnání a chyby, boční vítr, průlet, krátká a měkká plocha, poloha a výkon, zatáčky, pády, simulovaná porucha motoru, preventivní přistání, navigace, rychlé počty, řízené letiště LKKV, rozdíly PS-28 proti B23, první let s instruktorem a kritéria zkoušky. Každá lekce má čísla z AFM, tipy, typické chyby a kvíz. |
 | **Interaktivní ukázky** | 13 widgetů: kormidla při pojíždění, zkouška zapalování, mapa okruhu, boční vítr, matice energie na finále, pohled z kabiny s PAPI, profil podrovnání, výkon podle fáze, náklon a násobek, dosah klouzání, trojúhelník rychlostí, pravidlo 1 : 60, hustotní výška. |
 | **Teorie a zkušební test** | Všech 9 předmětů PPL(A) – otázky se zdrojem a tahák ke každému. Zkušební test po předmětech nebo mix (hranice 75 %, rozbor odpovědí). Rozhodovací situace „Co teď?“. |
 | **Chair flying** | Hlasem vedený let nanečisto: okruh LKLN v B23, porucha motoru po vzletu, přílet do Karlových Varů. |
