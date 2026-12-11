@@ -13,6 +13,12 @@ const LKLN = { t: 'VFR Příručka – LKLN', url: 'https://aim.rlp.cz/vfrmanual
 const LKKV = { t: 'VFR Příručka – LKKV', url: 'https://aim.rlp.cz/vfrmanual/actual/lkkv_text_cz.html' };
 const SERA = { t: 'SERA (EU) 923/2012', url: 'https://www.easa.europa.eu/en/downloads/136676/en' };
 
+const VFR_ENR1 = { t: 'VFR Příručka ČR, VFR-ENR-1 (prostory, AUP/UUP)', url: 'https://aim.rlp.cz/vfrmanual/actual/enr_1_en.html' };
+const VFR_ENR2 = { t: 'VFR Příručka ČR, VFR-ENR-2 (pravidla VFR, meteo podmínky)', url: 'https://aim.rlp.cz/vfrmanual/actual/enr_2_en.html' };
+const VFR_ENR5 = { t: 'VFR Příručka ČR, VFR-ENR-5 (letový plán)', url: 'https://aim.rlp.cz/vfrmanual/actual/enr_5_en.html' };
+const VFR_GEN7 = { t: 'VFR Příručka ČR, VFR-GEN-7 (meteorologie)', url: 'https://aim.rlp.cz/vfrmanual/actual/gen_7_en.html' };
+const VFR_GEN8 = { t: 'VFR Příručka ČR, VFR-GEN-8 (NOTAM, PIB)', url: 'https://aim.rlp.cz/vfrmanual/actual/gen_8_en.html' };
+
 export const LESSON_GROUPS = [
   { id: 'zem', title: 'Na zemi' },
   { id: 'okruh', title: 'Okruh krok za krokem' },
@@ -24,6 +30,68 @@ export const LESSON_GROUPS = [
 
 export const LESSONS = [
   // ───────────────────────── NA ZEMI ─────────────────────────
+  { id: 'priprava-cr', group: 'zem', icon: '🗂', title: 'Předletová příprava v ČR: počasí, NOTAM, prostory, letový plán', mins: 10, src: [VFR_ENR2, VFR_GEN7, VFR_GEN8, VFR_ENR1, VFR_ENR5],
+    blocks: [
+      { p: 'Pravidlo z VFR Příručky (VFR-ENR-2.1.1): **před letem se velitel musí seznámit se všemi dostupnými informacemi** pro zamýšlený let. Pro let mimo okolí letiště to znamená aktuální zprávy a předpovědi počasí, palivo a **náhradní plán, když let nepůjde dokončit**. Po pauze je dobrá příprava polovina klidu v kabině.' },
+      { h: 'Kde to najdeš (oficiálně)', list: [
+        '**ibs.rlp.cz** – IBS ŘLP: self-briefing (meteo, NOTAM/PIB) a podání letového plánu (AIP ENR 1.10).',
+        '**meteo.rlp.cz** a web ČHMÚ – zprávy, předpovědi, výstrahy, mapy významného počasí, větru, teploty, námrazy, radar a družice (VFR-GEN-7.1.2).',
+        '**VOLMET 125,525 MHz** – METAR/SPECI a SIGMET pro FIR Praha i za letu (VFR-GEN-7.1.3).',
+        '**aup.rlp.cz** – AUP/UUP: plánovaná aktivace prostorů (VFR-ENR-1.2.1).',
+        '**FIC Praha** – aktuální stav aktivace TSA/TRA/R spravovaných AMC (VFR-ENR-1.2.2), i za letu na frekvenci informace.'] },
+      { h: '1. Počasí – co přesně číst', list: [
+        '**Celková situace**: fronty, tlakové útvary – co se bude dít během dne, ne jen teď.',
+        '**METAR/TAF** letišť na trati a kolem (LKKV, LKPR, LKVO…) – trend dohlednosti a základny, nárazy.',
+        '**Vítr ve výšce** letu – dráhový čas, palivo, boční složka na přistání.',
+        '**Výstrahy (SIGMET/AIRMET)**, bouřky, námraza, nízká oblačnost, mlhy.',
+        '**Porovnej s osobními minimy** – ne s legálními. Legální minima jsou spodní hranice, ne cíl.'] },
+      { h: 'VMC minima v ČR (VFR-ENR-1.1.1)', num: [
+        ['Prostor C, D, E pod FL100', '5 km, 1500 m vodorovně, 1000 ft svisle od oblaků'],
+        ['Prostor G nad 3000 ft AMSL', '5 km, 1500 m vodorovně, 1000 ft svisle'],
+        ['Prostor G do 3000 ft AMSL', '1500 m, bez oblaků, země na dohled, rychlost max. 140 KIAS (VFR-ENR-2.2.1.2)'],
+        ['Vzlet/přistání v CTR bez zvláštního povolení', 'základna ≥ 1500 ft, dohlednost u země ≥ 5 km (VFR-ENR-2.2.1.3)'],
+        ['Zvláštní let VFR v CTR', 'jen ve dne, bez oblaků, země na dohled, ≥ 1500 m, ≤ 140 KIAS; ATC nepovolí pod 600 ft / 1500 m'],
+        ['Nad oblaky (bez IFR)', 'max. 4/8 oblačnosti, stálá navigace podle země (VFR-ENR-2.2.1.5)']] },
+      { tip: 'Pozor na past: legálních „1500 m bez oblaků“ v prostoru G je pro pilota po pauze **úplně nevhodné**. Nastav si v Go / No-go vlastní minima (třeba 3000 ft a 8 km) a drž se jich.' },
+      { link: ['#/minima', '🚦 Go / No-go: osobní minima, IMSAFE, PAVE'] },
+      { h: '2. NOTAM a PIB', list: [
+        'V ČR série **A/X** (LKPR, LKTB, LKKV, LKMT a tratě ATS) a **B/Y** (ostatní letiště a zbytek). X a Y jsou česky (VFR-GEN-8.1.3.2).',
+        'Vyžádej si **PIB po trati** a **PIB letiště** odletu, cíle a náhradních.',
+        '**Na VFR letištích se na vydání NOTAM nedá spolehnout** – stav dráhy, akce, uzavření ověř přímo u provozovatele (telefon, web aeroklubu).',
+        'Hledej: uzavřené dráhy, nefunkční frekvence, dočasně vyhrazené prostory, letecké dny, výsadky, jeřáby, omezení pro drony v okolí.'] },
+      { h: '3. Prostory – AUP/UUP a TSA/TRA', list: [
+        '**AUP** vychází před 1400 UTC na dalších 24 h (0600–0600 UTC). Změny přináší **UUP** nejméně 1 h předem (VFR-ENR-1.2.1).',
+        'Informace o aktivaci TSA/TRA od stanoviště ATS **platí jen 15 minut** – pak se zeptej znovu, nebo prostor ber jako aktivní (VFR-ENR-1.1.2.5).',
+        'Vstup do aktivní **TSA** je zakázán. Do aktivní **TRA** jen výjimečně s povolením.',
+        '**TRA GA** (např. kolem letišť v CTR/TMA) se po aktivaci mění na prostor G. Na hranici do CTR/TMA ale zase potřebuješ povolení.',
+        'Na trati z LKLN do Varů si ověř CTR a TMA Karlovy Vary a prostory na mapě ICAO 1:500 000 a v ENR 5.'] },
+      { h: '4. Letový plán – kdy ano, kdy ne (VFR-ENR-5.1.1)', list: [
+        '**Bez letového plánu**: vnitrostátní let (i v Schengenu) v prostorech G a E bez požadavku na pohotovostní službu, **i do/z CTR/TMA třídy D** (tedy i LKLN → LKKV).',
+        '**S letovým plánem**: kde to vyžaduje dohoda nebo AIP sousedního státu (konzultuj AIP), lety na vojenská letiště (LKCV, LKKB, LKNA, LKPD), noční VFR na trati.',
+        'Doporučení ŘLP: plán podej i tam, kde není povinný – **zajistí ti pohotovostní službu**. „V případě nehody může FPL rozhodnout, zda zraněný pilot přežije.“',
+        'Plán podáváš přes **ARO Praha / IBS**. Let s plánem hlásí odlet (VFR-ENR-2.3), po přistání plán **ukonči** – jinak se spustí pátrání.'] },
+      { h: '5. Letadlo, hmotnost, palivo, dokumenty', list: [
+        '**Hmotnost a vyvážení**: B23 MTOW 750 kg (bez nákladu v křídlech max. 660 kg), PS-28 600 kg – spočítej s posádkou, palivem, zavazadly.',
+        '**Výkony**: délka vzletu a přistání podle teploty, výšky a povrchu (mokrá tráva prodlužuje).',
+        '**Palivo** (Part-NCO): na trať do cíle + 30 min ve dne; lokální let + 10 min. Osobně si nastav víc (např. 45 min).',
+        '**Dokumenty letadla**: OP, osvědčení letové způsobilosti a ARC, pojištění, povolení stanice, letová příručka, deník.',
+        '**Tvoje**: průkaz, zdravotní osvědčení, platná kvalifikace (SEP), průkaz totožnosti, jazyková způsobilost pro rádio.'] },
+      { h: '6. Plán B a briefing sám se sebou', list: [
+        'Náhradní letiště po trati (např. LKKV ↔ LKLN, LKCB Cheb, LKMR Mariánské Lázně – vždy ověř, zda jsou v provozu).',
+        '„Bod obratu“: kde se vracím, když základna klesne pod osobní minima.',
+        'Odletový briefing nahlas: dráha, vítr, rychlosti, co udělám při poruše motoru (pod 500 ft rovně, nad – podle plánu).'] },
+      { link: ['#/priprava', '🧾 Krokový checklist předletové přípravy'] },
+      { err: ['Podívat se jen na METAR odletového letiště „teď je hezky“.', 'Neověřit aktivitu prostorů po trati (AUP, FIC).', 'Spolehnout se na NOTAM u malého VFR letiště.', 'Zapomenout ukončit letový plán.', 'Spočítat palivo „na doletění“ bez rezervy.'] },
+    ],
+    quiz: [
+      { id: 'l-ppc-1', q: 'Letíš LKLN → LKKV (vnitrostátně, G/E, do CTR třídy D). Musíš podat letový plán?', opts: ['Ne, není povinný – ale doporučuje se kvůli pohotovostní službě', 'Ano, vždy do CTR', 'Ano, nejméně 60 min předem', 'Jen v angličtině'], a: 0, ex: 'VFR-ENR-5.1.1: výjimka pro vnitrostátní lety v G a E do/z CTR/TMA třídy D.', src: VFR_ENR5 },
+      { id: 'l-ppc-2', q: 'FIC ti v 10:00 řekl, že TSA na trati není aktivní. V 10:20 k ní doletíš. Co platí?', opts: ['Informace platí 15 min – zeptej se znovu, nebo ji ber jako aktivní', 'Platí celý den', 'Platí do UUP', 'Platí do přistání'], a: 0, ex: 'VFR-ENR-1.1.2.5.', src: VFR_ENR1 },
+      { id: 'l-ppc-3', q: 'Kde najdeš plánovanou aktivaci prostorů na zítřek?', opts: ['AUP na aup.rlp.cz (vychází před 1400 UTC)', 'Jen v METAR', 'V AFM', 'Na VOLMET'], a: 0, ex: 'VFR-ENR-1.2.1.', src: VFR_ENR1 },
+      { id: 'l-ppc-4', q: 'Na VFR letišti cíle není žádný NOTAM. Znamená to, že je dráha v pořádku?', opts: ['Ne – vydání NOTAM pro VFR letiště není zaručeno, ověř u provozovatele', 'Ano', 'Ano, pokud je METAR', 'Ano, NOTAM je povinný'], a: 0, ex: 'VFR-GEN-8.1.3.2.', src: VFR_GEN8 },
+      { id: 'l-ppc-5', q: 'Jaká frekvence dává METAR/SPECI a SIGMET pro FIR Praha za letu?', opts: ['VOLMET 125,525 MHz', '121,500', '126,100', '118,100'], a: 0, ex: 'VFR-GEN-7.1.3.', src: VFR_GEN7 },
+      { id: 'l-ppc-6', q: 'Hlášená základna na LKKV 1200 ft, dohlednost 8 km. Můžeš přistát jako normální VFR bez dalšího?', opts: ['Ne – v CTR je potřeba základna ≥ 1500 ft a dohlednost ≥ 5 km, jinak jen zvláštní VFR s povolením', 'Ano', 'Ano, když vidím dráhu', 'Jen s letovým plánem'], a: 0, ex: 'VFR-ENR-2.2.1.3.', src: VFR_ENR2 },
+    ] },
+
   { id: 'pojizdeni', group: 'zem', icon: '🛞', title: 'Pojíždění a kormidla ve větru', mins: 6, src: [AFH, SRC_B23],
     blocks: [
       { p: 'Pojíždění je první chvíle, kdy instruktor vidí, jestli letadlo „vedeš“. Pomalu, plynule a s rukama na správném místě.' },

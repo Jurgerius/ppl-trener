@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION when any file changes.
-const VERSION = 'ppl-trener-v15';
+const VERSION = 'ppl-trener-v16';
 const FILES = [
   './',
   './css/app.css',
