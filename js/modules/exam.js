@@ -32,7 +32,9 @@ export async function renderList(view) {
       const last = doneAt('exam:' + s.id);
       return h('a', { class: 'card', href: `#/zkouska/${s.id}` }, h('div', { class: 'row' }, h('div', { class: 'big' }, s.icon),
         h('div', { style: { flex: 1 } }, h('h3', { style: { margin: 0 } }, s.title), h('small', {}, `${Math.min(s.n, pool)} otázek z ${pool}${last ? ' · naposledy ' + new Date(last).toLocaleDateString('cs-CZ') : ''}`))));
-    })));
+    })),
+    h('div', { class: 'section-title' }, 'Taháky k předmětům'),
+    h('div', { class: 'grid' }, THEORY_DECKS.map((d) => h('a', { class: 'card', href: `#/tema/${d.id}` }, h('div', { class: 'big' }, d.icon), h('h3', {}, d.title), h('p', {}, 'Shrnutí na 2 minuty')))));
 }
 
 export async function renderOne(view, [id]) {

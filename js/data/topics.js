@@ -6,6 +6,16 @@ const FCL = { t: 'EASA Part-FCL (AMC1 FCL.210 – osnova výcviku)', url: 'https
 const B23 = { t: 'Bristell B23 AFM ADxC-73-001 rev. B4', url: 'https://www.keepflying.cz/bristell-b23' };
 const AOPA = { t: 'AOPA Air Safety Institute – The runway behind you', url: 'https://www.aopa.org/training-and-safety/online-learning/reality-check/the-runway-behind-you' };
 
+const SERA = { t: 'SERA (EU) 923/2012', url: 'https://www.easa.europa.eu/en/downloads/136676/en' };
+const NCO = { t: 'EASA Part-NCO', url: 'https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-air-operations-regulation-eu-no-9652012' };
+const MED = { t: 'EASA Part-MED', url: 'https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-aircrew-regulation-eu-no-11782011' };
+const VFRM = { t: 'ŘLP ČR VFR Příručka', url: 'https://aim.rlp.cz/vfrmanual/actual/enr_1_cz.html' };
+const AWH = { t: 'FAA Aviation Weather Handbook FAA-H-8083-28', url: 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-28' };
+const WMO = { t: 'WMO No. 306 / ICAO Annex 3', url: 'https://library.wmo.int/idurl/4/35713' };
+const RTF = { t: 'ICAO Doc 9432 Manual of Radiotelephony', url: 'https://www.icao.int/publications/pages/publication.aspx?docnum=9432' };
+const AIM = { t: 'FAA Aeronautical Information Manual', url: 'https://www.faa.gov/air_traffic/publications/atpubs/aim_html/' };
+const UKSS7 = { t: 'UK CAA Safety Sense 7', url: 'https://www.caa.co.uk/media/fl0bclwm/ss07-aeroplane-performance.pdf' };
+
 export const TOPICS = [
   { id: 'okruh', icon: '⟲', title: 'Okruh, přiblížení a přistání', desc: 'Stabilizace, boční vítr, krátká a měkká plocha, odskočení', blocks: [
     { h: 'Úseky okruhu', p: 'Vzlet → stoupání po vzletu (upwind) → boční (crosswind) → po větru (downwind) → před poslední zatáčkou (base) → finále. Na LKLN je pro obě dráhy levý okruh ve 2200 ft AMSL (~1000 ft nad letištěm).' },
@@ -40,4 +50,55 @@ export const TOPICS = [
     { h: 'Oddíly', list: ['1 Předletová příprava a odlet: dokumenty, NOTAM, počasí, hmotnost a výkony, prohlídka, spouštění, pojíždění, vzlet, odletové postupy, rádio.', '2 Obecné létání: přímý let se změnami rychlosti, stoupání, zatáčky 30° a 45°, spirála, let na malé rychlosti, pády, klouzání.', '3 Na trati: navigace, odhad, odchylka na náhradní, rádionavigace, 180° obrat podle přístrojů, karburátorová námraza.', '4 Přiblížení a přistání: přílet, krátké přistání, bez klapek, přiblížení na volnoběh, letmé přistání, průlet z malé výšky.', '5 Mimořádné a nouzové postupy: simulované vysazení po vzletu, nouzové přistání, preventivní přistání, nouzová rádiová hlášení (jen ústně).'] },
     { h: 'Co je „dobře“', p: 'Letět v mezích letadla, hladce a přesně, s dobrým úsudkem a správou letu, tak, aby výsledek nebyl nikdy vážně v pochybnosti. Stejné měřítko si dej při návratu.' },
   ], src: [FEM, FCL] },
+
+  { id: 'th-pravo', icon: '⚖', title: 'Tahák: Letecké právo', desc: 'Průkaz, platnosti, přednosti, výšky, VMC, signály', blocks: [
+    { h: 'Průkaz a platnosti', list: ['**PPL(A)** – bez odměny; sdílení přímých nákladů letu povoleno.', '**Cestující**: 3 vzlety, přiblížení a přistání za posledních 90 dní (FCL.060).', '**SEP**: platnost 24 měsíců. Prodloužení zkušeností: v posledních 12 měsících 12 h (6 h PIC), 12 vzletů a přistání, výcvikový let ≥ 1 h s instruktorem; jinak přezkoušení (FCL.740.A).', '**Medicína třídy 2**: do 40 let 60 měsíců (nejdéle do 42.), 40–50 let 24 měsíců, nad 50 let 12 měsíců (MED.A.045).', '**Angličtina**: úroveň 4 platí 4 roky, 5 šest let, 6 bez omezení (FCL.055).'] },
+    { h: 'Přednosti (SERA.3210)', list: ['Proti sobě: **oba doprava**.', 'Sbíhání: přednost má letadlo **zprava**.', 'Předjíždění: **doprava**, předjížděný má přednost.', 'Přistávající a níže letící na finále má přednost (ale nesmí podrezávat).'] },
+    { h: 'Výšky a hladiny', list: ['Nad hustou zástavbou **1000 ft** nad nejvyšší překážkou v okruhu 600 m; jinde **500 ft** nad zemí/vodou (SERA.5005(f)).', 'VFR hladiny nad 3000 ft AGL: magnetická trať **000–179° liché + 500**, **180–359° sudé + 500**.', 'Převodní nadmořská výška ČR **5000 ft**.'] },
+    { h: 'SVFR a signály', list: ['**SVFR**: dohlednost ≥ 1500 m, základna ≥ 600 ft, do 140 kt (SERA.5010).', 'Ve vzduchu: zelená stálá = přistání povoleno; zelená přerušovaná = vrať se na přistání; červená stálá = dej přednost, krouži; červená přerušovaná = nepřistávej.', 'Na zemi: zelená stálá = vzlet; zelená přerušovaná = pojíždění; červená stálá = stůj; červená přerušovaná = uvolni plochu; bílá přerušovaná = vrať se na výchozí místo.', 'Odpovídač: **7700** nouze, **7600** ztráta spojení, **7500** protiprávní čin.'] },
+  ], src: [FCL, SERA, MED, VFRM] },
+  { id: 'th-clovek', icon: '🧠', title: 'Tahák: Lidská výkonnost', desc: 'Hypoxie, CO, iluze, rozhlížení, postoje', blocks: [
+    { h: 'Tělo', list: ['**Kyslík** (Part-NCO): nad 10 000 ft déle než 30 min, vždy nad 13 000 ft.', '**Hypoxie** se nepozná – euforie a zhoršený úsudek.', '**CO** (topení z výfuku): bolest hlavy, ospalost → topení vypnout, větrat, přistát.', '**Hyperventilace** (stres): brnění, závrať → zpomalit dech, mluvit.', '**Potápění**: 12 h (bez dekomprese), 24 h (s dekompresí).', '**Rýma**: ucho a dutiny při klesání.'] },
+    { h: 'Iluze při přiblížení', list: ['Úzká/dlouhá dráha nebo dráha do kopce → zdá se, že jsi **vysoko** → letíš **nízko**.', 'Široká dráha nebo z kopce → zdá se, že jsi nízko → letíš vysoko.', 'Zrychlení bez výhledu → pocit stoupání (somatogravická iluze).'] },
+    { h: 'Rozhlížení', list: ['Krátké pohyby očí po úsecích ~10°, každý aspoň 1 s.', 'Kolizní kurz: druhé letadlo se v okně **nehýbe**, jen roste.', 'V noci se dívej kousek vedle slabého světla.'] },
+    { h: 'Rozhodování', list: ['**IMSAFE**: Illness, Medication, Stress, Alcohol, Fatigue, Eating/Emotion.', 'Nebezpečné postoje a protilátky: Anti-autorita – „Pravidla platí“; Impulzivita – „Ne tak rychle“; Nezranitelnost – „Může se to stát i mně“; Machismus – „Riskovat je hloupé“; Rezignace – „Nejsem bezmocný“.', '„Get-there-itis“: rozhodni o otočce **předem** (osobní minima).'] },
+  ], src: [PHAK, NCO, AIM] },
+  { id: 'th-meteo', icon: '☁', title: 'Tahák: Meteorologie', desc: 'ISA, mlhy, fronty, bouřky, námraza, METAR', blocks: [
+    { h: 'Atmosféra', list: ['**ISA**: 15 °C, 1013,25 hPa, pokles ~2 °C/1000 ft.', 'Suchý vzduch se při stoupání ochlazuje ~3 °C/1000 ft, nasycený ~1,5 °C/1000 ft.', 'Základna kupy ≈ **(T − Td) × 400 ft**.', 'Inverze: teplota s výškou roste – stabilní, drží zákal a mlhu.'] },
+    { h: 'Vítr (severní polokoule)', list: ['Zády k větru – níže **vlevo** (Buys-Ballot).', 'Se stoupáním vítr **stáčí doprava a zesiluje**; u země zeslabený třením.', 'Za hřebenem rotor a turbulence (horská vlna).'] },
+    { h: 'Mlha a fronty', list: ['**Radiační mlha**: jasná noc, slabý vítr, vlhko.', '**Advekční mlha**: teplý vlhký vzduch nad studeným povrchem.', '**Teplá fronta**: vrstevnatá oblačnost, trvalý déšť, špatná dohlednost.', '**Studená fronta**: kupy, přeháňky, bouřky, nárazy; po přechodu lepší dohlednost.'] },
+    { h: 'Nebezpečí', list: ['**Bouřka**: kumulové → zralé → rozpadové stádium. Odstup ~20 NM, pod základnou střih větru.', '**Karburátorová námraza**: až do ~38 °C při vlhkosti od 50 %, hlavně při sníženém výkonu.', '**CAVOK**: ≥ 10 km, žádná oblačnost pod 5000 ft (nebo MSA), žádné CB/TCU, žádné význačné počasí.', 'TAF: **TEMPO** dočasně, **BECMG** postupná změna, **PROB30/40** pravděpodobnost.'] },
+  ], src: [AWH, WMO, PHAK] },
+  { id: 'th-komunikace', icon: '📡', title: 'Tahák: Komunikace', desc: 'Readback, tíseň, ztráta spojení, čitelnost', blocks: [
+    { h: 'Zpětné čtení – vždy', list: ['Dráha, QNH, kód odpovídače, kurzy, výšky/hladiny, povolení (vstup, vzlet, přistání, přelet dráhy), frekvence. Volací znak na konec.'] },
+    { h: 'Slova', list: ['**ROGER** přijal jsem · **WILCO** rozumím a vyhovím · **STANDBY** počkejte · **SAY AGAIN / OPAKUJTE** · **UNABLE / NEMOHU**.', 'Čitelnost 1 nečitelné … 5 dokonale.'] },
+    { h: 'Nouze', list: ['**MAYDAY ×3** tíseň, **PAN PAN ×3** naléhavost.', 'Obsah: volaná stanice, volací znak, povaha nouze, úmysl, poloha, výška, kurz.', 'Nouzový kmitočet **121,500**.', 'Ztráta spojení: **7600**, pokračovat VMC, přistát na nejbližším vhodném letišti, vysílat naslepo, sledovat světelné signály.'] },
+    { h: 'RADIO vs. VĚŽ', p: 'Stanice RADIO (např. Líně RADIO) nedává povolení – jen informace. Věž (VARY VĚŽ) povoluje vstup do CTR, na dráhu, vzlet a přistání.' },
+  ], src: [RTF, SERA, VFRM] },
+  { id: 'th-aerodynamika', icon: '🪽', title: 'Tahák: Základy letu', desc: 'Vztlak, odpor, pád, těžiště, zatáčky, úplav', blocks: [
+    { h: 'Vztlak a odpor', list: ['L = ½ · ρ · v² · S · CL – 2× rychlost = 4× vztlak.', 'Indukovaný odpor s rychlostí klesá, škodlivý roste; minimum = nejlepší klouzání.', 'Klouzavost nezávisí na hmotnosti (mění se jen rychlost).', 'Přízemní efekt do ~1 rozpětí: menší indukovaný odpor → plování.'] },
+    { h: 'Pád', list: ['Nastane při **kritickém úhlu náběhu** – při jakékoli rychlosti a poloze.', 'Pádová rychlost roste s hmotností a násobkem (×√n), klapky ji snižují.', 'Zatáčka 30° → ×1,07; 45° → ×1,19; 60° → ×1,41 (n = 2 g).', 'Vybrání: potlačit, křídla vyrovnat, výkon. Vývrtka (PARE): plyn volnoběh, křidélka neutrál, směrovka proti, výškovka vpřed.'] },
+    { h: 'Stabilita a řízení', list: ['Přední těžiště: stabilnější, těžší výškovka, vyšší pádová rychlost.', 'Zadní těžiště: méně stabilní, hůř se vybírá pád/vývrtka.', 'Opačné zatáčení: křidélko dolů má víc odporu → koordinace směrovkou.', 'VA klesá s nižší hmotností.'] },
+    { h: 'Úplavová turbulence', list: ['Nejsilnější za těžkým, čistým a pomalým letadlem.', 'Přistání: nad jeho sestupem, dosednout za jeho bodem dosednutí. Vzlet: odpoutat před jeho bodem odpoutání.'] },
+  ], src: [PHAK, AIM, B23] },
+  { id: 'th-provoz', icon: '📋', title: 'Tahák: Provozní postupy', desc: 'Požár, SAR signály, kontaminace, palivo', blocks: [
+    { h: 'Nouze (B23)', list: ['**Požár motoru za letu** (AFM 3.4.4): topení zavřít, palivo zavřít, plný plyn, zapalování vyp. po zastavení (asi 30 s), nouzové přistání, nespouštět znovu.', '**Požár v kabině** (3.4.5): Master vyp., topení zavřít, hasicí přístroj, přistát.', '**Alternátor** (3.8.5): snížit odběr, přistát.'] },
+    { h: 'Pátrání a záchrana', list: ['Pozemní znaky: **V** pomoc, **X** lékařská pomoc, **Y** ano, **N** ne, šipka = jdu tímto směrem (Annex 12).', 'ELT: 406 MHz + 121,5 MHz.'] },
+    { h: 'Dráha a palivo', list: ['Tráva a mokro prodlužují vzlet i přistání (B23: vzlet tráva ×1,14; přistání tráva ×1,18, mokro ×1,15).', 'Doporučené rezervy UK CAA: vzlet ×1,33, přistání ×1,43.', 'Palivo VFR den (Part-NCO): do cíle + 30 min (místní let v dohledu letiště + 10 min).', 'Vzorek paliva před prvním letem – voda a nečistoty.'] },
+  ], src: [B23, NCO, UKSS7] },
+  { id: 'th-vykonnost', icon: '📐', title: 'Tahák: Výkonnost a plánování', desc: 'Těžiště, vzletová dráha, dolet a vytrvalost', blocks: [
+    { h: 'Hmotnost a těžiště', list: ['Moment = hmotnost × rameno; **těžiště = Σ momentů / Σ hmotností**.', 'B23: MTOW 750 kg, palivo 0,72 kg/l. PS-28: MTOW 600 kg.', 'Spočítej i **bez paliva** (na přistání) – těžiště se posouvá.'] },
+    { h: 'Co prodlužuje vzlet', list: ['Hmotnost, výška, teplota (hustotní výška ~120 ft/°C nad ISA), vítr do zad, tráva, stoupání dráhy.', 'B23: každých 5 kt větru proti −15 %, po větru +20 %; každé 1 % stoupání ×1,05.'] },
+    { h: 'Rychlosti', list: ['Max. **dolet** ≈ rychlost nejlepšího L/D (bez větru); proti větru o něco rychleji.', 'Max. **vytrvalost** = pomaleji (minimum potřebného výkonu).', 'Stoupavost s výškou a teplotou klesá.'] },
+  ], src: [PHAK, B23, UKSS7] },
+  { id: 'th-letadlo', icon: '🔩', title: 'Tahák: Letadlo obecně', desc: 'Motor, palivo, pitot-statika, kompas', blocks: [
+    { h: 'Motor', list: ['Čtyřdobý cyklus: sání, komprese, expanze, výfuk.', 'Dvě zapalování – redundance, lepší spalování, nezávislé na elektrice.', 'Ohřev karburátoru: teplejší vzduch → menší výkon, bohatší směs.', 'Vrtule se stálými otáčkami: plyn = plnicí tlak, páka vrtule = otáčky. Zvyšovat: nejdřív otáčky; snižovat: nejdřív plnicí tlak.', 'Rotax 912: olej měř po protočení vrtule (zapalování VYP), až olej probublá.'] },
+    { h: 'Pitot-statika', list: ['Ucpaný **statický** otvor ve stoupání: rychloměr ukazuje **méně**, výškoměr stojí, variometr 0.', 'Ucpaná **Pitotova** trubice (i odvodnění): rychloměr se chová jako výškoměr – ve stoupání ukazuje **víc**.'] },
+    { h: 'Kompas a gyra', list: ['**ANDS**: Accelerate North, Decelerate South (na V/Z kurzu).', '**UNOS**: zatáčka na sever – vyrovnat dřív, na jih později.', 'Ukazatel kurzu srovnávej s kompasem (např. každých 15 min).'] },
+  ], src: [PHAK, B23] },
+  { id: 'th-navigace', icon: '🗺', title: 'Tahák: Navigace', desc: 'Kurzy, mapy, vítr, rádiové prostředky, čas', blocks: [
+    { h: 'Základy', list: ['1′ šířky = **1 NM**; 1 NM = 1,852 km.', 'Mapa 1 : 500 000 → 1 cm = 5 km.', 'TT → (vítr) TH → (deklinace) MH → (deviace) CH. **East is least, west is best.**', 'Čas v letectví **UTC**; SELČ = UTC+2, SEČ = UTC+1.', 'Noc = od konce večerního do začátku ranního občanského soumraku.'] },
+    { h: 'Vítr a odchylky', list: ['Max. oprava ≈ vítr × 60 / TAS.', '1 : 60 – 1 NM na 60 NM = 1°.', 'TAS ≈ IAS + 2 % na 1000 ft.', 'Sestup 3° ≈ 300 ft/NM, klesání ≈ GS × 5 ft/min.'] },
+    { h: 'Rádiové prostředky', list: ['**VOR radiál** = magnetický směr OD stanice.', '**DME** = šikmá vzdálenost.', '**GNSS**: 4 satelity pro 3D, 5 pro RAIM.'] },
+  ], src: [PHAK, SERA, VFRM] },
 ];

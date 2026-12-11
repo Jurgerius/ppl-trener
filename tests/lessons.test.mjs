@@ -74,3 +74,9 @@ test('every trainable item id is unique', async () => {
   const ids = allItems().map((i) => i.id);
   assert.equal(new Set(ids).size, ids.length);
 });
+
+test('every theory subject has a cheat-sheet topic', async () => {
+  const { THEORY_DECKS } = await import('../js/data/theory.js');
+  const { TOPICS } = await import('../js/data/topics.js');
+  for (const d of THEORY_DECKS) assert.ok(TOPICS.find((t) => t.id === d.id), 'topic ' + d.id);
+});
