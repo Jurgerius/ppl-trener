@@ -67,7 +67,7 @@ const GEN = {
     const [route, hold] = pick(ROUTES), sq = squawk(), q = qnh();
     if (L === 'cs') {
       return { atc: `${CS}, VARY VĚŽ, VSTUP DO CTR POVOLEN TRATÍ ${route}, NEJVÝŠE 3500 STOP, SQUAWK ${sq}, QNH ${q}, DRÁHA ${c.rwy}, HLASTE ${hold}`,
-        rb: `VSTUP DO CTR POVOLEN TRATÍ ${route}, NEJVÝŠE 3500 STOP, SQUAWK ${sq}, QNH ${q}, DRÁHA ${c.rwy}, SPLNÍM ${hold}, ${CS}`,
+        rb: `VSTUP DO CTR POVOLEN TRATÍ ${route}, NEJVÝŠE 3500 STOP, SQUAWK ${sq}, QNH ${q}, DRÁHA ${c.rwy}, OZNÁMÍM ${hold}, ${CS}`,
         must: [route.toLowerCase(), '3500', sq, q, c.rwy, 'okabc'],
         why: 'Povolení opakuj celé: trať, výškové omezení, kód, QNH a dráhu. „Hlaste…“ stačí potvrdit.',
         q: 'Který bod máš hlásit?', ok: hold, bad: ['ALFA', 'BRAVO', 'NOVEMBER', 'ECHO'].filter((x) => x !== hold).slice(0, 3) };
@@ -87,7 +87,7 @@ const GEN = {
         why: 'Confirm the holding point clearly.', q: 'Kde máš vyčkávat?', ok: p, bad: ['ECHO', 'NOVEMBER', p === 'ALFA' ? 'BRAVO' : 'ALFA'] };
   },
   okruh: (L, c) => (L === 'cs'
-    ? { atc: `${CS}, VSTUPTE DO POLOHY PO VĚTRU DRÁHY ${c.rwy}, HLASTE FINÁLE`, rb: `VSTUPUJI DO POLOHY PO VĚTRU DRÁHY ${c.rwy}, SPLNÍM, ${CS}`,
+    ? { atc: `${CS}, VSTUPTE DO POLOHY PO VĚTRU DRÁHY ${c.rwy}, HLASTE FINÁLE`, rb: `VSTUPUJI DO POLOHY PO VĚTRU DRÁHY ${c.rwy}, OZNÁMÍM FINÁLE, ${CS}`,
       must: ['po větru', c.rwy, 'okabc'], why: 'Pokyn k zařazení do okruhu s dráhou zopakuj. Finále pak ohlas, až na něm budeš.', q: 'Co máš ohlásit?', ok: 'FINÁLE', bad: ['POLOHA PO VĚTRU', 'PŘED POSLEDNÍ ZATÁČKOU', 'DRÁHA UVOLNĚNA'] }
     : { atc: `${CS}, JOIN DOWNWIND RUNWAY ${c.rwy}, REPORT FINAL`, rb: `JOINING DOWNWIND RUNWAY ${c.rwy}, WILCO, ${CS}`,
       must: ['downwind', c.rwy, 'okabc'], why: 'Read back the circuit joining instruction with the runway.', q: 'Co máš ohlásit?', ok: 'FINAL', bad: ['DOWNWIND', 'BASE', 'RUNWAY VACATED'] }),
@@ -130,7 +130,7 @@ const GEN = {
     // VFR Manual LKKV departures: RWY 11 left to NOVEMBER, right to the others; RWY 29 the opposite.
     const left = (c.rwy === '11') === (x === 'NOVEMBER');
     return L === 'cs'
-      ? { atc: `${CS}, PO VZLETU TOČTE ${left ? 'VLEVO' : 'VPRAVO'} NA ${x}, NEJVÝŠE 3500 STOP, HLASTE ${x}`, rb: `PO VZLETU ${left ? 'VLEVO' : 'VPRAVO'} NA ${x}, NEJVÝŠE 3500 STOP, SPLNÍM, ${CS}`, must: [left ? 'vlevo' : 'vpravo', x.toLowerCase(), '3500', 'okabc'], why: 'Odletový pokyn se směrem zatáčky, bodem a výškou se opakuje (VFR Příručka: „PO VZLETU TOČIT DOPRAVA NA NOVEMBER – STOUPAT…“). Na LKKV: z 11 vlevo na NOVEMBER, vpravo na ostatní; z 29 obráceně.', q: 'Přes který bod opouštíš CTR?', ok: x, bad: EXITS.filter((e) => e !== x).slice(0, 3) }
+      ? { atc: `${CS}, PO VZLETU TOČTE ${left ? 'VLEVO' : 'VPRAVO'} NA ${x}, NEJVÝŠE 3500 STOP, HLASTE ${x}`, rb: `PO VZLETU ${left ? 'VLEVO' : 'VPRAVO'} NA ${x}, NEJVÝŠE 3500 STOP, OZNÁMÍM ${x}, ${CS}`, must: [left ? 'vlevo' : 'vpravo', x.toLowerCase(), '3500', 'okabc'], why: 'Odletový pokyn se směrem zatáčky, bodem a výškou se opakuje (VFR Příručka: „PO VZLETU TOČIT DOPRAVA NA NOVEMBER – STOUPAT…“). Na LKKV: z 11 vlevo na NOVEMBER, vpravo na ostatní; z 29 obráceně.', q: 'Přes který bod opouštíš CTR?', ok: x, bad: EXITS.filter((e) => e !== x).slice(0, 3) }
       : { atc: `${CS}, AFTER DEPARTURE TURN ${left ? 'LEFT' : 'RIGHT'} TO ${x}, NOT ABOVE 3500 FEET, REPORT ${x}`, rb: `AFTER DEPARTURE TURN ${left ? 'LEFT' : 'RIGHT'} TO ${x}, NOT ABOVE 3500 FEET, WILCO, ${CS}`, must: [left ? 'left' : 'right', x.toLowerCase(), '3500', 'okabc'], why: 'Read back the turn, exit point and altitude restriction.', q: 'Přes který bod opouštíš CTR?', ok: x, bad: EXITS.filter((e) => e !== x).slice(0, 3) };
   },
   frekvence: (L) => {

@@ -41,7 +41,7 @@ export async function render(view) {
       h('li', {}, 'Frekvence, body, okruhy a fráze: VFR Příručka ŘLP platná od 10. 12. 2026. Nové vydání platí od 24. 12. 2026 – zkontroluj změny.'),
       h('li', {}, 'Repliky věží v rádiových scénářích jsou ilustrativní (sestavené z oficiálních frází); ATIS, QNH a kódy jsou smyšlené. Strana okruhu na LKKV v cvičení není ověřená – viz mapa VFRC.'),
       h('li', {}, 'Pomůcky jako FREDA, „5C“, „7S“, výšky high/low key nejsou v textu EASA/FAA – jsou označené jako instruktorská praxe.'),
-      h('li', {}, '„SPLNÍM“ (WILCO) a „OPAKUJTE“ (SAY AGAIN) – běžné, ale nebyly ověřeny v ÚCL L-Frazeologie.'),
+      h('li', {}, '„OZNÁMÍM …“ (WILCO) je podle VFR Příručky ENR 6.2.3.1. „OPAKUJTE“ (SAY AGAIN) a „NEJVÝŠE … STOP“ jsou běžné, ale v citovaném textu nejsou – závazná je ÚCL L-Frazeologie.'),
     ),
     h('div', {}, SOURCES.map(([sec, list]) => [h('h2', {}, sec), h('ul', {}, list.map(([t, u]) => h('li', { style: { marginBottom: '.35rem' } }, h('a', { href: u, target: '_blank', rel: 'noopener' }, t))))])),
   );
