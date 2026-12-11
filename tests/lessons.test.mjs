@@ -1,0 +1,48 @@
+import './setup.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { LESSONS, LESSON_GROUPS } from '../js/data/lessons.js';
+import { WIDGET_IDS } from '../js/modules/widgets.js';
+import * as fm from '../js/lib/flightmath.js';
+
+test('lessons are well formed', () => {
+  const ids = new Set();
+  const groups = new Set(LESSON_GROUPS.map((g) => g.id));
+  for (const l of LESSONS) {
+    assert.ok(!ids.has(l.id), 'dup lesson ' + l.id); ids.add(l.id);
+    assert.ok(groups.has(l.group), l.id);
+    assert.ok(l.src && l.src.length, 'sources ' + l.id);
+    assert.ok(l.quiz.length >= 1, 'quiz ' + l.id);
+    for (const b of l.blocks) if (b.widget) assert.ok(WIDGET_IDS.includes(b.widget), 'widget ' + b.widget);
+    for (const q of l.quiz) {
+      assert.ok(!ids.has(q.id), 'dup ' + q.id); ids.add(q.id);
+      assert.ok(q.a >= 0 && q.a < q.opts.length, q.id);
+      assert.equal(new Set(q.opts).size, q.opts.length, 'duplicate option ' + q.id);
+      assert.ok(q.ex, 'explanation ' + q.id);
+    }
+  }
+});
+
+test('flight math', () => {
+  const c = fm.windComponents(240, 270, 12);
+  assert.ok(Math.abs(c.cross - 6) < 1e-9 && c.cross > 0);
+  assert.ok(Math.abs(fm.windComponents(240, 60, 10).head + 10) < 1e-9);
+  const w = fm.windTriangle(90, 100, 180, 20);
+  assert.ok(Math.abs(w.wca - 11.537) < 0.01 && Math.abs(w.gs - 97.98) < 0.01);
+  assert.equal(Math.round(fm.windTriangle(0, 100, 0, 20).gs), 80);
+  assert.equal(fm.oneInSixty(3, 30, 30).total, 12);
+  const d = fm.densityAltitude(1188, 1013, 30);
+  assert.ok(Math.abs(d.da - (1188 + 120 * (30 - (15 - 2.376)))) < 1e-6);
+  assert.ok(Math.abs(fm.turn(60, 90).n - 2) < 1e-9);
+  assert.deepEqual(fm.papi(3), ['W', 'W', 'R', 'R']);
+  assert.deepEqual(fm.papi(4), ['W', 'W', 'W', 'W']);
+  assert.deepEqual(fm.papi(3.3), ['W', 'W', 'W', 'R']);
+  const t1 = fm.taxiControls(45); assert.ok(t1.aileron === 'right' && t1.elevator === 'neutral');
+  const t2 = fm.taxiControls(135); assert.ok(t2.aileron === 'left' && t2.elevator === 'forward');
+  const t3 = fm.taxiControls(225); assert.ok(t3.aileron === 'right' && t3.elevator === 'forward');
+  assert.ok(fm.magCheck(180, 260).ok);
+  assert.ok(!fm.magCheck(100, 250).ok);
+  assert.ok(!fm.magCheck(310, 250).ok);
+  assert.ok(!fm.magCheck(0, 120).ok);
+  assert.equal(fm.glideReach(2000, 700, 70) * 60 / 70, 2000 / 700);
+});

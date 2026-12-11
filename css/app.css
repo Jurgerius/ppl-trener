@@ -185,6 +185,33 @@ label.sw { display: flex; align-items: center; gap: .6rem; padding: .5rem 0; }
 .diff ins { background: color-mix(in srgb, var(--ok) 30%, transparent); text-decoration: none; border-radius: 4px; padding: 0 2px; }
 .diff del { background: color-mix(in srgb, var(--bad) 30%, transparent); border-radius: 4px; padding: 0 2px; }
 
+/* lessons + widgets */
+.widget { margin: .9rem 0; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.w-title { font-weight: 700; margin-bottom: .5rem; }
+.w-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; justify-content: center; }
+.w-svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.w-slider { display: block; margin: .45rem 0; font-size: .9rem; }
+.w-slider span { display: flex; justify-content: space-between; color: var(--muted); }
+.w-slider b { color: var(--text); font-family: var(--mono); }
+.w-slider input { width: 100%; accent-color: var(--accent); }
+.w-num { display: block; margin: .3rem 0; }
+.w-out { margin-top: .6rem; padding: .6rem .75rem; border-radius: 10px; background: var(--card2); border-left: 4px solid var(--accent2); line-height: 1.5; font-size: .93rem; }
+.w-out.ok { border-left-color: var(--ok); } .w-out.warn { border-left-color: var(--warn); } .w-out.bad { border-left-color: var(--bad); }
+.w-quiz { margin-top: .8rem; border-top: 1px dashed var(--line); padding-top: .7rem; }
+.w-leg { stroke: var(--muted); transition: stroke .2s; } .w-leg.on { stroke: var(--accent); }
+.w-matrix { display: grid; grid-template-columns: auto repeat(3, 1fr); gap: .35rem; align-items: center; }
+.w-mh { font-size: .8rem; color: var(--muted); text-align: center; }
+.w-cell { padding: .8rem 0; border-radius: 10px; border: 1px solid var(--line); background: var(--card2); color: var(--muted); cursor: pointer; }
+.w-cell.good { border-color: var(--ok); } .w-cell.bad { border-color: var(--bad); } .w-cell.sel { background: color-mix(in srgb, var(--accent) 30%, var(--card2)); color: var(--text); }
+.w-gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; text-align: center; }
+.w-gauge { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .45rem; }
+.w-gauge b { display: block; font-family: var(--mono); font-size: 1.1rem; }
+.lesson h3 { margin-top: 1.2rem; }
+.lesson ul li { margin-bottom: .35rem; line-height: 1.5; }
+.tip { border-left: 4px solid var(--ok); }
+.errs { border-left: 4px solid var(--bad); }
+.say { font-family: var(--mono); background: var(--card2); border-radius: 10px; padding: .6rem .8rem; border-left: 4px solid var(--accent2); }
+
 @media (min-width: 760px) {
   .tabbar { left: 50%; transform: translateX(-50%); max-width: 640px; border-radius: 16px 16px 0 0; border: 1px solid var(--line); }
 }

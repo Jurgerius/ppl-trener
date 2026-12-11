@@ -1,0 +1,314 @@
+// Practical "behind the stick" lessons. Each lesson: blocks + optional widget + quiz.
+// Block types: { h, p } heading + paragraph, { list: [] }, { tip }, { err: [] } typical mistakes,
+// { say } what to say / call out, { num: [[label, value]] } key numbers, { widget: id }.
+// Numbers marked AFM come from the Bristell B23 AFM ADxC-73-001 rev. B4; technique comes from the
+// FAA Airplane Flying Handbook unless stated. "Orientačně" marks typical values to agree with the instructor.
+import { SRC_B23 } from './aircraft.js';
+
+const AFH = { t: 'FAA Airplane Flying Handbook FAA-H-8083-3C', url: 'https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/00_afh_full.pdf' };
+const PHAK = { t: 'FAA PHAK FAA-H-8083-25C', url: 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf' };
+const FEM = { t: 'EASA Flight Examiner Manual PPL(A), AMC1 FCL.235', url: 'https://www.easa.europa.eu/en/downloads/132056/en' };
+const VFRM = { t: 'ŘLP ČR VFR Příručka', url: 'https://aim.rlp.cz/vfrmanual/actual/enr_6_cz.html' };
+const LKLN = { t: 'VFR Příručka – LKLN', url: 'https://aim.rlp.cz/vfrmanual/actual/lkln_text_cz.html' };
+
+export const LESSON_GROUPS = [
+  { id: 'zem', title: 'Na zemi' },
+  { id: 'okruh', title: 'Okruh krok za krokem' },
+  { id: 'pristani', title: 'Přistání' },
+  { id: 'manevry', title: 'Manévry a ovládání' },
+  { id: 'trat', title: 'Navigace a trať' },
+  { id: 'zkouska', title: 'Instruktor a přezkoušení' },
+];
+
+export const LESSONS = [
+  // ───────────────────────── NA ZEMI ─────────────────────────
+  { id: 'pojizdeni', group: 'zem', icon: '🛞', title: 'Pojíždění a kormidla ve větru', mins: 6, src: [AFH, SRC_B23],
+    blocks: [
+      { p: 'Pojíždění je první chvíle, kdy instruktor vidí, jestli letadlo „vedeš“. Pomalu, plynule a s rukama na správném místě.' },
+      { h: 'Rychlost', list: ['Rychlost chůze až rychlé chůze. Na stojánce a kolem hangárů krokem.', 'Plyn ubírej dřív než brzdíš. Brzdy jen krátce a souměrně – ne pojíždět s nohou na brzdě.', 'Brzdy vyzkoušej hned po rozjetí (krátce přibrzdit), dokud jedeš pomalu.'] },
+      { h: 'Kormidla ve větru', p: 'Pravidlo pro příďový podvozek (FAA AFH): **„Do větru čelem – výškovka neutrál/přitažená, křidélko do větru. Vítr zezadu – výškovka potlačená, křidélko od větru.“** Pomůcka: **„Dive away from the wind“** – když fouká zezadu, „uteč střemhlav“ od větru.' },
+      { widget: 'taxi-wind' },
+      { h: 'Co říká AFM B23 (4.4.5)', list: ['Dokud olej nemá 50 °C, drž otáčky pod 2500. Nejlepší chlazení na zemi je při 2300–2500 ot.', 'Při větru nad 20 kt (10 m/s) pojížděj zvlášť opatrně; knipl drž neutrálně nebo vychýlený proti bočnímu větru.', 'Za pojíždění zkontroluj řízení příďového kola, brzdy a údaje polohy a kurzu na PFD/MFD.'] },
+      { tip: 'Než se rozjedeš: „Vrtule volná, kolem letadla nikdo, brzdy“. Pojíždění na stojánce si nahlas komentuj – instruktor slyší, že myslíš dopředu.' },
+      { err: ['Pojíždění moc rychle a pak brzdění „na zub“.', 'Ruka mimo knipl – v nárazu větru se zvedne křídlo.', 'Zatáčení brzdami místo řízení příďovým kolem (opotřebení, smyk).', 'Na vyčkávacím místě letadlo napříč nebo zády k větru při zkoušce motoru.'] },
+    ],
+    quiz: [
+      { id: 'l-poj-1', q: 'Vítr fouká zleva zezadu. Jak držíš knipl?', opts: ['Potlačený a vpravo (křidélko od větru)', 'Přitažený a vlevo', 'Neutrál', 'Potlačený a vlevo'], a: 0, ex: 'Vítr zezadu: výškovka dolů (potlačit), křidélko od větru – levé křidélko nahoru, tedy knipl vpravo. „Dive away from the wind.“' },
+      { id: 'l-poj-2', q: 'Vítr zprava zepředu. Knipl?', opts: ['Vpravo (do větru), výškovka neutrál/mírně přitažená', 'Vlevo a potlačit', 'Potlačit', 'Vpravo a potlačit'], a: 0, ex: 'Vítr zepředu: křidélko do větru (pravé křidélko nahoru, knipl doprava), výškovka neutrál nebo přitažená.' },
+      { id: 'l-poj-3', q: 'Kdy první zkouška brzd?', opts: ['Hned po rozjetí, pomalu', 'Na vyčkávacím místě', 'Až před dráhou', 'Nikdy, jsou zkontrolované'], a: 0, ex: 'Brzdy zkus hned po rozjetí, kdy máš ještě prostor a malou rychlost.' },
+    ] },
+
+  { id: 'motorovka', group: 'zem', icon: '🔧', title: 'Motorová zkouška a příprava kabiny bez stresu', mins: 6, src: [SRC_B23],
+    blocks: [
+      { p: 'Motorová zkouška je místo, kde se hodně lidí po pauze zasekne. Nespěchej – stojíš na zemi, nikdo tě nehoní. Na RADIO letišti počkej, až budeš hotov, na řízeném letišti klidně řekni „OKABC, potřebuji ještě dvě minuty“.' },
+      { h: 'Postup B23 (AFM 4.4.6) – co a proč', list: [
+        '**Postavit proti větru**, ne na štěrk (vrtule).',
+        '**Olej min. 50 °C** – jinak počkej a zahřívej.',
+        '**Páka vrtule plně vpřed**, **čerpadlo OFF**, **parkovací brzda**.',
+        '**Plyn 4000 ot.** – jen po dobu zkoušky (EGT).',
+        '**Zapalování L, BOTH, R, BOTH**: pokles max. **300 ot.**, rozdíl max. **115 ot.** Mezi okruhy vždy zpátky na BOTH a nech otáčky ustálit.',
+        '**Ohřev karburátoru**: pokles min. **150 ot.**, po vypnutí zpět na 4000.',
+        '**Vrtule**: protočit min. 4× celým rozsahem, pokles min. 200 ot. (s teplým motorem lze vynechat).',
+        '**Plný výkon**: rychlá akcelerace, min. **5500 ot.**, parametry v zelené → volnoběh.',
+        '**Čerpadlo ON**, tlak paliva; **nádrž LEVÁ**.'] },
+      { h: 'Příprava kabiny – pomůcka', p: 'Mnoho škol používá zkratku typu **„CIGAR TIP“** nebo vlastní flow (Controls, Instruments, Gas, Attitude/trim, Run-up, Takeoff briefing, Interior, Passenger). Pro B23 ale vždy platí checklist z AFM a školy – pomůcka je jen pojistka.' },
+      { tip: 'Při zkoušce zapalování koukej na otáčkoměr, ne na vrtuli. Čti si čísla nahlas: „Levé 4000 na 3860, minus 140. Obě. Pravé minus 120. Rozdíl 20, v pořádku.“' },
+      { err: ['Zkouška zapalování bez návratu na BOTH mezi L a R.', 'Zapomenutý ohřev karburátoru zapnutý na vzletu (ztráta výkonu).', 'Neutažený nebo nezamčený překryt (B23 checklist: ZAVŘEN A ZAMČEN).', 'Nevyjmutá pojistka záchranného padáku.'] },
+      { widget: 'magcheck' },
+    ],
+    quiz: [
+      { id: 'l-mot-1', q: 'L pokles 180, R pokles 260. Jdeš letět?', opts: ['Ano: oba ≤ 300, rozdíl 80 ≤ 115', 'Ne, R pokles je moc velký', 'Ne, rozdíl je moc velký', 'Jen s instruktorem'], a: 0, ex: 'AFM B23: pokles max. 300 ot., rozdíl max. 115 ot.' },
+      { id: 'l-mot-2', q: 'Při zkoušce zapalování otáčky vůbec neklesnou. Co to znamená?', opts: ['Podezření na vadné uzemnění okruhu (živé zapalování) – nelétat, technik', 'Výborný motor', 'Málo paliva', 'Studený olej'], a: 0, ex: 'Žádný pokles při přepnutí na jeden okruh naznačuje, že se okruh nevypíná (P-lead). Vrtule pak může „chytit“ i s vypnutým zapalováním – nebezpečné na zemi (FAA PHAK).' },
+      { id: 'l-mot-3', q: 'Na kterou nádrž vzlétáš v B23?', opts: ['Levou', 'Pravou', 'Plnější', 'Je to jedno'], a: 0, ex: 'Zpětné palivo z motoru se vrací jen do levé nádrže (AFM 7.10) – start a vzlet na levé.' },
+    ] },
+
+  // ───────────────────────── OKRUH ─────────────────────────
+  { id: 'okruh-prehled', group: 'okruh', icon: '⟲', title: 'Okruh LKLN: mapa, výšky, body', mins: 7, src: [LKLN, AFH],
+    blocks: [
+      { p: 'Okruh je základ všeho. Když máš okruh „v těle“, zbyde ti hlava na rádio, provoz a vítr. Na LKLN jsou **obě dráhy levé okruhy ve 2200 ft AMSL** (letiště 1188 ft → ~1000 ft nad zemí).' },
+      { widget: 'circuit-map' },
+      { h: 'Úseky a co se kde děje', list: [
+        '**Vzlet a stoupání po vzletu** (upwind): Vy 74, klapky zatáhnout při 74 / nad 150 ft, na ose dráhy.',
+        '**1. zatáčka** do polohy boční (crosswind): obvykle ne dřív než ~500 ft nad zemí a za koncem dráhy (dle školy).',
+        '**Boční**: dostoupat na 2200 ft, ohlédnout se po provozu.',
+        '**2. zatáčka** do polohy **po větru**: vyrovnat ve 2200 ft, výkon na cestovní, rychlost.',
+        '**Po větru**: hlášení, checklist před přistáním, odstup od dráhy kontroluj (dráha „na konci křídla“ / ve třetině křídla – dle typu).',
+        '**3. zatáčka** do polohy **před poslední zatáčkou** (base): když je práh dráhy ~45° za tebou.',
+        '**Před poslední zatáčkou**: ubrat, klesání, klapky.',
+        '**4. zatáčka** na **finále**: v ~500 ft nad zemí nebo výš, max. náklon 30°, nepřetáčet osu.',
+        '**Finále**: klapky 25°, **60 KIAS**, stabilizace, rozhodnutí „přistávám / průlet“.'] },
+      { h: 'Omezení hluku LKLN', p: 'Pod 2200 ft AMSL nepřelétávat obce Dobřany, Vodní Újezd, Chotěšov, Zbůch, Líně, Sulkov a Lhota (VFR Příručka LKLN 1.4). Okruh tedy plánuj tak, aby je míjel.' },
+      { tip: 'Opěrné body na zemi si najdi při prvním okruhu s instruktorem (vesnice, silnice, les). Na LKLN se vyplatí znát, nad čím otáčíš z polohy po větru – pak máš okruh stále stejně velký a přiblížení stejné.' },
+      { h: 'Okruh v číslech (B23)', num: [['Výška okruhu LKLN', '2200 ft AMSL (~1000 ft AGL)'], ['Stoupání Vy', '74 KIAS (AFM), ~690 ft/min'], ['Klapky po vzletu', 'zatáhnout při 74 KIAS, ne níž než 150 ft'], ['Finále', 'klapky 25°, 60 KIAS (AFM 4.4.12)'], ['Výkon na finále', 'asi 7″ Hg, otáčky > 2600 (AFM)'], ['Průlet', 'plný plyn, 65 KIAS, klapky 10° (AFM 4.4.13)']] },
+      { err: ['Moc velký okruh („cestovní let kolem letiště“).', 'Moc blízko na po větru → strmé, rychlé finále.', 'Pozdní 3. zatáčka → dlouhé ploché finále s velkým výkonem.', 'Přetočení osy na finále a „S-ka“ – zvlášť s větrem do zad v poslední zatáčce.'] },
+    ],
+    quiz: [
+      { id: 'l-okp-1', q: 'Jaký okruh a výška na LKLN?', opts: ['Obě dráhy levý, 2200 ft AMSL', 'RWY 24 levý, RWY 06 pravý, 2000 ft', 'Pravý, 1000 ft AMSL', 'Levý, 3000 ft'], a: 0, ex: 'VFR Příručka LKLN.', src: LKLN },
+      { id: 'l-okp-2', q: 'Kdy točíš z polohy po větru do polohy před poslední zatáčkou?', opts: ['Když je práh dráhy zhruba 45° za tebou', 'Hned na úrovni prahu', 'Až 3 NM za letištěm', 'Až po checklistu, kdykoli'], a: 0, ex: 'Běžné vodítko (FAA AFH): práh ~45° za křídlem. Ve větru do zad na finále točíš dřív, s větrem proti později.', src: AFH },
+      { id: 'l-okp-3', q: 'V poslední zatáčce se blížíš k ose rychle a hrozí přetočení. Co NEDĚLAT?', opts: ['Zvětšit náklon nad 30° a dotáhnout to', 'Přetočit osu a vrátit se mírnou zatáčkou', 'Průlet', 'Nechat letět rovně a srovnat se'], a: 0, ex: 'Strmá zatáčka nízko a pomalu + přitažení = riziko pádu v zatáčce (base-to-final stall-spin). Raději přetočit nebo průlet (FAA AFH).', src: AFH },
+    ] },
+
+  { id: 'okruh-vzlet', group: 'okruh', icon: '🛫', title: 'Vzlet a prvních 60 sekund', mins: 8, src: [SRC_B23, AFH],
+    blocks: [
+      { p: 'Prvních 60 sekund po vzletu je nejvytíženější a nejkritičtější fáze. Proto se všechno důležité rozhoduje **na zemi** (vzletový briefing) a ve vzduchu jen vykonáváš.' },
+      { h: 'Vzletový briefing (příklad, nahlas – výšky domluv se školou)', say: 'Vzlet z dráhy 24. Rozjezd: rychloměr žije, motor v zelené, jinak přerušuji. Do 150 ft porucha: přistávám přímo před sebe. Nad 150 ft: plocha s malou odchylkou, 67 uzlů. Nad 1000 ft: zvážím návrat. Po vzletu levá zatáčka po větru ve 2200.' },
+      { h: 'Rozjezd', list: ['Plyn plynule na plný (ne rychle – motor, směr).', 'Nohama drž osu – vrtule má sklon táhnout letadlo do strany, hlavně při zvedání příďového kola.', 'Kontrola: **„rychloměr žije“**, otáčky, tlak oleje.', 'B23: klapky **10°** (příprava kabiny AFM 4.4.6), příďové kolo ve **40**, odpoutání **50**, počáteční stoupání **64 KIAS** (AFM 4.4.7).'] },
+      { h: 'Po odpoutání – co přesně dělat', list: ['**Poloha** – nos na horizont do stoupací polohy, ne podle rychloměru „škubáním“.', '**Rychlost** – 64, pak zrychlit na **Vy 74**.', '**Klapky** zatáhnout při 74, ne níž než 150 ft.', '**Vyvážit** – po každé změně klapek a výkonu se síla v kniplu změní; vyvaž, ať knipl nedrží tvoje ruka.', '**Čerpadlo** ON do vyrovnání, pak OFF (AFM doporučuje po vyrovnání).', '**Kontrola motoru** v 500 ft: teploty, tlaky.'] },
+      { h: 'Boční vítr při vzletu', p: 'Křidélka **plně do větru** na začátku rozjezdu, s rostoucí rychlostí je postupně povoluj. Po odpoutání vyrovnej snos (kurz do větru, tzv. „krab“). B23 má demonstrovaný boční vítr **15 kt** – to není zákonný limit, ale vodítko.' },
+      { widget: 'xwind' },
+      { tip: 'Po vzletu se nesnaž hned točit nebo mluvit. Nejdřív: poloha – rychlost – klapky – vyvážení. Rádio až když letadlo letí samo. **Aviate – Navigate – Communicate.**' },
+      { err: ['Rychloměr nezkontrolovaný v rozjezdu (zalepené pitot).', 'Příliš strmé stoupání pod Vy – vyšší teploty motoru a riziko pádu při poruše.', 'Zatahování klapek moc brzy a nízko → propad.', 'Zapomenutý ohřev karburátoru – AFM: na vzletu VYPNUT.'] },
+    ],
+    quiz: [
+      { id: 'l-vzl-1', q: 'B23: odpoutání a počáteční stoupání?', opts: ['50 a 64 KIAS', '40 a 74', '55 a 60', '60 a 80'], a: 0, ex: 'AFM 4.4.7: příďové kolo 40, odpoutání 50, počáteční stoupání 64.' },
+      { id: 'l-vzl-2', q: 'V rozjezdu rychloměr ukazuje 0 i při 30 kt (podle pocitu). Co uděláš?', opts: ['Přerušit vzlet', 'Pokračovat podle GPS', 'Vzlétnout a zjistit to ve vzduchu', 'Zvednout příď a uvidíme'], a: 0, ex: '„Rychloměr žije“ je jedno z hlavních kritérií pro pokračování vzletu. Bez rychlosti nemáš jak létat okruh bezpečně.' },
+      { id: 'l-vzl-3', q: 'Boční vítr zleva při vzletu. Křidélka na začátku rozjezdu?', opts: ['Plně vlevo (do větru), postupně povolovat', 'Plně vpravo', 'Neutrál', 'Až po odpoutání'], a: 0, ex: 'FAA AFH: na začátku plná výchylka do větru, s rostoucí rychlostí méně.' },
+      { id: 'l-vzl-4', q: 'Jaký je demonstrovaný boční vítr B23?', opts: ['15 kt', '25 kt', '10 kt', '20 kt'], a: 0, ex: 'AFM 5.3.6.' },
+    ] },
+
+  { id: 'okruh-povetru', group: 'okruh', icon: '➡', title: 'Poloha po větru: hlášení, checklist, odstup', mins: 6, src: [SRC_B23, AFH, VFRM],
+    blocks: [
+      { p: 'Po větru je „kancelář“ okruhu: máš chvíli čas, ale je toho hodně. Rozdělit si to do pevného pořadí je tajemství klidu.' },
+      { h: 'Pořadí, které funguje (orientačně, domluv s instruktorem)', list: ['1. **Vyrovnat** ve 2200 ft, výkon nastavit, **vyvážit**.', '2. **Odstup** od dráhy zkontrolovat a opravit.', '3. **Hlášení**: „OKABC PO VĚTRU DRÁHY 24“ (+ úmysl: plné přistání / letmé).', '4. **Checklist před přistáním** (AFM 4.4.12): pásy, kabina, AP odpojen, plyn dle potřeby, **čerpadlo ON**, **světlo ON**, **ohřev karburátoru** při OAT < 10 °C nebo dle potřeby.', '5. **Provoz** – kde je ten, kdo je přede mnou? Kde budu točit?'] },
+      { h: 'Rychlost a výkon', p: 'AFM pro okruh konkrétní výkon neuvádí. Po větru se obvykle letí sníženou cestovní rychlostí, aby zbyl čas. Konkrétní otáčky/plnicí tlak si domluv s instruktorem a pak je dodržuj **vždy stejně** – stejný okruh = stejné přiblížení.' },
+      { say: 'OKABC PO VĚTRU DRÁHY 24, PLNÉ PŘISTÁNÍ' },
+      { tip: 'Kdo létá po pauze, nejčastěji nestíhá po větru. Řešení: jedna věc v jednu chvíli a nebát se prodloužit polohu po větru – na RADIO letišti to stačí ohlásit.' },
+      { err: ['Checklist až v poslední zatáčce.', 'Zapomenuté čerpadlo ON.', 'Ohřev karburátoru zapnutý až na krátkém finále.', 'Nesledování provozu – „přistávám za tím, koho nevidím“.'] },
+    ],
+    quiz: [
+      { id: 'l-pov-1', q: 'Kdy podle AFM B23 zapnout ohřev karburátoru před přistáním?', opts: ['Při OAT pod 10 °C nebo dle potřeby', 'Vždy', 'Nikdy', 'Jen v zimě nad 0 °C'], a: 0, ex: 'AFM 4.4.12: Carburettor heat ON at <10 °C OAT or as required. V teplém vzduchu ne – zbytečně zatěžuje motor.' },
+      { id: 'l-pov-2', q: 'Co z toho NENÍ v checklistu B23 před přistáním?', opts: ['Záchranný padák zajistit', 'Autopilot odpojit', 'Palivové čerpadlo ON', 'Přistávací světlo ON'], a: 0, ex: 'AFM 4.4.12: pásy, kabina, AP odpojit, plyn, čerpadlo ON, světlo ON, ohřev karburátoru; na finále klapky 25°, 60 KIAS, vyvážení, vrtule MAX, plyn ~7″.' },
+    ] },
+
+  { id: 'okruh-base', group: 'okruh', icon: '↩', title: 'Před poslední zatáčkou a finále: energie pod kontrolou', mins: 8, src: [SRC_B23, AFH],
+    blocks: [
+      { p: '**Poloha (nos) řídí rychlost, výkon řídí sestup** – tak to učí FAA pro přiblížení. Když jsi pomalý: potlač. Když jsi nízko: přidej výkon. Obojí najednou se pak doladí.' },
+      { widget: 'energy' },
+      { h: 'Před poslední zatáčkou', list: ['Ubrat výkon, začít klesat.', 'Klapky postupně (B23: plné přistávací klapky **25°** se dávají na finále, AFM).', 'Odhadni: jsem vysoko/nízko? Podle toho buď dřív, nebo později točit na finále.'] },
+      { h: 'Finále (AFM B23 4.4.12)', num: [['Klapky', '25°'], ['Rychlost', '60 KIAS'], ['Vrtule', 'MAX (plně vpřed)'], ['Plyn', 'asi 7″ Hg, otáčky > 2600'], ['Nárazy', '+ polovina gust factoru (FAA AFH)']] },
+      { h: 'Stabilizované přiblížení – „brána“', p: 'Nejpozději ve **300 ft nad zemí** (doporučení řady škol; FAA uvádí kritéria stabilizace) musí být: na ose, na sestupu, přistávací konfigurace, rychlost **−5 / +10 kt**, rozumné klesání. Pokud ne: **průlet**. Bez debaty, bez studu.' },
+      { widget: 'sight-picture' },
+      { tip: 'Zaměřovací bod (aiming point) na dráze: když se v okně posouvá **nahoru**, nedoletíš (jsi nízko). Když **dolů** (mizí pod nos), přeletíš (jsi vysoko). Když stojí – letíš na něj.' },
+      { err: ['Honění rychlosti plynem a sestupu výškovkou současně bez plánu.', 'Pozdní klapky → vysoko a rychle.', 'Nízké a ploché přiblížení „na výkon“ – při poruše nedoletíš.', 'Sledování rychloměru místo okna na krátkém finále.'] },
+    ],
+    quiz: [
+      { id: 'l-fin-1', q: 'Na finále: rychlost 60 správně, ale zaměřovací bod se v okně posouvá nahoru. Co uděláš?', opts: ['Přidám výkon (jsem nízko), nos podrží rychlost', 'Přitáhnu', 'Uberu výkon', 'Vysunu klapky'], a: 0, ex: 'Bod jde nahoru = nedoletím = jsem nízko. Výkon přidat; přitažením bez výkonu jen ztratíš rychlost.' },
+      { id: 'l-fin-2', q: 'Jsi vysoko a rychle ve 600 ft. Co pomůže nejdřív?', opts: ['Výkon na volnoběh, klapky (pod VFE), nos udrží rychlost; když to ve 300 ft nesedí – průlet', 'Potlačit', 'Strmá zatáčka', 'Přistát dlouze'], a: 0, ex: 'Ubrat výkon a zvýšit odpor klapkami. Potlačení jen zvýší rychlost.' },
+      { id: 'l-fin-3', q: 'Vítr 15 kt, nárazy 25 kt. Rychlost na finále B23?', opts: ['60 + 5 = 65 KIAS', '60', '85', '75'], a: 0, ex: 'Gust factor 10 kt, přidej polovinu = 5 kt.' },
+      { id: 'l-fin-4', q: 'Kdy na B23 dáváš klapky 25°?', opts: ['Na finále (AFM: In final approach – flaps 25°)', 'Po větru', 'Na začátku rozjezdu', 'Až po dosednutí'], a: 0, ex: 'AFM 4.4.12.' },
+    ] },
+
+  // ───────────────────────── PŘISTÁNÍ ─────────────────────────
+  { id: 'podrovnani', group: 'pristani', icon: '🛬', title: 'Podrovnání a dosednutí', mins: 8, src: [AFH, SRC_B23],
+    blocks: [
+      { p: 'Přistání je tam, kde se po pauze ztratí nejvíc jistoty. Dobrá zpráva: **dobré přistání je výsledek dobrého přiblížení**. Když je finále stabilní, přistání je „jen“ podrovnání.' },
+      { h: 'Kam koukat', p: '**Na konec dráhy**, ne před nos. Periferní vidění ti řekne výšku, pohled do dálky polohu. Kdo kouká těsně před letadlo, podrovná pozdě nebo „spadne“.' },
+      { h: 'Sekvence', list: ['Krátké finále: zaměřovací bod, rychlost 60.', 'Nad prahem (cca 10–20 ft): **plyn zavřít** (AFM: Throttle – close).', 'Podrovnání: plynule zvedat nos tak, aby letadlo letělo vodorovně těsně nad dráhou.', 'Vydržet (hold-off): dál pomalu přitahovat, jak klesá rychlost – letadlo „usedne“ samo.', 'Dosednout **na hlavní kola** (AFM), příďové kolo nechat dosednout jemně.', 'Dojezd: držet osu nohama, knipl k sobě (odlehčit příď), brzdy dle potřeby, **klapky zatáhnout** až na dojezdu/po uvolnění.'] },
+      { widget: 'flare' },
+      { h: 'Když to nevyjde', list: ['**Vysoké podrovnání** (letadlo „visí“ vysoko): drž polohu, trochu výkonu, nebo průlet. Nepotlačovat!', '**Balónování** (po přitažení stoupá): drž polohu, nech klesnout, případně výkon; velké balónování = průlet.', '**Odskok**: malý → výkon a znovu přistávací poloha; velký → průlet. Nikdy nepotlačovat k zemi (porpoising).', '**Plovoucí let** (moc rychle): nenutit k zemi, počkat; když dochází dráha → průlet.'] },
+      { tip: 'Průlet je vždy legitimní odpověď. Rozhodnutí „průlet“ uděláš dřív, když si ho předem řekneš: „Pokud nebudu stabilní ve 300 ft nebo nedosednu v první třetině – průlet.“' },
+      { err: ['Pohled těsně před nos.', 'Podrovnání moc brzy a „vyčerpání“ výšky.', 'Potlačení při odskoku.', 'Dosednutí na příďové kolo (rychlé přistání).', 'Brzdění s přitaženým kniplem v boku.'] },
+    ],
+    quiz: [
+      { id: 'l-pod-1', q: 'Po dosednutí letadlo odskočí asi 1 m. Co uděláš?', opts: ['Udržím polohu, přidám trochu výkonu a nechám znovu dosednout; při velkém odskoku průlet', 'Potlačím k zemi', 'Prudce přitáhnu', 'Zavřu plyn a brzdím'], a: 0, ex: 'FAA AFH: potlačení vede k nárazu na příďové kolo a „porpoisingu“.' },
+      { id: 'l-pod-2', q: 'Kam se díváš při podrovnání?', opts: ['Na konec dráhy / do dálky', 'Těsně před nos', 'Na rychloměr', 'Na zaměřovací bod pod sebou'], a: 0, ex: 'Pohled do dálky dává polohu, periferie výšku.' },
+      { id: 'l-pod-3', q: 'B23: kdy zavřít plyn při normálním přistání?', opts: ['Těsně před podrovnáním (AFM: Throttle – close)', 'Na finále v 500 ft', 'Až po dosednutí', 'Nikdy'], a: 0, ex: 'AFM 4.4.14. Na finále je plyn ~7″, při podrovnání se zavírá.' },
+    ] },
+
+  { id: 'bocni-vitr', group: 'pristani', icon: '🌬', title: 'Přistání s bočním větrem', mins: 8, src: [AFH, SRC_B23],
+    blocks: [
+      { p: 'Boční vítr je druhý největší strašák. Postup je přitom jednoduchý a dá se natrénovat.' },
+      { widget: 'xwind' },
+      { h: 'Dvě metody (FAA AFH)', list: ['**Krab (crab)**: na finále drž kurz proti větru, letadlo letí po ose „bokem“. Těsně před dosednutím směrovkou srovnat podélnou osu s dráhou a křidélky zabránit snosu.', '**Skluz (wing-low / sideslip)**: křídlo do větru dolů (křidélka), směrovkou udržet podélnou osu rovnoběžně s dráhou. Na dosednutí kolo **na straně větru první**.'] },
+      { p: 'Většina instruktorů učí kombinaci: krab na finále, skluz od krátkého finále do dosednutí. Na dojezdu **křidélka postupně plně do větru**.' },
+      { h: 'Limity', p: 'B23 demonstrovaný boční vítr **15 kt** (AFM 5.3.6). Pro první lety po pauze si dej **osobní limit nižší** – třeba 8–10 kt – a zvyšuj ho s instruktorem.' },
+      { tip: 'Rychlý odhad boční složky: úhel 30° → polovina větru, 45° → ~0,7×, 60° → ~0,9×. (sin 30° = 0,5; sin 45° ≈ 0,7; sin 60° ≈ 0,87).' },
+      { err: ['Dosednutí v krabu (boční zatížení podvozku).', 'Povolení křidélek po dosednutí – vítr zvedne křídlo.', 'Moc velký skluz bez korekce směrovkou – letadlo zatáčí.'] },
+    ],
+    quiz: [
+      { id: 'l-bv-1', q: 'Vítr 30° od osy, 12 kt. Boční složka?', opts: ['6 kt', '12 kt', '10 kt', '3 kt'], a: 0, ex: '12 × sin 30° = 6 kt.' },
+      { id: 'l-bv-2', q: 'Vítr 60° od osy, 14 kt. Boční složka (zhruba)?', opts: ['12 kt', '7 kt', '14 kt', '4 kt'], a: 0, ex: '14 × 0,87 ≈ 12 kt.' },
+      { id: 'l-bv-3', q: 'Při metodě skluzu: které kolo dosedne první?', opts: ['Hlavní kolo na straně větru', 'Příďové', 'Na straně od větru', 'Všechna najednou'], a: 0, ex: 'Křídlo do větru je níž, kolo pod ním dosedne první.' },
+      { id: 'l-bv-4', q: 'Po dosednutí s bočním větrem zprava, křidélka?', opts: ['Postupně plně doprava (do větru)', 'Neutrál', 'Doleva', 'Nezáleží'], a: 0, ex: 'Jak klesá rychlost, potřebuješ víc výchylky, aby vítr nezvedl návětrné křídlo.' },
+    ] },
+
+  { id: 'prulet', group: 'pristani', icon: '↗', title: 'Průlet (go-around) – nejlepší kamarád', mins: 5, src: [SRC_B23, AFH, VFRM],
+    blocks: [
+      { p: 'Průlet je normální manévr, ne selhání. Instruktoři i zkoušející hodnotí, jestli ho uděláš **včas a čistě**. Kdo po pauze udělá průlet, ukazuje dobrý úsudek.' },
+      { h: 'B23 (AFM 4.4.13)', list: ['**Plyn plně vpřed**', '**Ohřev karburátoru VYP**', '**Zrychlit na 65 KIAS**', '**Klapky 10°**', '**Vyvážit**', '**Klapky zatáhnout** při Vy 74 nebo ve 150 ft', 'Dál normální stoupání'] },
+      { h: 'Co hlídat', list: ['S plným výkonem a vyváženým letadlem na přiblížení se nos zvedá výrazně – **drž ho tlakem na knipl** a hned vyvaž.', 'Klapky postupně, ne naráz – jinak propad.', 'Při průletu uhni mírně stranou (k straně okruhu), ať vidíš na dráhu a provoz pod sebou, pokud tak určí škola nebo ATC.'] },
+      { say: 'OKABC PROVÁDÍM PRŮLET' },
+      { tip: 'Natrénuj „průletové ruce“ na židli: ruka plyn vpřed – pohled ven – rychlost – klapky – vyvážit. Po 10 opakováních to jde samo.' },
+    ],
+    quiz: [
+      { id: 'l-pru-1', q: 'Průlet B23 – pořadí prvních tří kroků?', opts: ['Plyn plně, ohřev karburátoru VYP, rychlost 65', 'Klapky 0, plyn, rychlost', 'Rádio, plyn, klapky', 'Rychlost 74, klapky 0, plyn'], a: 0, ex: 'AFM 4.4.13.' },
+      { id: 'l-pru-2', q: 'Proč klapky z 25° nejdřív jen na 10°?', opts: ['Aby letadlo nepropadlo – klapky 10° dávají vztlak a přijatelný odpor', 'Kvůli rádiu', 'Kvůli palivu', 'Je to jedno'], a: 0, ex: 'Rychlé zatažení všech klapek nízko nad zemí = ztráta vztlaku a propad.' },
+    ] },
+
+  { id: 'kratka-mekka', group: 'pristani', icon: '📏', title: 'Krátká a měkká plocha', mins: 5, src: [SRC_B23, AFH],
+    blocks: [
+      { h: 'Krátký vzlet (AFM 4.4.8)', list: ['Celá délka dráhy, klapky 10°, brzdy držet, plný plyn, uvolnit po nárůstu otáček.', 'Odlehčit příďové kolo co nejdřív.', 'Po odpoutání v přízemním efektu zrychlit na **64 KIAS (s překážkou)** / **75 KIAS (bez překážky)**.', 'Klapky zatáhnout při 74 nebo ve 150 ft.'] },
+      { h: 'Krátké přistání (AFM 4.4.14.1)', list: ['Plyn **úplně zavřít před podrovnáním**.', 'Dosednout na hlavní kola, minimální plování.', 'Po dosednutí **povolit knipl**, maximální brzdění, zatáhnout klapky.'] },
+      { h: 'Měkké přistání (AFM 4.4.14.2)', list: ['Dosednout na hlavní kola; počítat s velkým třením.', 'Před dosednutím **přidat trochu výkonu**, aby výškovka zůstala účinná a příď nepadla.', 'Po dosednutí plyn na volnoběh a **postupně přitahovat**, příď držet nahoře; **nebrzdit**.'] },
+      { tip: 'Tráva prodlužuje: AFM B23 dává pro vzlet z trávy ×1,14 a pro přistání na trávě ×1,18 (mokro ×1,15). Počítej s tím při plánování.' },
+    ],
+    quiz: [
+      { id: 'l-km-1', q: 'Měkké přistání: brzdy na dojezdu?', opts: ['Nebrzdit, příď držet nahoře', 'Maximálně', 'Jen levou', 'Hned po dosednutí'], a: 0, ex: 'AFM 4.4.14.2: Avoid braking during roll out.' },
+      { id: 'l-km-2', q: 'Krátké přistání: kdy zavřít plyn?', opts: ['Úplně před podrovnáním', 'Po dosednutí', 'V 500 ft', 'Nezavírat'], a: 0, ex: 'AFM 4.4.14.1.' },
+    ] },
+
+  // ───────────────────────── MANÉVRY ─────────────────────────
+  { id: 'poloha-vykon', group: 'manevry', icon: '🎚', title: 'Poloha + výkon = výkonnost (pitch & power)', mins: 6, src: [AFH, SRC_B23],
+    blocks: [
+      { p: 'Nejdůležitější dovednost: nastavit **polohu** (nos vůči horizontu) a **výkon**, **vyvážit** a nechat letadlo letět. Neletět podle ručiček, ale podle okna – ručičky jen kontroluješ.' },
+      { h: 'Postup změny režimu: PAT', list: ['**P**ower – výkon', '**A**ttitude – poloha', '**T**rim – vyvážení'] },
+      { p: 'Pro přechod do stoupání: poloha → výkon → vyvážení (APT). Pro vyrovnání ze stoupání: poloha → nech zrychlit → výkon → vyvážení. Do klesání: výkon → poloha → vyvážení.' },
+      { h: 'B23 v číslech (AFM 7.9.3 a 4.4.11)', num: [['Stoupání Vy', 'plný plyn, 5500 ot., 74 KIAS (~690 ft/min)'], ['Traťové stoupání', 'plný plyn, 5400 ot., 80 KIAS'], ['Cestovní 65 %', '26″ Hg, 4800 ot.'], ['Cestovní 75 %', '26″ Hg, 5000 ot.'], ['Klesání', '15–17″ Hg, 4500 ot., 90–100 KIAS ≈ 500 ft/min'], ['Max. trvalý ve vodorovném letu', '27″ Hg, 5500 ot.']] },
+      { tip: 'Konstantní rychlost vrtule: **přidávej nejdřív otáčky, pak plnicí tlak; ubírej nejdřív plnicí tlak, pak otáčky** – motor tak nepracuje s vysokým tlakem na nízkých otáčkách. AFM 4.4.9 v poznámce doporučuje zvážit včasné snížení „nejdřív otáček, pak plnicího tlaku“ po vzletu kvůli hluku a namáhání motoru – drž se postupu školy.' },
+      { widget: 'pitch-power' },
+      { err: ['Honění ručiček (vario, výškoměr) – vždy se zpožděním.', 'Neletět vyvážený – ruka unavená, let nepřesný.', 'Zapomenout na rozhlížení – 80 % pozornosti venku.'] },
+    ],
+    quiz: [
+      { id: 'l-pp-1', q: 'B23: nastavení pro klesání podle AFM?', opts: ['15–17″, 4500 ot., 90–100 KIAS (~500 ft/min)', 'Volnoběh, 5800 ot.', '26″, 5000 ot.', '7″, 2600 ot.'], a: 0, ex: 'AFM 4.4.11. Neubírat plyn úplně z velké výšky – motor vychladne.' },
+      { id: 'l-pp-2', q: 'Cestovní 75 % výkonu B23?', opts: ['26″ Hg, 5000 ot.', '29″, 5800', '20″, 4000', '15″, 4500'], a: 0, ex: 'AFM 7.9.3.' },
+      { id: 'l-pp-3', q: 'Při zvyšování výkonu s vrtulí se stálými otáčkami nejdřív…', opts: ['Otáčky (páka vrtule), pak plyn', 'Plyn, pak otáčky', 'Obojí najednou', 'Jen plyn'], a: 0, ex: 'Pravidlo „otáčky nahoru první, dolů poslední“ chrání motor před vysokým plnicím tlakem při nízkých otáčkách (FAA PHAK). Rotax limity: při 29″ min. 5200 ot. (AFM 5.3.1).' },
+    ] },
+
+  { id: 'zatacky', group: 'manevry', icon: '↻', title: 'Zatáčky, strmé zatáčky a rozhlížení', mins: 6, src: [AFH, FEM],
+    blocks: [
+      { h: 'Normální zatáčka', list: ['Rozhlédnout se (nejdřív na stranu zatáčky, pak i za sebe).', 'Křidélka + směrovka současně (kulička uprostřed).', 'Při náklonu přitáhnout, aby neklesal nos.', 'Vyrovnání o ~polovinu náklonu dřív před cílovým kurzem.'] },
+      { h: 'Strmá zatáčka 45° (zkouška)', list: ['Rychlost pod VA (B23 VA 99 KIAS).', 'Při náklonu přidat výkon a přitáhnout – vztlak musí být větší (násobek ~1,4 g při 45°).', 'Drž polohu nosu vůči horizontu, výšku ±150 ft (tolerance zkoušky).', 'Vyrovnat plynule, ubrat výkon a uvolnit přitažení – jinak stoupáš.'] },
+      { widget: 'bank' },
+      { tip: 'Rychlost pádu roste s náklonem: při 30° asi ×1,07, při 45° ×1,19, při 60° ×1,41. B23 AFM: pád v zatáčce 30° s klapkami 0° je 55 KIAS (vodorovně 51).' },
+      { err: ['Ztráta výšky v zatáčce (málo přitažení).', 'Stoupání po vyrovnání.', 'Zatáčení „jen křidélky“ – kulička mimo střed.', 'Strmá zatáčka nízko u země.'] },
+    ],
+    quiz: [
+      { id: 'l-zat-1', q: 'Násobek zatížení ve vodorovné zatáčce 60°?', opts: ['2 g', '1,4 g', '1,15 g', '3 g'], a: 0, ex: 'n = 1/cos 60° = 2.' },
+      { id: 'l-zat-2', q: 'Tolerance výšky při zkoušce PPL (manévry)?', opts: ['±150 ft', '±50 ft', '±300 ft', '±500 ft'], a: 0, ex: 'AMC1 FCL.235 (jednomotorová letadla): výška ±150 ft, kurz ±10°, rychlost +15/−5 kt.', src: FEM },
+      { id: 'l-zat-3', q: 'Pádová rychlost B23 v zatáčce 30°, klapky 0°?', opts: ['55 KIAS', '51', '44', '62'], a: 0, ex: 'AFM 5.2.2.', src: SRC_B23 },
+    ] },
+
+  { id: 'pady', group: 'manevry', icon: '⚠', title: 'Pomalý let a pády – bez strachu', mins: 7, src: [AFH, SRC_B23],
+    blocks: [
+      { p: 'Pády jsou pro hodně lidí strašák. Pomáhá vědět, že pád je jen **překročení kritického úhlu náběhu** – a lék je vždy stejný: **zmenšit úhel náběhu (potlačit)**.' },
+      { h: 'Vybrání pádu (FAA AFH)', list: ['**Potlačit**, dokud nezmizí varování / třesení.', '**Křídla vyrovnat** (s menším úhlem náběhu jsou křidélka zase účinná; padající křídlo hlídat směrovkou).', '**Výkon** přidat (plný plyn, ohřev karburátoru vyp.).', '**Vybrat** do stoupání nebo vodorovného letu bez druhotného pádu.'] },
+      { h: 'B23 – pádové rychlosti (AFM, MTOW)', num: [['Klapky 0°', '51 KIAS'], ['Klapky 10°', '47 KIAS'], ['Klapky 25°', '44 KIAS'], ['Zatáčka 30° (0°/10°/25°)', '55 / 50 / 47 KIAS'], ['Ztráta výšky při pádu', 'asi 260 ft (AFM 5.2.2)']] },
+      { h: 'Kde hrozí nejvíc', list: ['Poslední zatáčka (base → finále) s přetočením osy a přitahováním.', 'Průlet s plnými klapkami a strmou polohou.', 'Porucha motoru po vzletu se stoupací polohou.', 'Vysoké podrovnání.'] },
+      { tip: 'Na prvních letech po pauze si s instruktorem pády zopakuj ve výšce. Ruka si vzpomene rychle a strach se zmenší.' },
+    ],
+    quiz: [
+      { id: 'l-pad-1', q: 'Co je první krok při vybírání pádu?', opts: ['Zmenšit úhel náběhu (potlačit)', 'Plný plyn', 'Křidélka proti padajícímu křídlu', 'Klapky zatáhnout'], a: 0, ex: 'FAA AFH. Křidélka proti padajícímu křídlu v pádu mohou situaci zhoršit.' },
+      { id: 'l-pad-2', q: 'B23 pádová rychlost s klapkami 25°?', opts: ['44 KIAS', '51', '47', '55'], a: 0, ex: 'AFM 2.2.' },
+    ] },
+
+  { id: 'nouzove-simulace', group: 'manevry', icon: '🌾', title: 'Simulovaná porucha motoru (high/low key)', mins: 7, src: [AFH, SRC_B23, FEM],
+    blocks: [
+      { p: 'Při přezkoušení a na kontrolním letu instruktor stáhne plyn a řekne „porucha motoru“. Cílem je ukázat **správné pořadí** a rozumný výběr plochy – ne dokonalé přistání.' },
+      { h: 'ABC (pomůcka mnoha škol)', list: ['**A** – Airspeed: rychlost klouzání **67 KIAS**, vyvážit.', '**B** – Best field: nejlepší plocha v dosahu, nejlépe proti větru.', '**C** – Checklist / Cause: příčina (palivo – kohout, čerpadlo, ohřev karburátoru, zapalování), restart dle 3.3 ve výšce.', '**D** – Declare: MAYDAY, 7700.', '**E** – Execute: příprava na přistání (palivo OFF, zapalování OFF, pásy, Master OFF až po klapkách).'] },
+      { h: 'Plánování plochy', list: ['Vyber plochu **pod sebou nebo kousek před sebou** – snazší než doletět daleko.', 'Plán okruhu kolem plochy: „high key“ (nad koncem plochy), „low key“ (na úrovni prahu bokem), finále. Výšky key bodů jsou praxe instruktorů, ne předpis.', 'Klapky až když máš plochu jistě „v kapse“. Raději vysoko a pak klapky/skluz než nízko.'] },
+      { widget: 'glide' },
+      { tip: 'Klouzavost B23 AFM přímo neuvádí. Pro odhad používej pozorování z letu s instruktorem (kolik ft/min klesáš při 67 KIAS s volnoběhem) a počítej s rezervou – AFM 3.5 upozorňuje, že při poruše motoru nebo regulátoru vrtule může nastat netestovaný stav a klouzavost se může dál zhoršit.' },
+    ],
+    quiz: [
+      { id: 'l-ns-1', q: 'První věc po „poruše motoru“?', opts: ['Rychlost klouzání 67 KIAS a vyvážit', 'MAYDAY', 'Hledat příčinu', 'Klapky 25°'], a: 0, ex: 'Aviate first.' },
+      { id: 'l-ns-2', q: 'Plocha je jistá, ale jsi vysoko. Co uděláš?', opts: ['Klapky, případně skluz; okruh kolem plochy prodloužit', 'Potlačit a zrychlit', 'Vybrat vzdálenější plochu', 'Zapnout motor'], a: 0, ex: 'Vysoko se dá opravit, nízko ne.' },
+    ] },
+
+  // ───────────────────────── TRAŤ ─────────────────────────
+  { id: 'navigace', group: 'trat', icon: '🧭', title: 'Navigace v praxi: vítr, čas, 1:60', mins: 9, src: [PHAK],
+    blocks: [
+      { p: 'Na trati po pauze nejvíc pomáhá jednoduchost: kurz, čas, výrazné body a pravidlo 1 : 60. GPS je výborná pomůcka, ale **mapa a hodinky** musí fungovat i bez ní.' },
+      { h: 'Vítr a kurz', p: 'Opravu na vítr odhadneš: **max. úhel opravy (°) ≈ vítr (kt) × 60 / TAS (kt)**. Při TAS 100 kt a větru 20 kt přímo z boku je to ~12°. Ze šikma menší (× sin úhlu).' },
+      { widget: 'wind-triangle' },
+      { h: 'Pravidlo 1 : 60', p: '1 NM stranou na 60 NM = 1°. Když po 20 NM jsi 2 NM vpravo od tratě, odchylka je 2 × 60 / 20 = **6°**. Pro návrat na **cíl** (zbývá 40 NM) přidej ještě 2 × 60 / 40 = 3°, celkem **9° vlevo**.' },
+      { widget: 'one-in-sixty' },
+      { h: 'Ztráta orientace – 5C (pomůcka)', list: ['**Climb** – stoupat (lepší výhled, spojení), pokud to počasí dovolí.', '**Communicate** – PRAHA INFORMATION, případně 121,5.', '**Confess** – přiznat si to včas.', '**Comply** – řídit se radami.', '**Conserve** – šetřit palivo (ekonomický režim).'] },
+      { tip: 'Na trati si každých 10 minut udělej „FREDA“ (Fuel, Radio, Engine, Direction-indicator/kompas, Altimeter) – pomůcka z výcviku, ne předpis. Rychle a pravidelně.' },
+    ],
+    quiz: [
+      { id: 'l-nav-1', q: 'TAS 100 kt, vítr 20 kt přímo z boku. Max. oprava?', opts: ['~12°', '~20°', '~5°', '~30°'], a: 0, ex: '20 × 60 / 100 = 12°.' },
+      { id: 'l-nav-2', q: 'Po 30 NM jsi 3 NM vlevo od tratě, do cíle zbývá 30 NM. O kolik opravíš kurz na cíl?', opts: ['12° vpravo', '6° vpravo', '3° vpravo', '12° vlevo'], a: 0, ex: '3 × 60/30 = 6° (odchylka) + 3 × 60/30 = 6° (návrat) = 12° vpravo.' },
+      { id: 'l-nav-3', q: 'GS 90 kt, vzdálenost 30 NM. Čas?', opts: ['20 min', '30 min', '15 min', '33 min'], a: 0, ex: '30 / 90 × 60 = 20 min.' },
+      { id: 'l-nav-4', q: 'Spotřeba 18 l/h, let 1 h 20 min + rezerva 30 min. Minimum paliva?', opts: ['33 l', '24 l', '18 l', '40 l'], a: 0, ex: '1 h 50 min × 18 l/h = 33 l (bez pojíždění a nepředvídaného).' },
+    ] },
+
+  { id: 'vypocty', group: 'trat', icon: '🧮', title: 'Rychlé počty v hlavě', mins: 5, src: [PHAK],
+    blocks: [
+      { h: 'Užitečné převody', num: [['1 NM', '1,852 km'], ['1 kt', '1,852 km/h'], ['1 m', '3,28 ft'], ['1 ft', '0,305 m'], ['1 hPa', '~27–30 ft výšky u země'], ['1 USG', '3,785 l'], ['Palivo', '0,72 kg/l (AVGAS/autobenzín, AFM B23)']] },
+      { h: 'Sestup', p: '**Sestup 3°** ≈ 300 ft na 1 NM. Klesací rychlost (ft/min) ≈ **GS × 5** (např. 90 kt → 450 ft/min). Kdy začít klesat: výška k ztrátě (ft) / 300 = NM před bodem.' },
+      { h: 'Výškoměr', p: '**„High to low – look out below“**: když letíš z tlakové výše do níže a nepřenastavíš QNH, výškoměr ukazuje víc, než ve skutečnosti máš – jsi níž, než si myslíš.' },
+      { h: 'Teplota a hustota', p: 'Hustotní výška roste s teplotou: zhruba **120 ft na každý 1 °C nad ISA**. V létě na letišti ve 1200 ft při 30 °C (ISA by bylo ~13 °C) je hustotní výška asi 1200 + 17 × 120 ≈ 3200 ft – delší rozjezd, horší stoupání.' },
+      { widget: 'density-alt' },
+    ],
+    quiz: [
+      { id: 'l-poc-1', q: 'Kolik ft/min klesáš na 3° sestupu při GS 80 kt?', opts: ['~400', '~800', '~200', '~600'], a: 0, ex: 'GS × 5 = 400 ft/min.' },
+      { id: 'l-poc-2', q: 'Máš klesnout 3000 ft do bodu na 3° sestupu. Kolik NM předem?', opts: ['10 NM', '3 NM', '30 NM', '5 NM'], a: 0, ex: '3000 / 300 = 10 NM.' },
+      { id: 'l-poc-3', q: 'Letíš z výše do níže bez přenastavení QNH. Skutečná výška je…', opts: ['Nižší než ukazuje výškoměr', 'Vyšší', 'Stejná', 'Nedá se říct'], a: 0, ex: '„High to low – look out below“ (FAA PHAK).' },
+    ] },
+
+  // ───────────────────────── INSTRUKTOR ─────────────────────────
+  { id: 'prvni-let', group: 'zkouska', icon: '🤝', title: 'První let s instruktorem po roce', mins: 6, src: [AFH],
+    blocks: [
+      { p: 'Instruktor není zkoušející. Jeho cílem je, abys odletěl bezpečně – a ty mu v tom můžeš hodně pomoct tím, že řekneš, co potřebuješ.' },
+      { h: 'Před letem – řekni to nahlas', list: ['„Neletěl jsem od srpna, mám 45 hodin, chci si zopakovat okruhy, přistání a nouzové postupy.“', '„Pády a průlety bych si rád udělal ve výšce.“', '„Když něco budu dělat špatně, řekněte mi to klidně hned – učím se rychleji.“', '„Domluvme si předání řízení: ,Mám řízení‘ – ,Máš řízení‘ – ,Mám řízení‘.“'] },
+      { h: 'Plán prvního letu (návrh)', list: ['Obchůzka a příprava společně, ty komentuješ.', 'Okruh 1: ty letíš, instruktor jen sleduje.', 'Okruh 2–3: zlepšení podle debriefingu.', 'Ve výšce: pomalý let, pád, strmé zatáčky.', 'Simulovaná porucha motoru v okruhu.', 'Průlet z krátkého finále.', '2–3 přistání do plného zastavení.'] },
+      { h: 'Když to nejde', p: 'Je normální, že první okruh bude „cizí“. Zjednoduš si to: pomalejší tempo, delší poloha po větru, checklist nahlas. **Nehodnoť se podle prvního okruhu, ale podle třetího.**' },
+      { h: 'Debriefing – zeptej se', list: ['Co bylo bezpečné a co ne?', 'Jednu věc, kterou mám příště udělat jinak?', 'Mohu příště letět sám, nebo ještě jeden let spolu?'] },
+      { tip: 'Strach je informace, ne slabost. Když si nejsi jistý, řekni „nevím, ukažte mi to“. Pilot, který se ptá, je bezpečnější než pilot, který předstírá.' },
+    ],
+    quiz: [
+      { id: 'l-ins-1', q: 'Jak správně předat řízení?', opts: ['„Máš řízení“ – „Mám řízení“ – (potvrzení) „Máš řízení“', 'Pustit knipl', 'Kývnout', 'Říct „teď ty“'], a: 0, ex: 'Trojí potvrzení zabrání situaci, kdy neřídí nikdo.' },
+    ] },
+
+  { id: 'zkouska-kriteria', group: 'zkouska', icon: '🎓', title: 'Co hodnotí zkoušející (a instruktor)', mins: 5, src: [FEM],
+    blocks: [
+      { p: 'Přezkoušení odbornosti (prodloužení SEP) i kontrolní let hodnotí podobné věci jako zkouška PPL. Tolerance pro jednomotorová letadla podle AMC1 FCL.235:' },
+      { num: [['Výška (normální let)', '±150 ft'], ['Výška (simulovaná vážná nouze)', '±200 ft'], ['Kurz / tratě (normálně)', '±10°'], ['Kurz / tratě (simulovaná nouze)', '±15°'], ['Rychlost – vzlet a přiblížení', '+15 / −5 kt'], ['Rychlost – ostatní fáze', '±15 kt']] },
+      { h: 'Co se cení', list: ['Rozhlížení a vyhýbání se provozu.', 'Checklisty a správné pořadí.', 'Rozhodování (průlet, změna plánu).', 'Rádio stručně a správně.', 'Ovládání letadla plynule, vyváženě.', 'Řízení zdrojů (palivo, čas, počasí).'] },
+      { tip: 'Zkoušející nehledá chyby, ale jestli je **opravíš**. Když se odchýlíš o 100 ft a hned to opravíš, je to v pořádku. Když si toho nevšimneš, je to problém.' },
+    ],
+    quiz: [
+      { id: 'l-zk-1', q: 'Tolerance rychlosti při přiblížení (zkouška, jednomotorové)?', opts: ['+15 / −5 kt', '±5 kt', '±20 kt', '+5 / −15 kt'], a: 0, ex: 'AMC1 FCL.235.' },
+      { id: 'l-zk-2', q: 'Tolerance výšky při simulované poruše motoru?', opts: ['±200 ft', '±150 ft', '±100 ft', '±300 ft'], a: 0, ex: 'AMC1 FCL.235: ±150 ft normálně, ±200 ft se simulovanou poruchou.' },
+    ] },
+];

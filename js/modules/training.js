@@ -6,6 +6,7 @@ import { FLASH_DECKS } from '../data/flash.js';
 import { checklistCards } from '../data/checklists.js';
 import { emergencyCards } from '../data/emergency.js';
 import { TOPICS } from '../data/topics.js';
+import { LESSONS } from '../data/lessons.js';
 
 // Every trainable item in one list: {id, deck, kind: 'mc'|'flash', ...}.
 export function allItems() {
@@ -15,12 +16,14 @@ export function allItems() {
   for (const d of FLASH_DECKS) for (const c of d.cards) items.push({ ...c, deck: d.id, kind: 'flash' });
   for (const c of checklistCards(ac)) items.push({ ...c, deck: 'checklist-' + ac, kind: 'flash' });
   for (const c of emergencyCards(ac)) items.push({ ...c, deck: 'pamet-' + ac, kind: 'flash' });
+  for (const l of LESSONS) for (const q of l.quiz) items.push({ ...q, src: q.src || l.src, deck: 'lekce', kind: 'mc' });
   return items;
 }
 
 function decks() {
   const ac = settings().aircraft;
   return [
+    { id: 'lekce', title: 'Za kniplem (lekce)', icon: '🛩', desc: 'Otázky z praktických lekcí', kind: 'kviz' },
     ...QUIZ_DECKS.map((d) => ({ id: d.id, title: d.title, icon: d.icon, desc: d.desc, kind: 'kviz' })),
     ...FLASH_DECKS.map((d) => ({ id: d.id, title: d.title, icon: d.icon, desc: d.desc, kind: 'karticky' })),
     { id: 'checklist-' + ac, title: 'Checklisty zpaměti', icon: '☑', desc: 'Výzva → odpověď', kind: 'karticky' },
@@ -55,6 +58,7 @@ export async function renderHub(view) {
         h('p', {}, due ? `${due} k opakování + nové položky ze všech oblastí` : 'Mix nových položek ze všech oblastí')))),
     h('div', { class: 'section-title' }, 'Interaktivní'),
     h('div', { class: 'grid' },
+      tile('#/lekce', '🛩', 'Za kniplem', 'Praktické lekce: okruh, přistání, manévry, tipy'),
       tile('#/mise', '🎬', 'Mise', 'Celý let jako příběh: rozhodnutí, rádio, checklisty'),
       tile('#/okruh', '⟲', 'Okruh LKLN', 'Animace: co dělat a říkat v každé fázi'),
       tile('#/nouzove-pristani', '🌾', 'Nouzové přistání', 'Simulace klouzání a výběru plochy'),

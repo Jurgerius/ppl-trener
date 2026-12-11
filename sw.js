@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION when any file changes.
-const VERSION = 'ppl-trener-v3';
+const VERSION = 'ppl-trener-v4';
 const FILES = [
   './',
   './css/app.css',
@@ -13,11 +13,13 @@ const FILES = [
   './js/data/drills.js',
   './js/data/emergency.js',
   './js/data/flash.js',
+  './js/data/lessons.js',
   './js/data/missions.js',
   './js/data/quiz.js',
   './js/data/radio.js',
   './js/data/topics.js',
   './js/lib/dom.js',
+  './js/lib/flightmath.js',
   './js/lib/speech.js',
   './js/lib/store.js',
   './js/modules/atcgen.js',
@@ -28,6 +30,7 @@ const FILES = [
   './js/modules/emergency.js',
   './js/modules/forcedlanding.js',
   './js/modules/home.js',
+  './js/modules/lessons.js',
   './js/modules/metar.js',
   './js/modules/mission.js',
   './js/modules/phrasebook.js',
@@ -39,6 +42,7 @@ const FILES = [
   './js/modules/topics.js',
   './js/modules/training.js',
   './js/modules/walkaround.js',
+  './js/modules/widgets.js',
   './manifest.webmanifest',
 ];
 self.addEventListener('install', (e) => {

@@ -10,6 +10,7 @@ export async function render(view) {
   const tiles = [
     ['#/trenink', '★', 'Dnešní trénink', due ? `${due} k opakování` : fresh ? `Začni: ${fresh} nových otázek a kartiček` : 'Vše zopakováno 👌', 'emph'],
     ['#/navrat', '🧭', 'Návrat do vzduchu', 'Plán po pauze, strach, chair flying'],
+    ['#/lekce', '🛩', 'Za kniplem', 'Praktické lekce s ukázkami a tipy', 'emph'],
     ['#/mise', '🎬', 'Mise', 'Celé lety: rozhodnutí, rádio, checklisty'],
     ['#/priprava', '🗺️', 'Předletová příprava', 'Počasí, NOTAM, palivo, hmotnost'],
     ['#/obchuzka', '🔍', 'Obchůzka letadla', 'Interaktivní walk-around'],
