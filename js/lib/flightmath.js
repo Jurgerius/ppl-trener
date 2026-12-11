@@ -71,3 +71,25 @@ export function magCheck(dropL, dropR, maxDrop = 300, maxDiff = 115) {
   if (Math.abs(dropL - dropR) > maxDiff) issues.push(`Rozdíl ${Math.abs(dropL - dropR)} > ${maxDiff} ot.`);
   return { ok: issues.length === 0, issues };
 }
+
+// Great-circle distance (NM) and initial true bearing between two points given in decimal degrees.
+export function gcDistNm(a, b) {
+  const [la1, lo1, la2, lo2] = [a[0], a[1], b[0], b[1]].map((x) => x * RAD);
+  const d = 2 * Math.asin(Math.sqrt(Math.sin((la2 - la1) / 2) ** 2 + Math.cos(la1) * Math.cos(la2) * Math.sin((lo2 - lo1) / 2) ** 2));
+  return (d / RAD) * 60;
+}
+export function gcBearing(a, b) {
+  const [la1, lo1, la2, lo2] = [a[0], a[1], b[0], b[1]].map((x) => x * RAD);
+  const y = Math.sin(lo2 - lo1) * Math.cos(la2);
+  const x = Math.cos(la1) * Math.sin(la2) - Math.sin(la1) * Math.cos(la2) * Math.cos(lo2 - lo1);
+  return norm360(Math.atan2(y, x) / RAD);
+}
+export const dms = (d, m, s) => d + m / 60 + s / 3600;
+
+// One nav-log leg: true course, distance, TAS, wind, variation (east positive), fuel flow.
+export function navLeg(tc, distNm, tas, wDir, wKt, varE, lph) {
+  const w = windTriangle(tc, tas, wDir, wKt);
+  if (!w) return null;
+  const min = (distNm / w.gs) * 60;
+  return { wca: w.wca, th: w.th, mh: norm360(w.th - varE), gs: w.gs, min, fuel: (min / 60) * lph };
+}

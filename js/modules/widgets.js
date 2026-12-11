@@ -1,6 +1,6 @@
 // Interactive widgets embedded in the "Za kniplem" lessons. widget(id) returns a DOM element.
 import { h, svg, md, shuffle } from '../lib/dom.js';
-import { windComponents, windTriangle, oneInSixty, densityAltitude, turn, taxiControls, papi, glideReach, magCheck, norm360 } from '../lib/flightmath.js';
+import { windComponents, windTriangle, oneInSixty, densityAltitude, turn, taxiControls, papi, glideReach, magCheck, norm360, gcDistNm, gcBearing, dms, navLeg } from '../lib/flightmath.js';
 
 const r0 = (x) => Math.round(x);
 const r1 = (x) => Math.round(x * 10) / 10;
@@ -440,6 +440,43 @@ function densityAlt() {
   return box('Hustotní výška (pravidlo palce)', s1.el, s2.el, s3.el, out, h('div', { class: 'src' }, 'Odhad: 27 ft/hPa, ISA −2 °C/1000 ft, 120 ft/°C (FAA PHAK). Přesně: tabulky AFM.'));
 }
 
-const W = { 'taxi-wind': taxiWind, magcheck: magWidget, 'circuit-map': circuitMap, xwind, energy, 'sight-picture': sightPicture, flare, 'pitch-power': pitchPower, bank, glide, 'wind-triangle': windTri, 'one-in-sixty': oneSixty, 'density-alt': densityAlt };
+// ── Nav log LKLN → LKKV ──────────────────────────────────────
+const NAV_PTS = [
+  ['LKLN', [dms(49, 40, 31), dms(13, 16, 28)]],
+  ['ECHO (hráz Žlutice)', [dms(50, 5, 3), dms(13, 7, 36)]],
+  ['BRAVO (Stanovice)', [dms(50, 10, 15), dms(12, 53, 30)]],
+  ['LKKV', [dms(50, 12, 11), dms(12, 54, 54)]],
+];
+function navlog() {
+  const v = { tas: 100, wd: 270, ws: 15, varE: 5, lph: 18 };
+  const legs = NAV_PTS.slice(1).map((p, i) => ({ from: NAV_PTS[i][0], to: p[0], tc: gcBearing(NAV_PTS[i][1], p[1]), d: gcDistNm(NAV_PTS[i][1], p[1]) }));
+  const out = h('div');
+  const hide = h('input', { type: 'checkbox' });
+  const upd = () => {
+    out.innerHTML = '';
+    const rows = legs.map((l) => ({ ...l, r: navLeg(l.tc, l.d, v.tas, v.wd, v.ws, v.varE, v.lph) }));
+    if (rows.some((x) => !x.r)) { out.append(h('div', { class: 'w-out bad' }, 'Vítr je silnější než letadlo.')); return; }
+    const tot = rows.reduce((a, x) => ({ d: a.d + x.d, min: a.min + x.r.min, fuel: a.fuel + x.r.fuel }), { d: 0, min: 0, fuel: 0 });
+    const hid = hide.checked;
+    const c = (x) => (hid ? '?' : x);
+    out.append(h('div', { style: { overflowX: 'auto' } }, h('table', { class: 't', style: { fontSize: '.82rem' } },
+      h('thead', {}, h('tr', {}, ['Úsek', 'TT', 'NM', 'WCA', 'MH', 'GS', 'min', 'l'].map((x) => h('th', {}, x)))),
+      h('tbody', {}, rows.map((x) => h('tr', {}, h('td', {}, `${x.from.split(' ')[0]} → ${x.to.split(' ')[0]}`), h('td', {}, pad3(x.tc)), h('td', {}, r1(x.d)),
+        h('td', {}, c((x.r.wca > 0 ? '+' : '') + r0(x.r.wca) + '°')), h('td', {}, c(pad3(x.r.mh))), h('td', {}, c(r0(x.r.gs))), h('td', {}, c(r0(x.r.min))), h('td', {}, c(r1(x.r.fuel)))))),
+      h('tfoot', {}, h('tr', {}, h('th', {}, 'Celkem'), h('th', {}), h('th', {}, r1(tot.d)), h('th', {}), h('th', {}), h('th', {}), h('th', {}, c(r0(tot.min))), h('th', {}, c(r1(tot.fuel))))))),
+    h('div', { class: 'w-out' + (hid ? '' : ' ok'), html: hid ? 'Spočítej WCA, MH, GS, čas a palivo pro každý úsek, pak odškrtni „Skrýt“ a porovnej.' : md(`Palivo na trať **${r1(tot.fuel)} l** + rezerva 30 min **${r1(v.lph / 2)} l** = minimum **${r1(tot.fuel + v.lph / 2)} l** (bez pojíždění, stoupání a nepředvídaného – k tomu si přidej rezervu).`) }));
+  };
+  const s = [slider('TAS', 80, 120, 5, v.tas, (x) => { v.tas = x; upd(); }, (x) => x + ' kt'),
+    slider('Vítr odkud', 0, 350, 10, v.wd, (x) => { v.wd = x; upd(); }, (x) => pad3(x) + '°'),
+    slider('Vítr rychlost', 0, 35, 1, v.ws, (x) => { v.ws = x; upd(); }, (x) => x + ' kt'),
+    slider('Deklinace (východní +)', 0, 8, 0.5, v.varE, (x) => { v.varE = x; upd(); }, (x) => x + '° E'),
+    slider('Spotřeba', 12, 25, 0.5, v.lph, (x) => { v.lph = x; upd(); }, (x) => x + ' l/h')];
+  hide.addEventListener('change', upd);
+  upd();
+  return box('Navigační plán LKLN → ECHO → BRAVO → LKKV', s.map((x) => x.el), h('label', { class: 'sw' }, hide, 'Skrýt výsledky – spočítám sám'), out,
+    h('div', { class: 'callout warn', style: { marginTop: '.5rem' } }, 'Cvičení: úseky jsou přímé čáry mezi body z VFR Příručky (souřadnice LKLN, LKKV, ECHO, BRAVO). Skutečnou trať ověř na mapě ICAO (prostory, terén, výšky). Deklinaci vezmi z aktuální mapy. Spotřebu z AFM 5.3.2 / provozních údajů letadla – 18 l/h je jen výchozí číslo.'));
+}
+
+const W = { 'taxi-wind': taxiWind, magcheck: magWidget, 'circuit-map': circuitMap, xwind, energy, 'sight-picture': sightPicture, flare, 'pitch-power': pitchPower, bank, glide, 'wind-triangle': windTri, 'one-in-sixty': oneSixty, 'density-alt': densityAlt, navlog };
 export const WIDGET_IDS = Object.keys(W);
 export function widget(id) { return W[id] ? W[id]() : h('div', { class: 'callout warn' }, 'Neznámý widget ' + id); }

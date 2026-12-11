@@ -293,6 +293,8 @@ export const LESSONS = [
       { widget: 'wind-triangle' },
       { h: 'Pravidlo 1 : 60', p: '1 NM stranou na 60 NM = 1°. Když po 20 NM jsi 2 NM vpravo od tratě, odchylka je 2 × 60 / 20 = **6°**. Pro návrat na **cíl** (zbývá 40 NM) přidej ještě 2 × 60 / 40 = 3°, celkem **9° vlevo**.' },
       { widget: 'one-in-sixty' },
+      { h: 'Cvičný plán', p: 'Než poletíš do Karlových Varů, spočítej si plán ručně. Pak změň vítr a sleduj, co se stane s kurzem, časem a palivem.' },
+      { widget: 'navlog' },
       { h: 'Ztráta orientace – 5C (pomůcka)', list: ['**Climb** – stoupat (lepší výhled, spojení), pokud to počasí dovolí.', '**Communicate** – PRAHA INFORMATION, případně 121,5.', '**Confess** – přiznat si to včas.', '**Comply** – řídit se radami.', '**Conserve** – šetřit palivo (ekonomický režim).'] },
       { tip: 'Na trati si každých 10 minut udělej „FREDA“ (Fuel, Radio, Engine, Direction-indicator/kompas, Altimeter) – pomůcka z výcviku, ne předpis. Rychle a pravidelně.' },
     ],

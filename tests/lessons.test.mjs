@@ -92,3 +92,12 @@ test('go/no-go uses personal minimums', async () => {
   assert.ok(!goNoGo(DEFAULT_MINIMA, { ...ok, imsafe: { ...ok.imsafe, 'jsem odpočatý': false } }).go);
   assert.ok(goNoGo(DEFAULT_MINIMA, { ...ok, windDir: 56, windKt: 6 }).warn.some((w) => /do zad/.test(w)));
 });
+
+test('great circle and nav leg', async () => {
+  const fm = await import('../js/lib/flightmath.js');
+  assert.ok(Math.abs(fm.gcDistNm([50, 14], [51, 14]) - 60) < 0.01);
+  assert.ok(Math.abs(fm.gcBearing([50, 14], [51, 14])) < 1e-6);
+  assert.ok(Math.abs(fm.gcBearing([50, 14], [50, 15]) - 89.6) < 0.1);
+  const l = fm.navLeg(0, 30, 100, 0, 10, 5, 18);
+  assert.ok(Math.abs(l.gs - 90) < 1e-9 && Math.abs(l.min - 20) < 1e-9 && Math.abs(l.fuel - 6) < 1e-9 && l.mh === 355);
+});
