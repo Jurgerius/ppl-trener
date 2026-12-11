@@ -8,12 +8,13 @@ import { emergencyCards } from '../data/emergency.js';
 import { TOPICS } from '../data/topics.js';
 import { LESSONS } from '../data/lessons.js';
 import { THEORY_DECKS } from '../data/theory.js';
+import { SITUATIONS } from '../data/situations.js';
 
 // Every trainable item in one list: {id, deck, kind: 'mc'|'flash', ...}.
 export function allItems() {
   const ac = settings().aircraft;
   const items = [];
-  for (const d of [...QUIZ_DECKS, ...THEORY_DECKS]) for (const q of d.questions) items.push({ ...q, deck: d.id, kind: 'mc' });
+  for (const d of [...QUIZ_DECKS, SITUATIONS, ...THEORY_DECKS]) for (const q of d.questions) items.push({ ...q, deck: d.id, kind: 'mc' });
   for (const d of FLASH_DECKS) for (const c of d.cards) items.push({ ...c, deck: d.id, kind: 'flash' });
   for (const c of checklistCards(ac)) items.push({ ...c, deck: 'checklist-' + ac, kind: 'flash' });
   for (const c of emergencyCards(ac)) items.push({ ...c, deck: 'pamet-' + ac, kind: 'flash' });
@@ -26,6 +27,7 @@ function decks() {
   return [
     { id: 'lekce', title: 'Za kniplem (lekce)', icon: '🛩', desc: 'Otázky z praktických lekcí', kind: 'kviz' },
     ...QUIZ_DECKS.map((d) => ({ id: d.id, title: d.title, icon: d.icon, desc: d.desc, kind: 'kviz' })),
+    { id: SITUATIONS.id, title: SITUATIONS.title, icon: SITUATIONS.icon, desc: SITUATIONS.desc, kind: 'kviz' },
     ...THEORY_DECKS.map((d) => ({ id: d.id, title: `${d.code} ${d.title}`, icon: d.icon, desc: d.desc, kind: 'kviz' })),
     ...FLASH_DECKS.map((d) => ({ id: d.id, title: d.title, icon: d.icon, desc: d.desc, kind: 'karticky' })),
     { id: 'checklist-' + ac, title: 'Checklisty zpaměti', icon: '☑', desc: 'Výzva → odpověď', kind: 'karticky' },

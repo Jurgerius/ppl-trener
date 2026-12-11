@@ -15,13 +15,13 @@ const WMO = { t: 'WMO No. 306 / ICAO Annex 3 (METAR, TAF)', url: 'https://librar
 const RTF = { t: 'ICAO Doc 9432 Manual of Radiotelephony', url: 'https://www.icao.int/publications/pages/publication.aspx?docnum=9432' };
 const UKSS7 = { t: 'UK CAA Safety Sense 7 – Aeroplane Performance', url: 'https://www.caa.co.uk/media/fl0bclwm/ss07-aeroplane-performance.pdf' };
 const ROTAX = { t: 'Rotax 912 Operators Manual', url: 'https://www.flyrotax.com/services/technical-documentation' };
-const A12 = { t: 'ICAO Annex 12 / SERA – pátrání a záchrana', url: 'https://www.easa.europa.eu/en/downloads/136676/en' };
+const A12 = { t: 'ICAO Annex 12 – pátrání a záchrana', url: 'https://www.icao.int/safety/ism/ICAO%20Annexes/Annex%2012.pdf' };
 
 export const THEORY_DECKS = [
   { id: 'th-pravo', code: '010', title: 'Letecké právo', icon: '⚖', desc: 'Průkazy, pravidla létání, prostory, signály', questions: [
-    { id: 't-pr1', q: 'Co smí držitel PPL(A) dělat za úplatu?', opts: ['Nic za úplatu; smí jen sdílet přímé náklady s cestujícími', 'Vozit cestující za peníze', 'Létat vyhlídkové lety pro aerolinku', 'Vlekat kluzáky za odměnu bez omezení'], a: 0, ex: 'FCL.205.A: bez odměny v obchodní dopravě; sdílení přímých nákladů letu je povoleno.', src: FCL },
+    { id: 't-pr1', q: 'Smí držitel PPL(A) (bez osvědčení instruktora) létat za úplatu?', opts: ['Ne; smí jen sdílet přímé náklady letu s cestujícími', 'Vozit cestující za peníze', 'Létat vyhlídkové lety pro aerolinku', 'Vlekat kluzáky za odměnu bez omezení'], a: 0, ex: 'FCL.205.A: bez odměny (výjimka: držitel osvědčení instruktora/zkoušejícího za výcvik). Sdílení přímých nákladů povoluje nařízení (EU) 965/2012 čl. 6.', src: FCL },
     { id: 't-pr2', q: 'Podmínka pro let s cestujícími (recency)?', opts: ['3 vzlety, přiblížení a přistání v posledních 90 dnech', '5 přistání za 30 dní', '1 let za rok', '3 hodiny za 6 měsíců'], a: 0, ex: 'FCL.060(b)(1). V noci navíc aspoň 1 vzlet a přistání v noci, pokud nemáš IR.', src: FCL },
-    { id: 't-pr3', q: 'Platnost kvalifikace SEP(land)?', opts: ['24 měsíců', '12 měsíců', '36 měsíců', 'Neomezená'], a: 0, ex: 'FCL.740.A.', src: FCL },
+    { id: 't-pr3', q: 'Platnost kvalifikace SEP(land)?', opts: ['24 měsíců', '12 měsíců', '36 měsíců', 'Neomezená'], a: 0, ex: 'FCL.740(a); prodloužení řeší FCL.740.A.', src: FCL },
     { id: 't-pr4', q: 'Prodloužení SEP zkušeností – co je potřeba během 12 měsíců před koncem platnosti?', opts: ['12 h letu (z toho 6 h PIC), 12 vzletů a přistání a výcvikový let aspoň 1 h s instruktorem', '6 h letu a přezkoušení', '10 přistání', 'Jen lékařská prohlídka'], a: 0, ex: 'FCL.740.A(b)(1)(ii). Jinak přezkoušení odbornosti se zkoušejícím.', src: FCL },
     { id: 't-pr5', q: 'Platnost medicíny třídy 2 pro pilota mladšího 40 let?', opts: ['60 měsíců', '24 měsíců', '12 měsíců', '48 měsíců'], a: 0, ex: 'MED.A.045: do 40 let 60 měsíců (ale nejdéle do 42. narozenin), 40–50 let 24 měsíců, nad 50 let 12 měsíců.', src: MED },
     { id: 't-pr6', q: 'Dvě letadla se sbíhají ve stejné výšce. Kdo dává přednost?', opts: ['Ten, kdo má druhé letadlo po své pravé straně', 'Ten, kdo má druhé letadlo vlevo', 'Rychlejší', 'Výše letící'], a: 0, ex: 'SERA.3210(c)(2): přednost má letadlo zprava.', src: SERA },
@@ -77,7 +77,7 @@ export const THEORY_DECKS = [
   ] },
 
   { id: 'th-komunikace', code: '090', title: 'Komunikace', icon: '📡', desc: 'Postupy RT, tíseň, ztráta spojení', questions: [
-    { id: 't-co1', q: 'Co musíš vždy zopakovat (readback)?', opts: ['Dráhu, QNH, kód odpovídače, kurzy, výšky/hladiny, povolení, frekvence', 'Jen pozdrav', 'Vítr a teplotu', 'Nic, stačí ROGER'], a: 0, ex: 'SERA.14055 / ICAO Doc 9432.', src: SERA },
+    { id: 't-co1', q: 'Co musíš vždy zopakovat (readback)?', opts: ['Dráhu, QNH, kód odpovídače, kurzy, výšky/hladiny, povolení, frekvence', 'Jen pozdrav', 'Vítr a teplotu', 'Nic, stačí ROGER'], a: 0, ex: 'SERA.8015(e) / ICAO Doc 9432.', src: SERA },
     { id: 't-co2', q: 'WILCO znamená…', opts: ['Rozuměl jsem a vyhovím', 'Opakujte', 'Přijal jsem (jen příjem)', 'Konec spojení'], a: 0, ex: 'ROGER = přijal jsem; WILCO = rozumím a vyhovím (Doc 9432).', src: RTF },
     { id: 't-co3', q: 'Tísňové volání začíná…', opts: ['MAYDAY MAYDAY MAYDAY', 'PAN PAN PAN PAN', 'SECURITÉ ×3', 'HELP'], a: 0, ex: 'Naléhavost = PAN PAN ×3. Doc 9432 / SERA.14095.', src: RTF },
     { id: 't-co4', q: 'Co obsahuje tísňová zpráva (po MAYDAY)?', opts: ['Volaná stanice, volací znak, povaha nouze, úmysl, poloha, výška, kurz, další', 'Jen volací znak', 'Počasí a QNH', 'Číslo licence'], a: 0, ex: 'SERA.14095 / Doc 9432.', src: SERA },
@@ -87,8 +87,8 @@ export const THEORY_DECKS = [
     { id: 't-co8', q: 'Ztráta spojení VFR v řízeném prostoru – základní postup?', opts: ['7600, pokračovat VMC, přistát na nejbližším vhodném letišti, ohlásit příletem; vysílat naslepo', 'Pokračovat v CTR bez povolení', 'Kroužit až do obnovení spojení', 'Vypnout odpovídač'], a: 0, ex: 'SERA.14083.', src: SERA },
     { id: 't-co9', q: 'Co znamená „STANDBY“?', opts: ['Počkejte, zavolám vám', 'Pokračujte', 'Opakujte', 'Ano'], a: 0, ex: 'Doc 9432.', src: RTF },
     { id: 't-co10', q: 'Jak se v RT řekne číslo 3500 ft (anglicky)?', opts: ['TREE TOUSAND FIFE HUNDRED FEET', 'THIRTY FIVE HUNDRED', 'THREE FIVE ZERO ZERO', 'THREE POINT FIVE'], a: 0, ex: 'Doc 9432: tisíce a stovky.', src: RTF },
-    { id: 't-co11', q: 'Kdy smíš na řízeném letišti vstoupit na dráhu?', opts: ['Až po výslovném povolení (a jeho zopakování)', 'Když je dráha volná', 'Po hlášení „připraven“', 'Když se nikdo neozývá'], a: 0, ex: 'SERA.14055 / pravidla letištního provozu.', src: SERA },
-    { id: 't-co12', q: 'Na letišti bez ATS (jen RADIO/AFIS) „povolení k přistání“…', opts: ['Nedostaneš – dostaneš informace, rozhoduješ sám', 'Dostaneš od RADIO', 'Musíš si vyžádat', 'Dává ho FIS'], a: 0, ex: 'Stanice RADIO poskytuje jen informace (VFR Příručka).', src: VFRM },
+    { id: 't-co11', q: 'Kdy smíš na řízeném letišti vstoupit na dráhu?', opts: ['Až po výslovném povolení (a jeho zopakování)', 'Když je dráha volná', 'Po hlášení „připraven“', 'Když se nikdo neozývá'], a: 0, ex: 'Pravidla letištního provozu (SERA, VFR Příručka) a ICAO Doc 9432.', src: SERA },
+    { id: 't-co12', q: 'Na letišti bez ATS (jen stanice RADIO, bez ATC i AFIS) „povolení k přistání“…', opts: ['Nedostaneš – dostaneš informace, rozhoduješ sám', 'Dostaneš od RADIO', 'Musíš si vyžádat', 'Dává ho FIS'], a: 0, ex: 'Stanice RADIO poskytuje jen informace (VFR Příručka).', src: VFRM },
   ] },
 
   { id: 'th-aerodynamika', code: '080', title: 'Základy letu', icon: '🪽', desc: 'Vztlak, odpor, pády, stabilita, zatáčky', questions: [
@@ -109,7 +109,7 @@ export const THEORY_DECKS = [
   ] },
 
   { id: 'th-provoz', code: '070', title: 'Provozní postupy', icon: '📋', desc: 'Nouzové situace, SAR, úplav, kontaminace', questions: [
-    { id: 't-op1', q: 'Signál ze země „V“ (pozemní znak) znamená…', opts: ['Potřebuji pomoc', 'Potřebuji lékařskou pomoc', 'Ano', 'Ne'], a: 0, ex: 'V = pomoc, X = lékařská pomoc, Y = ano, N = ne, šipka = jdu tímto směrem (SERA / Annex 12).', src: A12 },
+    { id: 't-op1', q: 'Signál ze země „V“ (pozemní znak) znamená…', opts: ['Potřebuji pomoc', 'Potřebuji lékařskou pomoc', 'Ano', 'Ne'], a: 0, ex: 'V = pomoc, X = lékařská pomoc, Y = ano, N = ne, šipka = jdu tímto směrem (ICAO Annex 12).', src: A12 },
     { id: 't-op2', q: 'Odběr vzorku paliva (sump) děláš proto, abys…', opts: ['Odhalil vodu a nečistoty v palivu', 'Zjistil množství', 'Snížil tlak', 'Ochladil palivo'], a: 0, ex: 'Voda je těžší a usadí se dole (FAA PHAK kap. 7).', src: PHAK },
     { id: 't-op3', q: 'Požár motoru za letu – první kroky obecně?', opts: ['Topení zavřít, palivo uzavřít, plný plyn (vyčerpat palivo), zapalování vyp., nouzové přistání', 'Zvýšit otáčky a stoupat', 'Otevřít okna', 'Pokračovat k letišti'], a: 0, ex: 'AFM B23 3.4.4. Od uzavření paliva do zastavení motoru asi 30 s. Motor znovu nespouštět!', src: SRC_B23 },
     { id: 't-op4', q: 'Ztráta orientace VFR – co nejdřív?', opts: ['Přiznat si to, udržet bezpečný let, kontaktovat FIS/121,5, šetřit palivo', 'Klesnout co nejníž', 'Točit kruhy až do tmy', 'Vypnout rádio'], a: 0, ex: 'Viz lekce Navigace (5C). SERA, FAA PHAK.', src: PHAK },
@@ -129,7 +129,7 @@ export const THEORY_DECKS = [
     { id: 't-vy5', q: 'Stoupavost s rostoucí výškou a teplotou…', opts: ['Klesá', 'Roste', 'Je stálá', 'Roste jen v létě'], a: 0, ex: 'Nižší hustota = menší výkon motoru i vrtule (FAA PHAK kap. 11).', src: PHAK },
     { id: 't-vy6', q: 'Pro maximální vytrvalost (nejdéle ve vzduchu) poletíš…', opts: ['Pomaleji – rychlostí minimálního potřebného výkonu', 'Maximální rychlostí', 'Nejlepší klouzavou rychlostí přesně', 'VNE'], a: 0, ex: 'Max. dolet ≈ rychlost nejlepšího L/D, max. vytrvalost pomaleji (FAA PHAK kap. 11).', src: PHAK },
     { id: 't-vy7', q: 'Hustota paliva pro výpočty B23 podle AFM?', opts: ['0,72 kg/l', '1 kg/l', '0,5 kg/l', '0,9 kg/l'], a: 0, ex: 'AFM B23 6.', src: SRC_B23 },
-    { id: 't-vy8', q: 'Části palivového plánu?', opts: ['Pojíždění, trasa, nepředvídané, náhradní letiště, konečná rezerva', 'Jen trasa', 'Trasa a pojíždění', 'Jen rezerva'], a: 0, ex: 'NCO.OP.125 a AMC.', src: NCO },
+    { id: 't-vy8', q: 'Minimální palivo pro let VFR ve dne letounem (Part-NCO)?', opts: ['Do cíle + 30 min (místní let v dohledu letiště: + 10 min)', 'Jen do cíle', 'Do cíle + 45 min a na náhradní letiště', 'Do cíle + 5 min'], a: 0, ex: 'NCO.OP.125. Rozumný plán navíc počítá s pojížděním a nepředvídanými okolnostmi.', src: NCO },
     { id: 't-vy9', q: 'Překročení MTOW znamená…', opts: ['Let mimo osvědčení: delší vzlet, horší stoupání, vyšší pádová rychlost, přetížená konstrukce', 'Jen vyšší spotřebu', 'Nic, je to rezerva', 'Kratší přistání'], a: 0, ex: 'FAA PHAK kap. 10.', src: PHAK },
     { id: 't-vy10', q: 'Těžiště za zadní hranicí obálky – hlavní nebezpečí?', opts: ['Nestabilita v podélném směru, nemožnost vybrat pád/vývrtku', 'Těžká výškovka', 'Delší vzlet', 'Žádné'], a: 0, ex: 'FAA PHAK kap. 10.', src: PHAK },
   ] },
@@ -141,7 +141,7 @@ export const THEORY_DECKS = [
     { id: 't-le4', q: 'Ucpaná Pitotova trubice (i odvodnění) ve stoupání – rychloměr…', opts: ['Ukazuje víc (chová se jako výškoměr)', 'Ukazuje méně', 'Ukazuje správně', 'Ukazuje nulu vždy'], a: 0, ex: 'FAA PHAK kap. 8.', src: PHAK },
     { id: 't-le5', q: 'Chyba kompasu při zrychlení na východním kurzu (severní polokoule)?', opts: ['Ukazuje zatáčku k severu (ANDS)', 'K jihu', 'Žádná', 'Otočí se o 180°'], a: 0, ex: 'Accelerate North, Decelerate South (FAA PHAK kap. 8).', src: PHAK },
     { id: 't-le6', q: 'Zatáčka na sever podle kompasu (severní polokoule) – kdy vyrovnat?', opts: ['Dřív (kompas se opožďuje) – UNOS: undershoot north', 'Později', 'Přesně na údaji', 'Kompas při zatáčce neplatí'], a: 0, ex: 'UNOS: Undershoot North, Overshoot South (FAA PHAK kap. 8).', src: PHAK },
-    { id: 't-le7', q: 'Jaké palivo doporučuje AFM B23 primárně?', opts: ['Automobilový benzín EN 228 (min. RON 95); AVGAS 100LL jen omezeně', 'Jen AVGAS 100LL', 'Naftu', 'Jet A-1'], a: 0, ex: 'AFM B23 2 a Rotax: časté užívání 100LL se nedoporučuje (olovo).', src: SRC_B23 },
+    { id: 't-le7', q: 'Jaká paliva uvádí AFM B23?', opts: ['Automobilový benzín EN 228 (RON 95), AVGAS UL91 a AVGAS 100LL (dlouhodobé užívání 100LL se nedoporučuje)', 'Jen AVGAS 100LL', 'Naftu', 'Jet A-1'], a: 0, ex: 'AFM B23 2.13 a 7.9.1. 100LL obsahuje olovo – dlouhodobé užívání se nedoporučuje.', src: SRC_B23 },
     { id: 't-le8', q: 'Vrtule se stálými otáčkami: co ovládá páka plynu a co páka vrtule?', opts: ['Plyn = plnicí tlak, páka vrtule = otáčky (regulátor)', 'Plyn = otáčky', 'Obě totéž', 'Plyn = úhel listu'], a: 0, ex: 'FAA PHAK kap. 7.', src: PHAK },
     { id: 't-le9', q: 'Kontrola oleje u Rotaxu 912 (suchá kliková skříň) – správný postup?', opts: ['Se zapalováním VYP protočit vrtulí, až olej „probublá“ do nádrže, pak měřit', 'Měřit hned po zastavení bez protočení', 'Protáčet se zapalováním ZAP', 'Neměřit, je v nádrži vždy'], a: 0, ex: 'Rotax 912 Operators Manual (bezpečnost vrtule!).', src: ROTAX },
     { id: 't-le10', q: 'Porucha alternátoru za letu – co obecně?', opts: ['Snížit odběr (nepotřebné spotřebiče), přistát, baterie vydrží jen omezeně', 'Nic, letí se dál', 'Vypnout motor', 'Zapnout všechno'], a: 0, ex: 'AFM B23 3.8.5.', src: SRC_B23 },

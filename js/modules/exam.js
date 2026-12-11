@@ -3,6 +3,7 @@ import { h, md, shuffle, sourceLine } from '../lib/dom.js';
 import { THEORY_DECKS } from '../data/theory.js';
 import { QUIZ_DECKS } from '../data/quiz.js';
 import { LESSONS } from '../data/lessons.js';
+import { SITUATIONS } from '../data/situations.js';
 import { grade, markDone, doneAt } from '../lib/store.js';
 
 const EXTRA = { 'th-pravo': ['pravidla'], 'th-komunikace': ['radio-kviz'], 'th-clovek': ['clovek'], 'th-provoz': ['nouze-kviz'] };
@@ -11,7 +12,7 @@ export const PASS = 0.75;
 export function examPool(id) {
   const quiz = (ids) => QUIZ_DECKS.filter((d) => ids.includes(d.id)).flatMap((d) => d.questions);
   if (id === 'vse') return THEORY_DECKS.flatMap((d) => d.questions);
-  if (id === 'praxe') return [...LESSONS.flatMap((l) => l.quiz.map((q) => ({ ...q, src: q.src || l.src }))), ...quiz(['postupy', 'nouze-kviz'])];
+  if (id === 'praxe') return [...LESSONS.flatMap((l) => l.quiz.map((q) => ({ ...q, src: q.src || l.src }))), ...quiz(['postupy', 'nouze-kviz']), ...SITUATIONS.questions];
   const d = THEORY_DECKS.find((x) => x.id === id);
   return d ? [...d.questions, ...quiz(EXTRA[id] || [])] : [];
 }

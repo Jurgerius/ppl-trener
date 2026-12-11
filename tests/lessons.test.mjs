@@ -51,8 +51,9 @@ test('theory decks and exam pools', async () => {
   const { THEORY_DECKS } = await import('../js/data/theory.js');
   const { QUIZ_DECKS } = await import('../js/data/quiz.js');
   const { examPool } = await import('../js/modules/exam.js');
+  const { SITUATIONS } = await import('../js/data/situations.js');
   const seen = new Set();
-  for (const q of [...QUIZ_DECKS, ...THEORY_DECKS].flatMap((d) => d.questions).concat(LESSONS.flatMap((l) => l.quiz))) {
+  for (const q of [...QUIZ_DECKS, SITUATIONS, ...THEORY_DECKS].flatMap((d) => d.questions).concat(LESSONS.flatMap((l) => l.quiz))) {
     assert.ok(!seen.has(q.id), 'duplicate id ' + q.id); seen.add(q.id);
   }
   assert.equal(THEORY_DECKS.length, 9);
@@ -66,4 +67,10 @@ test('theory decks and exam pools', async () => {
     assert.ok(examPool(d.id).length >= d.questions.length);
   }
   assert.ok(examPool('vse').length > 100 && examPool('praxe').length > 40);
+});
+
+test('every trainable item id is unique', async () => {
+  const { allItems } = await import('../js/modules/training.js');
+  const ids = allItems().map((i) => i.id);
+  assert.equal(new Set(ids).size, ids.length);
 });
