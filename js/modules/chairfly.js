@@ -26,6 +26,22 @@ export const FLIGHTS = [
     { cue: 'Dosednutí.', do: 'Na hlavní kola, příďové kolo jemně. Osa nohama, brzdy dle potřeby.', wait: 5 },
     { cue: 'Uvolnění dráhy.', do: 'Klapky zatáhnout, ohřev vyp., světla dle potřeby.', say: 'OKABC UVOLNIL DRÁHU', wait: 6 },
   ] },
+  { id: 'okruh-ps28', title: 'Okruh LKLN RWY 24 – PS-28 Cruiser', desc: 'Pevná vrtule, klapky 12° a 30°, jiné rychlosti', steps: [
+    { cue: 'Vyčkávací místo dráhy 24, motorová zkouška hotová.', do: 'Klapky vzletová poloha 12°, vyvážení na zelené značce, palivo LEFT nebo RIGHT na zelené značce, zapalování BOTH, překryt zavřený a zamčený.', wait: 8 },
+    { cue: 'Vzletový briefing.', say: 'Vzlet z dráhy 24. Plný plyn, kontrola 5000 otáček. Porucha nízko: přímo před sebe, 60 uzlů.', wait: 8 },
+    { cue: 'Vstup na dráhu.', say: 'OKABC VSTUPUJI NA DRÁHU 24', wait: 5 },
+    { cue: 'Vzlet.', do: 'Plyn MAX. Otáčky 5000 ±100 při bezvětří, přístroje v limitu, rychloměr žije.', wait: 6 },
+    { cue: 'Třicet až třicet čtyři uzlů.', do: 'Mírně přitáhni – odlehči příďové kolo.', wait: 3 },
+    { cue: 'Čtyřicet až čtyřicet čtyři uzlů.', do: 'Odpoutání. Zrychli na 62, teprve pak stoupej.', wait: 4 },
+    { cue: 'Šedesát dva uzlů.', do: 'Stoupání Vy 62. Přibrzdi kola. V bezpečné výšce klapky 0° (pod 75 uzlů). Vyvážit.', wait: 7 },
+    { cue: 'Pět set stop nad zemí.', do: 'Teploty a tlaky. Rozhled. Za koncem dráhy první zatáčka vlevo.', wait: 6 },
+    { cue: 'Po větru ve 2200 stop.', do: 'Vyrovnat, ubrat výkon, vyvážit. Odstup.', say: 'OKABC PO VĚTRU DRÁHY 24, PLNÉ PŘISTÁNÍ', wait: 8 },
+    { cue: 'Přiblížení.', do: 'Rychlost 60, klapky 12°, vyvážit, pásy. Neber plyn úplně na volnoběh – motor nepodchlaď.', wait: 8 },
+    { cue: 'Poslední zatáčka a finále.', say: 'OKABC FINÁLE DRÁHY 24', do: 'Klapky 30° (pod 75 uzlů), 60 uzlů, vyvážit.', wait: 8 },
+    { cue: 'Práh.', do: 'Plyn volnoběh, podrovnání, dosednout na hlavní kola. Brzdit až po dosednutí příďového kola.', wait: 6 },
+    { cue: 'Průlet – kdyby to nesedělo.', do: 'Plyn MAX, minimálně 60, klapky 12°, stoupat od 62, klapky 0° v bezpečné výšce.', wait: 7 },
+    { cue: 'Po přistání.', do: 'Klapky 0°, vyvážení na zelenou značku.', say: 'OKABC UVOLNIL DRÁHU', wait: 6 },
+  ] },
   { id: 'efato-b23', title: 'Porucha motoru po vzletu – B23', desc: 'Drill na dvě výšky: nízko a ve výšce okruhu', steps: [
     { cue: 'Rozjezd, třicet pět uzlů. Motor ztrácí otáčky.', do: 'Plyn ZAVŘÍT, brzdit, udržet osu. Přerušený vzlet.', wait: 6 },
     { cue: 'Znovu. Po odpoutání, dvě stě stop, motor vysadí.', do: 'POTLAČIT na 67 uzlů. Přistání přímo před sebe, odchylka jen malá. Neotáčet se zpět.', wait: 8 },
@@ -44,6 +60,17 @@ export const FLIGHTS = [
     { cue: 'OKABC, VSTUPTE DO POLOHY PO VĚTRU DRÁHY 29, HLASTE FINÁLE.', say: 'VSTUPUJI DO POLOHY PO VĚTRU DRÁHY 29, OKABC', do: 'Po větru: checklist před přistáním.', wait: 10 },
     { cue: 'Finále.', say: 'OKABC FINÁLE DRÁHY 29', wait: 6 },
     { cue: 'OKABC, VÍTR 280 STUPŇŮ 8 UZLŮ, DRÁHA 29, PŘISTÁNÍ POVOLENO.', say: 'PŘISTÁNÍ POVOLENO DRÁHA 29, OKABC', wait: 7 },
+  ] },
+
+  { id: 'vary-arrival-en', lang: 'en', title: 'Karlovy Vary arrival (English)', desc: 'Stejný přílet anglicky – call, readback, landing', steps: [
+    { cue: 'Five minutes before ECHO. Listen to the ATIS on 127.640.', do: 'Zapiš písmeno, dráhu, QNH: information ECHO, runway 11, QNH 1009.', wait: 8 },
+    { cue: 'Initial call to Vary Tower 121.230.', say: 'VARY TOWER, OKABC, BRISTELL B23, FROM LÍNĚ WITHOUT FLIGHT PLAN TO KARLOVY VARY, POSITION MANĚTÍN 3000 FEET, ENTRY POINT ECHO ESTIMATED TIME 42, INFORMATION ECHO, QNH 1009, REQUEST CLEARANCE INTO CTR', wait: 14 },
+    { cue: 'OKABC, VARY TOWER, CLEARED TO ENTER CONTROL ZONE VIA ECHO 1, NOT ABOVE 3500 FEET, SQUAWK 4517, QNH 1009, RUNWAY 11, REPORT BRAVO.', say: 'CLEARED TO ENTER CONTROL ZONE VIA ECHO 1, NOT ABOVE 3500 FEET, SQUAWK 4517, QNH 1009, RUNWAY 11, WILCO, OKABC', wait: 12 },
+    { cue: 'Over BRAVO.', say: 'OKABC BRAVO, 3500 FEET', wait: 5 },
+    { cue: 'OKABC, JOIN DOWNWIND RUNWAY 11, REPORT FINAL.', say: 'JOINING DOWNWIND RUNWAY 11, WILCO, OKABC', do: 'Checklist před přistáním.', wait: 9 },
+    { cue: 'Final.', say: 'OKABC FINAL RUNWAY 11', wait: 5 },
+    { cue: 'OKABC, RUNWAY 11, WIND 100 DEGREES 7 KNOTS, CLEARED TO LAND.', say: 'RUNWAY 11, CLEARED TO LAND, OKABC', wait: 7 },
+    { cue: 'OKABC, GO AROUND, I SAY AGAIN, GO AROUND, VEHICLE ON THE RUNWAY.', say: 'GOING AROUND, OKABC', do: 'Nejdřív letět: plný plyn, 65, klapky 10°. Pak mluvit.', wait: 8 },
   ] },
 ];
 
@@ -73,7 +100,7 @@ export async function render(view, [id]) {
     i++;
     if (i >= f.steps.length) { playing = false; card.innerHTML = ''; card.append(h('h3', {}, 'Hotovo ✔'), h('p', {}, 'Zkus to znovu bez nápovědy – vypni „Ukazovat hned“.')); ctrlBtn.textContent = '▶ Znovu'; i = -1; return; }
     show();
-    if (canSpeak()) speak(f.steps[i].cue, 'cs', { radio: true });
+    if (canSpeak()) speak(f.steps[i].cue, f.lang || 'cs', { radio: true });
     if (playing) timer = setTimeout(step, (f.steps[i].wait || 6) * 1000);
   };
   const ctrlBtn = h('button', { class: 'btn primary', onclick: () => {
