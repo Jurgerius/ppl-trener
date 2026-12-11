@@ -11,7 +11,7 @@ export const RADIO_SRC = [
 
 export const AIRPORTS = {
   LKLN: { name: 'Plzeň/Líně', elev: '1188 ft', rwy: '06/24 (056°/236°), 1450 × 60 m, zpevněná', circuit: 'obě dráhy LEVÝ okruh, 2200 ft AMSL', freq: 'Líně RADIO 129,005 (CZ i EN)', status: 'neřízené, bez AFIS – „poskytování informací známému provozu“; VFR den; seskoky padákem', notes: ['Spojení povinné při zahájení pojíždění a před vstupem do ATZ.', 'Nepřelétávat pod 2200 ft AMSL: Dobřany, Vodní Újezd, Chotěšov, Zbůch, Líně, Sulkov, Lhota.', 'Pojíždět jen po zpevněných plochách; TWY D, E a část T uzavřeny.'] },
-  LKKV: { name: 'Karlovy Vary', elev: '1989 ft', rwy: '11/29, 2150 × 30 m', circuit: 'viz mapa VFR (není v textu)', freq: 'ATIS 127,640 (jen anglicky) · Vary VĚŽ/TOWER 121,230 · PRAHA RADAR 118,650', status: 'řízené, CTR třídy D', notes: ['Do 3500 ft AMSL: volat VARY VĚŽ nejméně 3 min před CTR; výš PRAHA RADAR.', 'Squawk A2000, potvrdit ATIS a zopakovat QNH.', 'Vstupní/výstupní body: NOVEMBER (Velká Nejda), ECHO (přehrada Žlutice), SIERRA (Bečov), WHISKEY (Loket).', 'Vyčkávací body: ALFA (hotel Hubertus), BRAVO (přehrada Stanovice).', 'Příletové tratě max. 3500 ft AMSL: NOVEMBER 1 → ALFA; ECHO 1 / SIERRA 1 / WHISKEY 1 → BRAVO.', 'Opakované okruhy vyžadují slot LARS.'] },
+  LKKV: { name: 'Karlovy Vary', elev: '1989 ft', rwy: '11/29, 2150 × 30 m', circuit: 'viz mapa VFR (není v textu)', freq: 'ATIS 127,640 (jen anglicky) · Vary VĚŽ/TOWER 121,230 · PRAHA RADAR 118,650 / 124,050', status: 'řízené, CTR třídy D', notes: ['Do 3500 ft AMSL: volat VARY VĚŽ nejméně 3 min před CTR; výš PRAHA RADAR.', 'Squawk A2000, potvrdit ATIS a zopakovat QNH.', 'Vstupní/výstupní body: NOVEMBER (Velká Nejda), ECHO (přehrada Žlutice), SIERRA (Bečov), WHISKEY (Loket).', 'Vyčkávací body: ALFA (hotel Hubertus), BRAVO (přehrada Stanovice).', 'Příletové tratě max. 3500 ft AMSL: NOVEMBER 1 → ALFA; ECHO 1 / SIERRA 1 / WHISKEY 1 → BRAVO.', 'Opakované okruhy vyžadují slot LARS.'] },
   LKPR: { name: 'Praha/Ruzyně', elev: '1234 ft', rwy: '06/24, 12/30', circuit: '—', freq: 'ATIS 122,160 · Ruzyně RADAR 118,310 · TOWER 134,560 · GROUND 121,910 · DELIVERY 120,060', status: 'řízené, CTR D, TMA C; nutný slot; Mode S povinný', notes: ['VFR přílet: první volání Ruzyně RADAR 118,310 (ne věž).', 'Po předání na TOWER jen „RUZYNĚ TOWER, OKABC“ – údaje neopakovat.', 'Vstupní/výstupní body: SIERRA (Beroun), NOVEMBER (Velvary), WHISKEY (Kačice), ECHO (Radotín).'] },
   FIS: { name: 'PRAHA INFORMATION', freq: 'Čechy ZÁPAD 126,100 · Čechy VÝCHOD 136,175 · MORAVA 136,275 · VOLMET 125,525 · nouze 121,500', status: 'FIC Praha H24', notes: ['Status TSA/TRA od FIC platí jen 15 minut.'] },
 };
@@ -98,8 +98,9 @@ export const SCENARIOS = [
         must: ['2000', '1016'] }),
       { note: 'Status TSA/TRA od FIC platí jen 15 minut, pak ho znovu ověř.' },
       S({ task: 'Před Karlovými Vary opouštíš kmitočet (přecházíš na Vary VĚŽ).', say: 'OKABC OPOUŠTÍM KMITOČET, PŘECHÁZÍM NA VARY VĚŽ 121,230', alts: [], must: ['opouštím', 'kmitočet'] }),
-      { atc: 'OKABC, SQUAWK 7000, PŘECHOD NA KMITOČET SCHVÁLEN, NA SLYŠENOU' },
-      S({ task: 'Zopakuj.', say: 'SQUAWK 7000, OKABC', alts: [], must: ['7000'] }),
+      { atc: 'OKABC, PŘECHOD NA KMITOČET SCHVÁLEN, NA SLYŠENOU' },
+      S({ task: 'Potvrď.', say: 'NA SLYŠENOU, OKABC', alts: [{ t: 'SQUAWK 7000, OKABC', why: 'Kód sám neměň. Před vstupem do CTR Karlovy Vary máš mít A2000 (VFR Příručka LKKV 1.13.5, ENR 4.1).' }], must: ['okabc'] }),
+      { note: 'Kód 2000 ponecháš – před vstupem do CTR Karlovy Vary je předepsaný (VFR Příručka LKKV).' },
     ] },
   { id: 'fis-en', lang: 'en', level: 2, place: 'FIS', title: 'PRAHA INFORMATION – FIS (English)',
     brief: 'Same flight in English: OK-ABC, Bristell B23, VFR Líně → Karlovy Vary, over **Stříbro 3000 ft**.',
@@ -116,11 +117,11 @@ export const SCENARIOS = [
 
   // ───────────── LKKV (controlled) ─────────────
   { id: 'lkkv-prilet-cz', lang: 'cs', level: 3, place: 'LKKV', title: 'Karlovy Vary – přílet přes ECHO (česky)',
-    brief: 'Letíš z Líně do Karlových Varů bez letového plánu, **3000 ft**, blížíš se k Žluticím. Poslechl sis **ATIS 127,640 (anglicky)**: „Information **DELTA**, runway **29**, QNH **1016**“. Vstupní bod **ECHO**, předpoklad **35**. Frekvence **Vary VĚŽ 121,230**, odpovídač **2000**.',
+    brief: 'Letíš z Líně do Karlových Varů bez letového plánu, **3000 ft**, blížíš se k Manětínu (asi 4 min před ECHO – hrází přehrady Žlutice). Poslechl sis **ATIS 127,640 (anglicky)**: „Information **DELTA**, runway **29**, QNH **1016**“. Vstupní bod **ECHO**, předpoklad **35**. Frekvence **Vary VĚŽ 121,230**, odpovídač **2000**.',
     steps: [
       { note: 'Volej nejméně 3 minuty před hranicí CTR. Nejdřív ATIS, pak věž.' },
       S({ task: 'První volání na věž: stanice, volací znak, typ, odkud–kam, poloha + výška, vstupní bod a čas, ATIS + QNH, požadavek.',
-        say: 'VARY VĚŽ, OKABC, BRISTELL B23, Z LÍNĚ BEZ LETOVÉHO PLÁNU DO KARLOVÝCH VAR, POLOHA ŽLUTICE 3000 STOP, VSTUPNÍ BOD ECHO VYPOČÍTANÝ ČAS 35, INFORMACE DELTA, QNH 1016, ŽÁDÁM VSTUP DO CTR',
+        say: 'VARY VĚŽ, OKABC, BRISTELL B23, Z LÍNĚ BEZ LETOVÉHO PLÁNU DO KARLOVÝCH VAR, POLOHA MANĚTÍN 3000 STOP, VSTUPNÍ BOD ECHO VYPOČÍTANÝ ČAS 35, INFORMACE DELTA, QNH 1016, ŽÁDÁM VSTUP DO CTR',
         alts: [{ t: 'VARY VĚŽ, OKABC, ŽÁDÁM PŘISTÁNÍ', why: 'Řídicí potřebuje všechny údaje, aby tě mohl zařadit. Bez povolení do CTR třídy D nevlétni.' },
                { t: 'KARLOVY VARY RADIO, OKABC, VSTUPUJI DO CTR', why: 'Je to řízené letiště: stanice je VARY VĚŽ a do CTR potřebuješ povolení.' }],
         must: ['vary věž', 'okabc', 'echo', 'delta', '1016', 'ctr'] }),
@@ -144,14 +145,14 @@ export const SCENARIOS = [
       S({ task: 'Po uvolnění dráhy zopakuj.', say: 'DRÁHA UVOLNĚNA, VPRAVO PO ALFA NA STOJÁNKU VŠEOBECNÉHO LETECTVÍ, OKABC', alts: [], must: ['uvolněna', 'alfa'] }),
     ] },
   { id: 'lkkv-arrival-en', lang: 'en', level: 3, place: 'LKKV', title: 'Karlovy Vary – arrival via ECHO (English)',
-    brief: 'From Líně without flight plan, **3000 ft**, approaching Žlutice. ATIS **ECHO**, runway **11**, QNH **1009**. Entry point **ECHO**, estimate **42**. **Vary TOWER 121.230**.',
+    brief: 'From Líně without flight plan, **3000 ft**, approaching Manětín (about 4 min before ECHO, the Žlutice dam). ATIS **ECHO**, runway **11**, QNH **1009**. Entry point **ECHO**, estimate **42**. **Vary TOWER 121.230**.',
     steps: [
       S({ task: 'First call to Tower.',
-        say: 'VARY TOWER, OKABC, BRISTELL B23, FROM LÍNĚ WITHOUT FLIGHT PLAN TO KARLOVY VARY, POSITION ŽLUTICE 3000 FEET, ENTRY POINT ECHO ESTIMATED TIME 42, INFORMATION ECHO, QNH 1009, REQUEST CLEARANCE INTO CTR',
+        say: 'VARY TOWER, OKABC, BRISTELL B23, FROM LÍNĚ WITHOUT FLIGHT PLAN TO KARLOVY VARY, POSITION MANĚTÍN 3000 FEET, ENTRY POINT ECHO ESTIMATED TIME 42, INFORMATION ECHO, QNH 1009, REQUEST CLEARANCE INTO CTR',
         alts: [{ t: 'VARY TOWER, OKABC, REQUEST LANDING', why: 'Give all the details: who, from–to, position and level, entry point and time, ATIS and QNH.' }],
         must: ['vary tower', 'echo', '1009', 'ctr'] }),
-      { atc: 'OKABC, VARY TOWER, CLEARED INTO CTR VIA ECHO 1, MAXIMUM 3500 FEET, SQUAWK 4517, RUNWAY 11, QNH 1009, REPORT BRAVO' },
-      S({ task: 'Read back.', say: 'CLEARED INTO CTR VIA ECHO 1, MAXIMUM 3500 FEET, SQUAWK 4517, RUNWAY 11, QNH 1009, WILCO, OKABC',
+      { atc: 'OKABC, VARY TOWER, CLEARED INTO CTR VIA ECHO 1, NOT ABOVE 3500 FEET, SQUAWK 4517, RUNWAY 11, QNH 1009, REPORT BRAVO' },
+      S({ task: 'Read back.', say: 'CLEARED INTO CTR VIA ECHO 1, NOT ABOVE 3500 FEET, SQUAWK 4517, RUNWAY 11, QNH 1009, WILCO, OKABC',
         alts: [{ t: 'ROGER, WILCO, OKABC', why: 'Clearance, level, squawk, runway and QNH must be read back.' }],
         must: ['echo 1', '3500', '4517', '11', '1009'] }),
       S({ task: 'Over BRAVO.', say: 'OKABC BRAVO, 3500 FEET', alts: [], must: ['bravo'] }),
@@ -168,8 +169,8 @@ export const SCENARIOS = [
     steps: [
       S({ task: 'Request ATC clearance.', say: 'VARY TOWER, OKABC, BRISTELL B23, GENERAL AVIATION APRON, WITHOUT FLIGHT PLAN TO LÍNĚ, EXIT POINT ECHO, 3000 FEET, INFORMATION FOXTROT, QNH 1016, REQUEST ATC CLEARANCE',
         alts: [{ t: 'VARY TOWER, OKABC, READY TO GO', why: 'At a controlled aerodrome you request the clearance with full details.' }], must: ['vary tower', 'echo', 'foxtrot', 'clearance'] }),
-      { atc: 'OKABC, VARY TOWER, AFTER DEPARTURE TURN LEFT TO ECHO, MAXIMUM 3500 FEET, SQUAWK 4532, TAXI TO HOLDING POINT RUNWAY 29 VIA ALFA' },
-      S({ task: 'Read back the clearance and the taxi instruction.', say: 'AFTER DEPARTURE TURN LEFT TO ECHO, MAXIMUM 3500 FEET, SQUAWK 4532, TAXI TO HOLDING POINT RUNWAY 29 VIA ALFA, OKABC',
+      { atc: 'OKABC, VARY TOWER, AFTER DEPARTURE TURN LEFT TO ECHO, NOT ABOVE 3500 FEET, SQUAWK 4532, TAXI TO HOLDING POINT RUNWAY 29 VIA ALFA' },
+      S({ task: 'Read back the clearance and the taxi instruction.', say: 'AFTER DEPARTURE TURN LEFT TO ECHO, NOT ABOVE 3500 FEET, SQUAWK 4532, TAXI TO HOLDING POINT RUNWAY 29 VIA ALFA, OKABC',
         alts: [{ t: 'TAXI VIA ALFA, OKABC', why: 'The departure route, level, squawk and the taxi instruction with the runway all have to be read back.' }], must: ['echo', '3500', '4532', '29', 'alfa'] }),
       S({ task: 'At the holding point after run-up.', say: 'OKABC HOLDING POINT RUNWAY 29, READY FOR DEPARTURE', alts: [], must: ['ready', 'departure'] }),
       { atc: 'OKABC, RUNWAY 29, CLEARED FOR TAKE-OFF, WIND 300 DEGREES 7 KNOTS' },
@@ -197,7 +198,7 @@ export const SCENARIOS = [
   { id: 'lkkv-prulet-ctr-cz', lang: 'cs', level: 3, place: 'LKKV', title: 'Průlet CTR Karlovy Vary (česky)',
     brief: 'Letíš z Líně do Chebu přímo přes CTR Karlovy Vary. Vstup **ECHO** (předpoklad **20**), výstup **NOVEMBER**. Výška **3000 ft**, ATIS **HOTEL**, QNH **1018**.',
     steps: [
-      S({ task: 'Požádej o průlet CTR.', say: 'VARY VĚŽ, OKABC, BRISTELL B23, Z LÍNĚ DO CHEBU BEZ LETOVÉHO PLÁNU, POLOHA ŽLUTICE 3000 STOP, VSTUPNÍ BOD ECHO VYPOČÍTANÝ ČAS 20, VÝSTUPNÍ BOD NOVEMBER, INFORMACE HOTEL, QNH 1018, ŽÁDÁM PRŮLET CTR',
+      S({ task: 'Požádej o průlet CTR.', say: 'VARY VĚŽ, OKABC, BRISTELL B23, Z LÍNĚ DO CHEBU BEZ LETOVÉHO PLÁNU, POLOHA MANĚTÍN 3000 STOP, VSTUPNÍ BOD ECHO VYPOČÍTANÝ ČAS 20, VÝSTUPNÍ BOD NOVEMBER, INFORMACE HOTEL, QNH 1018, ŽÁDÁM PRŮLET CTR',
         alts: [{ t: 'VARY VĚŽ, OKABC, PROLÉTÁM CTR', why: 'Průlet je třeba vyžádat a mít povolen („ŽÁDÁM PRŮLET CTR“).' }], must: ['echo', 'november', 'hotel', 'průlet'] }),
       { atc: 'OKABC, PRŮLET CTR POVOLEN ECHO – NAD LETIŠTĚM – NOVEMBER, NEJVÝŠE 3500 STOP, SQUAWK 4550, QNH 1018' },
       S({ task: 'Zopakuj.', say: 'PRŮLET CTR POVOLEN ECHO NAD LETIŠTĚM NOVEMBER, NEJVÝŠE 3500 STOP, SQUAWK 4550, QNH 1018, OKABC', alts: [], must: ['echo', 'november', '3500', '4550', '1018'] }),

@@ -94,3 +94,11 @@ test('ps28wb reproduces the POH 6.6 example', async () => {
   const aft = ps28wb({ emptyKg: 387, emptyArmMm: 432.4, pilot: 85, pax: 65, bagRear: 18, bagWing: 10, fuelL: 20 });
   assert.ok(aft.issues.some((x) => x.includes('bez paliva')), aft.issues.join());
 });
+
+test('b23wb checks lateral asymmetry, per-side lockers and minimum mass', () => {
+  const base = { emptyKg: 480, emptyArm: 1.70, crew: 160, bagSeat: 5 };
+  assert.equal(b23wb({ ...base, wingL: 0, wingR: 0, fuelLeftL: 40, fuelRightL: 40 }).issues.length, 0);
+  assert.ok(b23wb({ ...base, wingL: 0, wingR: 0, fuelLeftL: 60, fuelRightL: 20 }).issues.some((x) => x.includes('nesouměrnost')));
+  assert.ok(b23wb({ ...base, wingL: 25, wingR: 15, fuelLeftL: 30, fuelRightL: 30 }).issues.some((x) => x.includes('na stranu')));
+  assert.ok(b23wb({ emptyKg: 400, emptyArm: 1.70, crew: 60, bagSeat: 0, fuelL: 20 }).issues.some((x) => x.includes('490')));
+});

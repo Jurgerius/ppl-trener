@@ -82,7 +82,7 @@ const GEN = {
     const p = pick(['ALFA', 'BRAVO']);
     return L === 'cs'
       ? { atc: `${CS}, VYČKÁVEJTE NAD ${p}`, rb: `VYČKÁVÁM NAD ${p}, ${CS}`, must: ['vyčkávám', p.toLowerCase(), 'okabc'],
-        why: 'VFR Příručka ENR 6.2.3: „VYČKÁVÁM NAD …“. Vyčkávej v oblasti bodu, dokud tě věž nepošle dál.', q: 'Kde máš vyčkávat?', ok: p, bad: ['ECHO', 'NOVEMBER', p === 'ALFA' ? 'BRAVO' : 'ALFA'] }
+        why: 'VFR Příručka ENR 6.2.3: „VYČKÁVÁM NAD …“. Na LKKV se vyčkává severně od ALFA a jižně od BRAVO (VFR Příručka LKKV 1.13.3), dokud tě věž nepošle dál.', q: 'Kde máš vyčkávat?', ok: p, bad: ['ECHO', 'NOVEMBER', p === 'ALFA' ? 'BRAVO' : 'ALFA'] }
       : { atc: `${CS}, HOLD OVER ${p}`, rb: `HOLDING OVER ${p}, ${CS}`, must: ['holding', p.toLowerCase(), 'okabc'],
         why: 'Confirm the holding point clearly.', q: 'Kde máš vyčkávat?', ok: p, bad: ['ECHO', 'NOVEMBER', p === 'ALFA' ? 'BRAVO' : 'ALFA'] };
   },
@@ -115,7 +115,7 @@ const GEN = {
     : { atc: `${CS}, HOLD SHORT OF RUNWAY ${c.rwy}`, rb: `HOLDING SHORT RUNWAY ${c.rwy}, ${CS}`, must: ['holding short', c.rwy, 'okabc'], why: 'Hold short instructions are always read back.', q: 'Smíš vjet na dráhu?', ok: 'Ne, vyčkat před ní', bad: ['Ano, vstoupit a čekat', 'Ano, vzlétnout'] }),
   vstupNaDrahu: (L, c) => (L === 'cs'
     ? { atc: `${CS}, VSTUPTE NA DRÁHU ${c.rwy} A ČEKEJTE`, rb: `VSTUPUJI NA DRÁHU ${c.rwy} A ČEKÁM, ${CS}`, must: [['vstupuji', 'vstoupit'], c.rwy, ['čekám', 'čekat'], 'okabc'], why: 'Vstup na dráhu NENÍ povolení ke vzletu. VFR Příručka uvádí odpověď „VSTOUPIT NA DRÁHU … A ČEKAT“.', q: 'Smíš vzlétnout?', ok: 'Ne, jen vstoupit a čekat', bad: ['Ano', 'Ne, vyčkat před dráhou'] }
-    : { atc: `${CS}, RUNWAY ${c.rwy}, LINE UP AND WAIT`, rb: `LINING UP AND WAITING RUNWAY ${c.rwy}, ${CS}`, must: ['lining up', c.rwy, 'okabc'], why: 'Line up and wait is not a take-off clearance.', q: 'Smíš vzlétnout?', ok: 'Ne, jen vstoupit a čekat', bad: ['Ano', 'Ne, vyčkat před dráhou'] }),
+    : { atc: `${CS}, RUNWAY ${c.rwy}, LINE UP AND WAIT`, rb: `LINING UP AND WAITING RUNWAY ${c.rwy}, ${CS}`, must: [['lining up', 'line up'], c.rwy, 'okabc'], why: 'Line up and wait is not a take-off clearance. VFR Manual ENR 6 shows the readback “LINE UP RUNWAY … AND WAIT”.', q: 'Smíš vzlétnout?', ok: 'Ne, jen vstoupit a čekat', bad: ['Ano', 'Ne, vyčkat před dráhou'] }),
   vzlet: (L, c) => {
     const w = wind(c.rwy);
     return L === 'cs'
@@ -124,12 +124,14 @@ const GEN = {
   },
   zrusVzlet: (L) => (L === 'cs'
     ? { atc: `${CS}, ZRUŠTE VZLET, OPAKUJI, ZRUŠTE VZLET`, rb: `ZASTAVUJI, ${CS}`, must: [['zastavuji', 'stojím'], 'okabc'], why: 'Plyn na volnoběh, brzdit, udržet osu. Odpověď „ZASTAVUJI“ nebo „STOJÍM“ (VFR Příručka).', q: 'Co uděláš?', ok: 'Přerušit vzlet a zastavit', bad: ['Pokračovat ve vzletu', 'Vzlétnout a pak hlásit'] }
-    : { atc: `${CS}, STOP IMMEDIATELY, I SAY AGAIN, STOP IMMEDIATELY`, rb: `STOPPING, ${CS}`, must: ['stopping', 'okabc'], why: 'Reject the take-off: throttle idle, brake, keep the centreline. Reply STOPPING.', q: 'Co uděláš?', ok: 'Přerušit vzlet a zastavit', bad: ['Pokračovat ve vzletu', 'Vzlétnout a pak hlásit'] }),
-  odlet: (L) => {
+    : { atc: `${CS}, CANCEL TAKE-OFF, I SAY AGAIN, CANCEL TAKE-OFF`, rb: `STOPPING, ${CS}`, must: ['stopping', 'okabc'], why: 'Reject the take-off: throttle idle, brake, keep the centreline. Reply STOPPING (or HOLDING POSITION if not yet rolling).', q: 'Co uděláš?', ok: 'Přerušit vzlet a zastavit', bad: ['Pokračovat ve vzletu', 'Vzlétnout a pak hlásit'] }),
+  odlet: (L, c) => {
     const x = pick(EXITS);
+    // VFR Manual LKKV departures: RWY 11 left to NOVEMBER, right to the others; RWY 29 the opposite.
+    const left = (c.rwy === '11') === (x === 'NOVEMBER');
     return L === 'cs'
-      ? { atc: `${CS}, PO VZLETU NA ${x}, NEJVÝŠE 3500 STOP, HLASTE ${x}`, rb: `PO VZLETU NA ${x}, NEJVÝŠE 3500 STOP, SPLNÍM, ${CS}`, must: [x.toLowerCase(), '3500', 'okabc'], why: 'Odletový pokyn s bodem a výškou se opakuje (VFR Příručka: „PO VZLETU TOČIT DOPRAVA NA NOVEMBER – STOUPAT…“).', q: 'Přes který bod opouštíš CTR?', ok: x, bad: EXITS.filter((e) => e !== x).slice(0, 3) }
-      : { atc: `${CS}, AFTER DEPARTURE PROCEED TO ${x}, NOT ABOVE 3500 FEET, REPORT ${x}`, rb: `AFTER DEPARTURE TO ${x}, NOT ABOVE 3500 FEET, WILCO, ${CS}`, must: [x.toLowerCase(), '3500', 'okabc'], why: 'Read back the exit point and the altitude restriction.', q: 'Přes který bod opouštíš CTR?', ok: x, bad: EXITS.filter((e) => e !== x).slice(0, 3) };
+      ? { atc: `${CS}, PO VZLETU TOČTE ${left ? 'VLEVO' : 'VPRAVO'} NA ${x}, NEJVÝŠE 3500 STOP, HLASTE ${x}`, rb: `PO VZLETU ${left ? 'VLEVO' : 'VPRAVO'} NA ${x}, NEJVÝŠE 3500 STOP, SPLNÍM, ${CS}`, must: [left ? 'vlevo' : 'vpravo', x.toLowerCase(), '3500', 'okabc'], why: 'Odletový pokyn se směrem zatáčky, bodem a výškou se opakuje (VFR Příručka: „PO VZLETU TOČIT DOPRAVA NA NOVEMBER – STOUPAT…“). Na LKKV: z 11 vlevo na NOVEMBER, vpravo na ostatní; z 29 obráceně.', q: 'Přes který bod opouštíš CTR?', ok: x, bad: EXITS.filter((e) => e !== x).slice(0, 3) }
+      : { atc: `${CS}, AFTER DEPARTURE TURN ${left ? 'LEFT' : 'RIGHT'} TO ${x}, NOT ABOVE 3500 FEET, REPORT ${x}`, rb: `AFTER DEPARTURE TURN ${left ? 'LEFT' : 'RIGHT'} TO ${x}, NOT ABOVE 3500 FEET, WILCO, ${CS}`, must: [left ? 'left' : 'right', x.toLowerCase(), '3500', 'okabc'], why: 'Read back the turn, exit point and altitude restriction.', q: 'Přes který bod opouštíš CTR?', ok: x, bad: EXITS.filter((e) => e !== x).slice(0, 3) };
   },
   frekvence: (L) => {
     const f = pick([['PRAHA INFORMATION', '126.100'], ['PRAHA RADAR', '118.650'], ['PRAHA INFORMATION', '136.175']]);

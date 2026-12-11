@@ -92,25 +92,34 @@ function fuelCalc() {
 // AFM 6.5 arms (m from datum = propeller flange): occupants 2.085, baggage behind seats 2.520, wing lockers 2.025, fuel 1.600 (0.72 kg/l).
 // CG %MAC = (X - 1.377) / 1.343 * 100. Envelope (AFM 2.8): 25–34.5 % MAC; at 25 % max 600 kg; at MTOW 750 kg forward limit 31 %;
 // aft limit 32 % at the minimum take-off mass 490 kg up to 34.5 % at 750 kg (linear between the AFM points, check the AFM graph).
-export function b23wb({ emptyKg, emptyArm, crew, bagSeat, bagWing, fuelL }) {
-  const items = [[emptyKg, emptyArm], [crew, 2.085], [bagSeat, 2.52]];
+export function b23wb({ emptyKg, emptyArm, crew, bagSeat, bagUpper = 0, bagWing, wingL, wingR, fuelL, fuelLeftL, fuelRightL }) {
+  // Older callers pass totals; split them evenly between the sides.
+  wingL ??= (bagWing || 0) / 2; wingR ??= (bagWing || 0) / 2;
+  fuelLeftL ??= (fuelL || 0) / 2; fuelRightL ??= (fuelL || 0) / 2;
+  const items = [[emptyKg, emptyArm], [crew, 2.085], [bagSeat, 2.52], [bagUpper, 2.8]];
   const zw = items.reduce((s, [m]) => s + m, 0), zwM = items.reduce((s, [m, a]) => s + m * a, 0);
-  const fuelKg = fuelL * 0.72;
-  const tot = zw + bagWing + fuelKg, totM = zwM + bagWing * 2.025 + fuelKg * 1.6;
+  const fuelKg = (fuelLeftL + fuelRightL) * 0.72, wing = wingL + wingR;
+  const tot = zw + wing + fuelKg, totM = zwM + wing * 2.025 + fuelKg * 1.6;
   const pct = (x) => ((x - 1.377) / 1.343) * 100;
   const fwdLimit = (m) => (m <= 600 ? 25 : 25 + ((m - 600) / 150) * 6);
   const aftLimit = (m) => (m <= 490 ? 32 : 32 + ((m - 490) / 260) * 2.5);
   const zwCg = pct(zwM / zw), cg = pct(totM / tot);
+  const asym = Math.abs((fuelLeftL * 0.72 + wingL) - (fuelRightL * 0.72 + wingR));
   const issues = [];
   if (tot > 750) issues.push(`hmotnost ${tot.toFixed(0)} kg > MTOW 750 kg`);
+  if (tot < 490) issues.push(`hmotnost ${tot.toFixed(0)} kg je pod minimální vzletovou 490 kg`);
   if (zw > 660) issues.push(`hmotnost bez nákladu v křídlech ${zw.toFixed(0)} kg > 660 kg`);
-  if (bagSeat > 15) issues.push('zavazadla za sedadly > 15 kg');
-  if (bagWing > 40) issues.push('křídelní schránky > 2 × 20 kg');
+  if (crew < 55) issues.push('osádka pod 55 kg');
+  if (bagSeat > 15) issues.push('zavazadla za sedadly dole > 15 kg');
+  if (bagUpper > 1) issues.push('horní odkládací prostor > 1 kg');
+  if (wingL > 20 || wingR > 20) issues.push('křídelní schránka > 20 kg na stranu');
+  if (fuelLeftL > 60 || fuelRightL > 60) issues.push('nádrž má max. 60 l');
+  if (asym > 15) issues.push(`boční nesouměrnost ${asym.toFixed(0)} kg > 15 kg (palivo + schránky)`);
   for (const [lab, m, c] of [['vzletová', tot, cg], ['bez paliva a nákladu v křídlech', zw, zwCg]]) {
     if (c < fwdLimit(m)) issues.push(`těžiště (${lab}) ${c.toFixed(1)} % je před přední mezí ${fwdLimit(m).toFixed(1)} %`);
     if (c > aftLimit(m)) issues.push(`těžiště (${lab}) ${c.toFixed(1)} % je za zadní mezí ${aftLimit(m).toFixed(1)} %`);
   }
-  return { tot, cg, zw, zwCg, fuelKg, issues };
+  return { tot, cg, zw, zwCg, fuelKg, asym, issues };
 }
 
 // PS-28 POH 6.3–6.6: datum = wing leading edge (rib 4), arms in mm: occupants 700, baggage compartment 1310,
@@ -161,17 +170,20 @@ function wbCalc() {
   const ek = num('Prázdná hmotnost (vážní protokol)', 480, 'kg');
   const ea = num('Rameno těžiště prázdného letadla', 1.70, 'm');
   const crew = num('Pilot + cestující', 160, 'kg');
-  const bs = num('Zavazadla za sedadly (max 15)', 5, 'kg');
-  const bw = num('Křídelní schránky celkem (max 2 × 20)', 0, 'kg');
-  const fl = num('Palivo', 80, 'l');
+  const bs = num('Zavazadla za sedadly dole (max 15)', 5, 'kg');
+  const bu = num('Horní odkládací prostor (max 1)', 0, 'kg');
+  const wl = num('Křídelní schránka levá (max 20)', 0, 'kg');
+  const wr = num('Křídelní schránka pravá (max 20)', 0, 'kg');
+  const fl = num('Palivo levá nádrž (max 60)', 40, 'l');
+  const fr = num('Palivo pravá nádrž (max 60)', 40, 'l');
   const out = h('div', { class: 'explain' });
   const calc = () => {
-    const r = b23wb({ emptyKg: ek.get(), emptyArm: ea.get(), crew: crew.get(), bagSeat: bs.get(), bagWing: bw.get(), fuelL: fl.get() });
+    const r = b23wb({ emptyKg: ek.get(), emptyArm: ea.get(), crew: crew.get(), bagSeat: bs.get(), bagUpper: bu.get(), wingL: wl.get(), wingR: wr.get(), fuelLeftL: fl.get(), fuelRightL: fr.get() });
     out.className = `explain ${r.issues.length ? 'bad' : 'ok'}`;
-    out.innerHTML = `Vzletová hmotnost <b>${r.tot.toFixed(0)} kg</b>, těžiště <b>${r.cg.toFixed(1)} % SAT</b> · bez paliva a nákladu v křídlech ${r.zw.toFixed(0)} kg / ${r.zwCg.toFixed(1)} %<br>${r.issues.length ? '⚠ ' + r.issues.join('; ') : 'V mezích podle AFM 2.7–2.8.'}`;
+    out.innerHTML = `Vzletová hmotnost <b>${r.tot.toFixed(0)} kg</b>, těžiště <b>${r.cg.toFixed(1)} % SAT</b> · bez paliva a nákladu v křídlech ${r.zw.toFixed(0)} kg / ${r.zwCg.toFixed(1)} % · nesouměrnost ${r.asym.toFixed(0)} kg<br>${r.issues.length ? '⚠ ' + r.issues.join('; ') : 'V mezích podle AFM 2.7–2.8.'}`;
   };
-  const box = h('div', { class: 'card', onchange: calc }, h('p', { class: 'muted' }, 'Prázdnou hmotnost a rameno vezmi z vážního protokolu konkrétního letadla (AFM 6.4). Ramena podle AFM 6.5: osádka 2,085 m, zavazadla za sedadly 2,520 m, křídelní schránky 2,025 m, palivo 1,600 m (0,72 kg/l). Výchozí čísla jsou jen příklad.'), ek, ea, crew, bs, bw, fl, out,
-    h('p', { class: 'muted', style: { fontSize: '.8rem' } }, 'Zadní mez mezi body AFM (32 % při 490 kg, 34,5 % při 750 kg) je lineárně interpolovaná – ověř v grafu obálky v AFM. Minimální hmotnost osádky 55 kg.'));
+  const box = h('div', { class: 'card', onchange: calc }, h('p', { class: 'muted' }, 'Prázdnou hmotnost a rameno vezmi z vážního protokolu konkrétního letadla (AFM 6.4). Ramena podle AFM 6.5: osádka 2,085 m, zavazadla za sedadly 2,520 m (horní prostor 2,800 m), křídelní schránky 2,025 m, palivo 1,600 m (0,72 kg/l). Výchozí čísla jsou jen příklad.'), ek, ea, crew, bs, bu, wl, wr, fl, fr, out,
+    h('p', { class: 'muted', style: { fontSize: '.8rem' } }, 'AFM 2.8 dává jen body obálky: přední mez 25 % do 600 kg a 31 % při 750 kg, zadní 32 % při 490 kg a 34,5 % při 750 kg. Meze mezi body jsou zde lineárně interpolované – vždy ověř v grafu obálky v AFM kap. 6.'));
   calc();
   return box;
 }

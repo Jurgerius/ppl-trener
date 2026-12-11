@@ -44,7 +44,7 @@ export async function render(view) {
         ['Výška 3400 ft', 'TŘI TISÍCE ČTYRY STA STOP', 'THREE THOUSAND FOUR HUNDRED FEET'],
         ['QNH 1010', 'KVÉ EN HÁ JEDNA NULA JEDNA NULA', 'QNH ONE ZERO ONE ZERO'],
         ['Frekvence 121,230', 'JEDNA DVA JEDNA ČÁRKA DVA TŘI NULA', 'ONE TWO ONE DECIMAL TWO THREE ZERO'],
-        ['Squawk 4203', 'SQUAWK ČTYRY DVA NULA TŘI', 'SQUAWK FOUR TWO ZERO THREE'],
+        ['Squawk 4203', 'KÓD ODPOVÍDAČE ČTYRY DVA NULA TŘI (v praxi i SQUAWK …)', 'SQUAWK FOUR TWO ZERO THREE'],
         ['Vítr 200/7', 'VÍTR DVA NULA NULA STUPŇŮ SEDUM UZLŮ', 'WIND TWO ZERO ZERO DEGREES SEVEN KNOTS'],
         ['Letová hladina 75', 'LETOVÁ HLADINA SEDUM PĚT', 'FLIGHT LEVEL SEVEN FIVE'],
       ].map((r) => h('tr', {}, r.map((c, i) => h(i ? 'td' : 'th', { class: i ? 'mono' : '' }, c)))),
@@ -81,7 +81,7 @@ export async function render(view) {
     h('table', { class: 't' },
       h('tr', {}, h('th', {}, 'Třída'), h('th', {}, 'Kde'), h('th', {}, 'VFR podmínky'), h('th', {}, 'Rádio / povolení')),
       [
-        ['C', 'TMA Praha; CTA nad FL95', '5 km, 1500 m vodorovně / 1000 ft svisle od oblaků', 'ano / ano'],
+        ['C', 'TMA Praha; CTA nad FL95', '5 km (od FL100 výš 8 km), 1500 m vodorovně / 1000 ft svisle od oblaků', 'ano / ano'],
         ['D', 'všechny CTR, ostatní TMA', '5 km, 1500 m / 1000 ft', 'ano / ano'],
         ['E', 'mimo CTR/TMA od 1000 ft AGL do FL95', '5 km, 1500 m / 1000 ft', 'ne / ne'],
         ['G', 'pod 1000 ft AGL mimo CTR, TRA GA', 'do 3000 ft AMSL / 1000 ft AGL: 5 km (v ČR až 1500 m při rychlosti do 140 kt), bez oblaků, země v dohledu; výš jako E', 'ne / ne'],
