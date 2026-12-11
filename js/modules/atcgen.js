@@ -174,13 +174,15 @@ export async function render(view) {
     h('p', { class: 'muted' }, 'Nekonečný trénink řízeného letiště: Vary VĚŽ / TOWER na LKKV (CTR třídy D). Pokyny se generují náhodně z ověřených tratí a bodů LKKV a z frazeologie VFR Příručky; čísla (QNH, kódy, vítr) jsou vymyšlená.'),
     h('div', { class: 'row', style: { flexWrap: 'wrap', gap: '.5rem' } },
       seg([['cs', 'Česky'], ['en', 'English'], ['mix', 'Mix']], () => L, (v) => { L = v; }),
-      seg([['rb', 'Zpětné čtení'], ['listen', 'Jen poslech']], () => mode, (v) => { mode = v; }),
+      seg([['rb', 'Zpětné čtení'], ['listen', 'Jen poslech'], ...(canListen() ? [['voice', '🎙 Hlasem bez rukou']] : [])], () => mode, (v) => { mode = v; }),
       h('span', { class: 'spacer' }), score),
     box,
     sourceLine([RADIO_SRC[0], RADIO_SRC[1], RADIO_SRC[3]]),
   );
 
+  let tokN = 0;
   function next() {
+    const tok = ++tokN;
     stopSpeech();
     box.innerHTML = '';
     const lang = L === 'mix' ? pick(['cs', 'en']) : L;
@@ -196,7 +198,7 @@ export async function render(view) {
       h('div', { class: 'row' }, h('b', {}, useAtis ? 'ATIS 127,640' : itLang === 'cs' ? 'VARY VĚŽ 121,230' : 'VARY TOWER 121.230'), h('span', { class: 'spacer' }), h('span', { class: 'pill' }, `dráha ${ctx.rwy}`)),
       h('div', { class: 'msg atc', style: { maxWidth: '100%', marginTop: '.5rem' } }, h('span', { class: 'who' }, useAtis ? 'ATIS' : 'Věž'), text),
       h('div', { class: 'btn-row' }, h('button', { class: 'btn', onclick: play }, '🔊 Přehrát znovu'))));
-    play();
+    const spoken = play();
 
     let answered = false, ctl = null;
     const done = (ok, extra) => {
@@ -208,8 +210,9 @@ export async function render(view) {
       grade(id, ok);
       if (hidden) { text.textContent = it.atc; text.className = 'mono'; }
       box.append(h('div', { class: `explain ${ok ? 'ok' : 'bad'} fade-in` }, extra || null,
-        mode === 'rb' ? [h('b', {}, 'Vzor: '), h('span', { class: 'mono' }, it.rb), h('br')] : null, h('span', { html: md(it.why) })),
+        mode !== 'listen' ? [h('b', {}, 'Vzor: '), h('span', { class: 'mono' }, it.rb), h('br')] : null, h('span', { html: md(it.why) })),
       h('div', { class: 'btn-row' }, h('button', { class: 'btn primary', onclick: next }, 'Další pokyn →')));
+      if (mode === 'voice' && ok) setTimeout(() => { if (tok === tokN && box.isConnected) next(); }, 2200);
     };
 
     if (mode === 'listen') {
@@ -239,6 +242,14 @@ export async function render(view) {
     } }, '🎙 Mluvit') : null;
     box.append(h('div', { class: 'q', style: { marginTop: '.7rem' } }, it.task || (itLang === 'en' ? 'Read back (English):' : 'Zopakuj / odpověz:')), ta,
       ctl = h('div', { class: 'btn-row' }, mic, h('button', { class: 'btn ghost', onclick: () => done(false, h('div', {}, 'Zobrazeno bez odpovědi.')) }, 'Nevím'), h('button', { class: 'btn primary', onclick: send }, 'Vysílat')));
+    if (mode === 'voice') {
+      // Hands-free: once the tower has finished, open the microphone and send what was heard.
+      spoken.then(async () => {
+        if (tok !== tokN || !box.isConnected || answered) return;
+        toast('🎙 Mluv…');
+        try { const t = await listen(itLang); if (tok !== tokN || answered) return; if (t) { ta.value = t; send(); } else toast('Nic jsem neslyšel – klepni na 🎙 Mluvit.'); } catch (e) { toast('Mikrofon se nespustil: ' + e); }
+      });
+    }
   }
 
   next();

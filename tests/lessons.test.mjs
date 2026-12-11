@@ -112,3 +112,52 @@ test('carburettor icing risk and rate-one bank', async () => {
   assert.ok(b > 14 && b < 17);
   assert.ok(Math.abs(turn(b, 100).rateDps - 3) < 1e-9);
 });
+
+test('free-text tasks and cloze items are well formed', async () => {
+  const { tasksFor } = await import('../js/data/tasks.js');
+  const { matchPoints, fold } = await import('../js/lib/keypoints.js');
+  const { clozeItems, clozeOk } = await import('../js/modules/cloze.js');
+  for (const ac of ['B23', 'PS28']) {
+    const tasks = tasksFor(ac);
+    assert.ok(tasks.length > 25);
+    assert.equal(new Set(tasks.map((t) => t.id)).size, tasks.length, 'task ids unique');
+    for (const t of tasks) {
+      assert.ok(t.q && t.reference && t.points.length, t.id);
+      assert.ok(t.src, t.id + ' has a source');
+    }
+    const items = clozeItems(ac);
+    assert.ok(items.length > 40);
+    assert.equal(new Set(items.map((x) => x.id)).size, items.length, 'cloze ids unique');
+    for (const x of items) assert.ok(x.answer && (x.before + x.answer + x.after).includes(x.answer));
+  }
+  assert.deepEqual(matchPoints('Dám plyn na volnoběh, vypnu zapalování a brzdím', ['Plyn – VOLNOBĚH', 'Zapalování – VYPNOUT', 'Brzdy – BRZDIT']), [true, true, true]);
+  assert.deepEqual(matchPoints('nevím', ['Plyn – VOLNOBĚH']), [false]);
+  assert.ok(clozeOk('  vyckavacim ', 'VYČKÁVACÍM'));
+  assert.ok(clozeOk('121,230', '121.230'));
+  assert.equal(fold('Čárka 1,5'), 'carka 1.5');
+});
+
+test('AI grading request uses the documented shape and handles errors', async () => {
+  const mem = {};
+  globalThis.localStorage = { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); }, removeItem: (k) => { delete mem[k]; } };
+  const ai = await import('../js/lib/ai.js');
+  await assert.rejects(ai.gradeAnswer({ task: 'x', reference: 'y', points: ['z'], answer: 'a' }), ai.AiError);
+  ai.setAiConfig({ key: 'test-key', model: 'claude-opus-5-5' });
+  let sent;
+  globalThis.fetch = async (url, init) => {
+    sent = { url, init, body: JSON.parse(init.body) };
+    return { ok: true, status: 200, json: async () => ({ model: 'claude-opus-5-5', stop_reason: 'end_turn', content: [{ type: 'thinking', thinking: '' }, { type: 'text', text: JSON.stringify({ score: 140, verdict: 'správně', covered: ['a'], missing: [], errors: [], feedback: 'ok' }) }] }) };
+  };
+  const r = await ai.gradeAnswer({ task: 't', reference: 'r', points: ['p'], answer: 'a' });
+  assert.equal(sent.url, 'https://api.anthropic.com/v1/messages');
+  assert.equal(sent.init.headers['x-api-key'], 'test-key');
+  assert.equal(sent.init.headers['anthropic-dangerous-direct-browser-access'], 'true');
+  assert.equal(sent.body.model, 'claude-opus-5-5');
+  assert.equal(sent.body.output_config.format.type, 'json_schema');
+  assert.equal(r.score, 100);
+  assert.equal(r.verdict, 'správně');
+  globalThis.fetch = async () => ({ ok: false, status: 401, json: async () => ({ error: { message: 'invalid x-api-key' } }) });
+  await assert.rejects(ai.gradeAnswer({ task: 't', reference: 'r', points: ['p'], answer: 'a' }), /401/);
+  ai.clearAi();
+  assert.equal(ai.aiReady(), false);
+});

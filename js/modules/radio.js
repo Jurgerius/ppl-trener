@@ -16,7 +16,7 @@ export async function renderList(view) {
   view.append(
     h('p', { class: 'muted' }, 'Mluv nahlas, jako bys držel PTT. Repliky stanic jsou ilustrativní, sestavené z oficiálních frází VFR Příručky ŘLP. Frekvence a body jsou skutečné (AIRAC 10. 12. 2026), ATIS, QNH a kódy jsou smyšlené.'),
     h('div', { class: 'grid' },
-      h('a', { class: 'card emph', href: '#/vary' }, h('div', { class: 'big' }, '🗼'), h('h3', {}, 'Vary VĚŽ – nekonečný trenažér'), h('p', {}, 'Náhodné pokyny řízeného letiště CZ/EN: zpětné čtení i poslech')),
+      h('a', { class: 'card emph', href: '#/vary' }, h('div', { class: 'big' }, '🗼'), h('h3', {}, 'Vary VĚŽ – nekonečný trenažér'), h('p', {}, 'Náhodné pokyny řízeného letiště CZ/EN: zpětné čtení, poslech i rozhovor hlasem bez rukou')),
       h('a', { class: 'card', href: '#/radio/readback' }, h('div', { class: 'big' }, '🔁'), h('h3', {}, 'Rychlé opakování (readback)'), h('p', {}, 'Co se musí zopakovat a jak')),
       h('a', { class: 'card', href: '#/frazeologie' }, h('div', { class: 'big' }, '📖'), h('h3', {}, 'Frazeologie a letiště'), h('p', {}, 'Fráze CZ/EN, čísla, LKLN, LKKV, LKPR, FIS')),
     ),
@@ -33,7 +33,7 @@ export async function renderOne(view, [id]) {
   if (id === 'readback') return readbackDrill(view);
   const sc = SCENARIOS.find((s) => s.id === id);
   if (!sc) { view.append(h('p', {}, 'Scénář nenalezen.')); return; }
-  const modeSeg = h('div', { class: 'seg' }, [['choose', 'Výběr'], ['build', 'Skládání'], ['type', canListen() ? 'Psaní / hlas' : 'Psaní']].map(([m, l]) =>
+  const modeSeg = h('div', { class: 'seg' }, [['choose', 'Výběr'], ['build', 'Skládání'], ['type', canListen() ? 'Psaní / hlas' : 'Psaní'], ...(canListen() ? [['voice', '🎙 Hlasem']] : [])].map(([m, l]) =>
     h('button', { class: mode === m ? 'on' : '', onclick: () => { mode = m; view.innerHTML = ''; renderOne(view, [id]); } }, l)));
   const chat = h('div', { class: 'chat' });
   const panel = h('div', { style: { marginTop: '.8rem' } });
@@ -52,7 +52,9 @@ export async function renderOne(view, [id]) {
     return m;
   };
   const station = () => sc.place === 'FIS' ? 'Praha Information' : sc.place === 'Nouze' ? 'Stanice' : sc.place === 'LKLN' ? 'Líně Radio' : sc.place === 'LKKV' ? 'Vary věž' : 'ATC';
+  let stepTok = 0;
   const step = async () => {
+    const tok = ++stepTok;
     panel.innerHTML = '';
     if (i >= sc.steps.length) return finish();
     const st = sc.steps[i];
@@ -77,6 +79,7 @@ export async function renderOne(view, [id]) {
     };
     if (mode === 'choose') panel.append(chooseUI(t, done));
     else if (mode === 'build') panel.append(buildUI(t, done));
+    else if (mode === 'voice') panel.append(voiceUI(t, lang, (ok, said) => { done(ok, said); if (ok) setTimeout(() => { if (tok === stepTok && panel.isConnected) step(); }, 900); }));
     else panel.append(typeUI(t, lang, done));
   };
   const finish = () => {
@@ -162,6 +165,30 @@ export function checkFree(input, must) {
   return { ok: missing.length === 0, missing };
 }
 
+
+// Hands-free: the microphone opens by itself after the tower has spoken; a correct call moves on.
+function voiceUI(t, lang, done) {
+  const status = h('div', { class: 'muted' }, '🎙 Poslouchám… mluv teď.');
+  const res = h('div');
+  const again = h('button', { class: 'btn', onclick: () => run() }, '🎙 Znovu');
+  const skip = h('button', { class: 'btn ghost', onclick: () => done(false, '(bez odpovědi)') }, 'Nevím');
+  let finished = false;
+  const run = async () => {
+    status.textContent = '🎙 Poslouchám… mluv teď.';
+    res.innerHTML = '';
+    let said = '';
+    try { said = await listen(lang); } catch (e) { status.textContent = 'Mikrofon se nespustil (' + e + '). Klepni na „Znovu“.'; return; }
+    if (finished || !status.isConnected) return;
+    if (!said) { status.textContent = 'Nic jsem neslyšel. Klepni na „Znovu“.'; return; }
+    const { ok, missing } = checkFree(said, t.must || []);
+    if (!ok) res.append(h('div', { class: 'explain bad' }, 'Chybí: ', missing.map((m) => h('code', { style: { marginRight: '.4rem' } }, m))));
+    finished = true;
+    done(ok, said);
+  };
+  setTimeout(run, 250);
+  return h('div', {}, status, res, h('div', { class: 'btn-row' }, again, skip),
+    h('p', { class: 'muted', style: { fontSize: '.82rem' } }, 'Rozpoznávání řeči je v prohlížeči (Chrome, Safari). Čísla a volací znaky říkej zřetelně; kontroluji klíčové údaje, ne slovosled.'));
+}
 
 function typeUI(t, lang, done) {
   const ta = h('textarea', { rows: 3, placeholder: lang === 'en' ? 'Type what you would say…' : 'Napiš, co bys řekl…' });

@@ -12,6 +12,9 @@ Funguje v mobilu i v počítači, jde nainstalovat jako aplikace a po prvním na
 | **Interaktivní ukázky** | 16 widgetů: kormidla při pojíždění, zkouška zapalování, mapa okruhu, boční vítr, matice energie na finále, pohled z kabiny s PAPI, profil podrovnání, výkon podle fáze, náklon a násobek, dosah klouzání, trojúhelník rychlostí, pravidlo 1 : 60, hustotní výška, nav log, riziko námrazy karburátoru z METARu, standardní zatáčka. |
 | **Teorie a zkušební test** | Všech 9 předmětů PPL(A) – otázky se zdrojem a tahák ke každému. Zkušební test po předmětech nebo mix (hranice 75 %, rozbor odpovědí). Rozhodovací situace „Co teď?“. |
 | **Chair flying** | Hlasem vedený let nanečisto: okruh LKLN v B23 i PS-28, porucha motoru po vzletu, přílet do Karlových Varů česky i anglicky. |
+| **Co uděláš, když…** | Popíšeš postup vlastními slovy (psaním nebo diktováním) a porovnáš ho s klíčovými body z příručky. Volitelně ho posoudí Claude – s vlastním API klíčem, který zůstává jen v prohlížeči. |
+| **Doplňovačka** | Fráze, nouzové postupy a rychlosti s chybějícím slovem nebo číslem. |
+| **Rozhovor s ATC hlasem** | Ve scénářích i v trenažéru Vary VĚŽ: věž promluví, mikrofon se sám zapne a odpověď se vyhodnotí. |
 | **Go / No-go** | Osobní minima, IMSAFE a PAVE: rozhodnutí před letem podle větru, nárazů, boční složky, základny, dohlednosti a rezervy paliva. |
 | **Čísla do hlavy** | Kartičky rychlostí a limitů B23 a PS-28 generované z tabulek AFM, se spaced repetition. |
 | **Checklisty** | 17 checklistů B23 a 9 checklistů PS-28 podle letových příruček. Režimy: projít, zpaměti, seřadit. Obchůzka letadla na nákresu, předletová příprava, rychlosti s animovaným rychloměrem, hmotnost a vyvážení B23. |
