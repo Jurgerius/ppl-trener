@@ -29,9 +29,9 @@ export const FLIGHTS = [
   { id: 'efato-b23', title: 'Porucha motoru po vzletu – B23', desc: 'Drill na dvě výšky: nízko a ve výšce okruhu', steps: [
     { cue: 'Rozjezd, třicet pět uzlů. Motor ztrácí otáčky.', do: 'Plyn ZAVŘÍT, brzdit, udržet osu. Přerušený vzlet.', wait: 6 },
     { cue: 'Znovu. Po odpoutání, dvě stě stop, motor vysadí.', do: 'POTLAČIT na 67 uzlů. Přistání přímo před sebe, odchylka jen malá. Neotáčet se zpět.', wait: 8 },
-    { cue: 'Plocha před tebou.', do: 'Klapky podle potřeby. Palivo zavřít, zapalování vypnout, Master vypnout až po klapkách. Pásy.', wait: 8 },
-    { cue: 'Znovu. Po větru ve 2200 stop motor vysadí.', do: '67 uzlů, vyvážit. Letiště je blízko – plán okruhu na dráhu.', wait: 7 },
-    { cue: 'Máš čas.', do: 'Příčina: palivový kohout na druhou nádrž, čerpadlo ON, ohřev karburátoru ON, zapalování BOTH.', wait: 8 },
+    { cue: 'Plocha před tebou.', do: 'AFM 3.6.1: vrtule vzletová poloha, vyvážit, pásy, přistávací světlo, klapky dle potřeby; MAYDAY a 7700 dle situace; palivo zavřít, zapalování vypnout; před dosednutím Master OFF (ve dne) – pak už klapky neovládneš.', wait: 8 },
+    { cue: 'Znovu. Po větru ve 2200 stop motor vysadí.', do: '67 uzlů, vyvážit. Letiště je blízko – plán zkráceného okruhu na dráhu.', wait: 7 },
+    { cue: 'Máš výšku a čas na restart.', do: 'AFM 3.3: elektrické čerpadlo ON, nádrž na plnější, 75 KIAS, zapalování zkontrolovat ZAP, startér je-li třeba. Při podezření na námrazu ohřev karburátoru (3.2.3).', wait: 10 },
     { cue: 'Motor nenaskočil.', say: 'MAYDAY MAYDAY MAYDAY, OKABC, PORUCHA MOTORU, NOUZOVĚ PŘISTÁVÁM NA LETIŠTI LÍNĚ', do: 'Odpovídač 7700, je-li čas.', wait: 10 },
     { cue: 'Přiblížení.', do: 'Raději vysoko: klapky a skluz dorovnají. Nízko se opravit nedá.', wait: 6 },
   ] },
