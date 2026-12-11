@@ -46,3 +46,24 @@ test('flight math', () => {
   assert.ok(!fm.magCheck(0, 120).ok);
   assert.equal(fm.glideReach(2000, 700, 70) * 60 / 70, 2000 / 700);
 });
+
+test('theory decks and exam pools', async () => {
+  const { THEORY_DECKS } = await import('../js/data/theory.js');
+  const { QUIZ_DECKS } = await import('../js/data/quiz.js');
+  const { examPool } = await import('../js/modules/exam.js');
+  const seen = new Set();
+  for (const q of [...QUIZ_DECKS, ...THEORY_DECKS].flatMap((d) => d.questions).concat(LESSONS.flatMap((l) => l.quiz))) {
+    assert.ok(!seen.has(q.id), 'duplicate id ' + q.id); seen.add(q.id);
+  }
+  assert.equal(THEORY_DECKS.length, 9);
+  for (const d of THEORY_DECKS) {
+    assert.ok(d.questions.length >= 10, d.id);
+    for (const q of d.questions) {
+      assert.ok(q.src && q.src.t && q.src.url, 'source ' + q.id);
+      assert.ok(q.a >= 0 && q.a < q.opts.length, q.id);
+      assert.equal(new Set(q.opts).size, q.opts.length, 'duplicate option ' + q.id);
+    }
+    assert.ok(examPool(d.id).length >= d.questions.length);
+  }
+  assert.ok(examPool('vse').length > 100 && examPool('praxe').length > 40);
+});

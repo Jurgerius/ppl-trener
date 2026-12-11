@@ -216,3 +216,8 @@ label.sw { display: flex; align-items: center; gap: .6rem; padding: .5rem 0; }
   .tabbar { left: 50%; transform: translateX(-50%); max-width: 640px; border-radius: 16px 16px 0 0; border: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.opt.picked { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--card2)); }
+.ex-dots { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .7rem; }
+.ex-dot { width: 2rem; height: 2rem; border-radius: 8px; border: 1px solid var(--line); background: var(--card2); color: var(--muted); font-size: .75rem; cursor: pointer; }
+.ex-dot.done { color: var(--text); border-color: var(--accent2); }
+.ex-dot.cur { outline: 2px solid var(--accent); }

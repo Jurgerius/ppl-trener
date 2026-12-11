@@ -7,12 +7,13 @@ import { checklistCards } from '../data/checklists.js';
 import { emergencyCards } from '../data/emergency.js';
 import { TOPICS } from '../data/topics.js';
 import { LESSONS } from '../data/lessons.js';
+import { THEORY_DECKS } from '../data/theory.js';
 
 // Every trainable item in one list: {id, deck, kind: 'mc'|'flash', ...}.
 export function allItems() {
   const ac = settings().aircraft;
   const items = [];
-  for (const d of QUIZ_DECKS) for (const q of d.questions) items.push({ ...q, deck: d.id, kind: 'mc' });
+  for (const d of [...QUIZ_DECKS, ...THEORY_DECKS]) for (const q of d.questions) items.push({ ...q, deck: d.id, kind: 'mc' });
   for (const d of FLASH_DECKS) for (const c of d.cards) items.push({ ...c, deck: d.id, kind: 'flash' });
   for (const c of checklistCards(ac)) items.push({ ...c, deck: 'checklist-' + ac, kind: 'flash' });
   for (const c of emergencyCards(ac)) items.push({ ...c, deck: 'pamet-' + ac, kind: 'flash' });
@@ -25,6 +26,7 @@ function decks() {
   return [
     { id: 'lekce', title: 'Za kniplem (lekce)', icon: '🛩', desc: 'Otázky z praktických lekcí', kind: 'kviz' },
     ...QUIZ_DECKS.map((d) => ({ id: d.id, title: d.title, icon: d.icon, desc: d.desc, kind: 'kviz' })),
+    ...THEORY_DECKS.map((d) => ({ id: d.id, title: `${d.code} ${d.title}`, icon: d.icon, desc: d.desc, kind: 'kviz' })),
     ...FLASH_DECKS.map((d) => ({ id: d.id, title: d.title, icon: d.icon, desc: d.desc, kind: 'karticky' })),
     { id: 'checklist-' + ac, title: 'Checklisty zpaměti', icon: '☑', desc: 'Výzva → odpověď', kind: 'karticky' },
     { id: 'pamet-' + ac, title: 'Paměťové úkony', icon: '⚠', desc: 'Nouzové memory items', kind: 'karticky' },
@@ -59,6 +61,7 @@ export async function renderHub(view) {
     h('div', { class: 'section-title' }, 'Interaktivní'),
     h('div', { class: 'grid' },
       tile('#/lekce', '🛩', 'Za kniplem', 'Praktické lekce: okruh, přistání, manévry, tipy'),
+      tile('#/zkouska', '🎓', 'Zkušební test', 'Teorie PPL: 9 předmětů, hranice 75 %'),
       tile('#/mise', '🎬', 'Mise', 'Celý let jako příběh: rozhodnutí, rádio, checklisty'),
       tile('#/okruh', '⟲', 'Okruh LKLN', 'Animace: co dělat a říkat v každé fázi'),
       tile('#/nouzove-pristani', '🌾', 'Nouzové přistání', 'Simulace klouzání a výběru plochy'),
