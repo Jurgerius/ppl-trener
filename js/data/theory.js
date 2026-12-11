@@ -55,6 +55,9 @@ export const THEORY_DECKS = [
     { id: 't-hp13', q: 'IMSAFE je kontrola…', opts: ['Pilota: nemoc, léky, stres, alkohol, únava, jídlo/emoce', 'Letadla', 'Počasí', 'Paliva'], a: 0, ex: 'FAA PHAK kap. 2.', src: PHAK },
     { id: 't-hp14', q: 'Proč se v noci nedívat přímo na slabé světlo?', opts: ['Střed sítnice (čípky) vidí ve tmě špatně, lépe periferií (tyčinky)', 'Oslní tě', 'Nemá to vliv', 'Kvůli brýlím'], a: 0, ex: 'FAA PHAK kap. 17: noční vidění – dívat se kousek vedle.', src: PHAK },
     { id: 't-hp15', q: 'Rýma a let: hlavní riziko?', opts: ['Bolest/poškození ucha a dutin při klesání (nevyrovnaný tlak)', 'Hypoxie', 'Hyperventilace', 'Žádné'], a: 0, ex: 'FAA PHAK kap. 17. Při klesání je vyrovnání nejtěžší.', src: PHAK },
+    { id: 't-hp16', q: 'Co je „threat and error management“?', opts: ['Předvídat hrozby (počasí, únava, provoz) a zachytit vlastní chyby dřív, než vedou k nehodě', 'Druh checklistu', 'Postup ATC', 'Typ výcviku jen pro CAT'], a: 0, ex: 'ICAO / EASA TEM – i pro GA (FAA PHAK kap. 2).', src: PHAK },
+    { id: 't-hp17', q: 'Proč checklist číst, i když ho „umíš“?', opts: ['Paměť ve stresu a po pauze selhává; checklist chytí vynechaný krok', 'Jen pro zkoušku', 'Je to zbytečné', 'Kvůli instruktorovi'], a: 0, ex: 'FAA PHAK kap. 2 / AFH kap. 2.', src: PHAK },
+    { id: 't-hp18', q: 'Přechod z jasného světla do tmy – za jak dlouho se oči plně přizpůsobí?', opts: ['Asi 30 minut', '1 minuta', '5 sekund', '3 hodiny'], a: 0, ex: 'FAA PHAK kap. 17.', src: PHAK },
   ] },
 
   { id: 'th-meteo', code: '050', title: 'Meteorologie', icon: '☁', desc: 'Atmosféra, vítr, oblaky, fronty, námraza, METAR/TAF', questions: [
@@ -89,6 +92,12 @@ export const THEORY_DECKS = [
     { id: 't-co10', q: 'Jak se v RT řekne číslo 3500 ft (anglicky)?', opts: ['TREE TOUSAND FIFE HUNDRED FEET', 'THIRTY FIVE HUNDRED', 'THREE FIVE ZERO ZERO', 'THREE POINT FIVE'], a: 0, ex: 'Doc 9432: tisíce a stovky.', src: RTF },
     { id: 't-co11', q: 'Kdy smíš na řízeném letišti vstoupit na dráhu?', opts: ['Až po výslovném povolení (a jeho zopakování)', 'Když je dráha volná', 'Po hlášení „připraven“', 'Když se nikdo neozývá'], a: 0, ex: 'Pravidla letištního provozu (SERA, VFR Příručka) a ICAO Doc 9432.', src: SERA },
     { id: 't-co12', q: 'Na letišti bez ATS (jen stanice RADIO, bez ATC i AFIS) „povolení k přistání“…', opts: ['Nedostaneš – dostaneš informace, rozhoduješ sám', 'Dostaneš od RADIO', 'Musíš si vyžádat', 'Dává ho FIS'], a: 0, ex: 'Stanice RADIO poskytuje jen informace (VFR Příručka).', src: VFRM },
+    { id: 't-co13', q: 'Jak vyslovíš frekvenci 121,230 česky?', opts: ['JEDNA DVA JEDNA ČÁRKA DVA TŘI NULA', 'STO DVACET JEDNA ČÁRKA DVĚ STĚ TŘICET', 'DVANÁCT JEDNA DVA TŘI', 'JEDNA DVA JEDNA DVA TŘI'], a: 0, ex: 'VFR Příručka ENR 6.1.2.1: číslice po jedné, desetiny se oddělí slovem „ČÁRKA“ (příklad 120,3 = JEDNA DVA NULA ČÁRKA TŘI). Anglicky DECIMAL.', src: VFRM },
+    { id: 't-co14', q: 'Kdy smíš používat zkrácený volací znak?', opts: ['Až poté, co ho jako první použije stanice na zemi', 'Hned od prvního volání', 'Nikdy', 'Jen v angličtině'], a: 0, ex: 'ICAO Doc 9432: zkrácený volací znak smí pilot použít až po jeho použití pozemní stanicí.', src: RTF },
+    { id: 't-co15', q: 'Co znamená „CORRECTION“ / „OPRAVA“?', opts: ['Udělal jsem chybu, správně je…', 'Opakujte', 'Potvrďte', 'Zrušte povolení'], a: 0, ex: 'Doc 9432.', src: RTF },
+    { id: 't-co16', q: 'Na RADIO letišti přerušíš okruh kvůli průletu. Co řekneš?', opts: ['„OKABC PROVÁDÍM PRŮLET“ (anglicky GOING AROUND)', '„OKABC ŽÁDÁM PRŮLET“', 'Nic', '„MAYDAY“'], a: 0, ex: 'Průlet se ohlásí, nežádá se o něj (Doc 9432).', src: RTF },
+    { id: 't-co17', q: 'Co znamená „AFFIRM“ a „NEGATIVE“?', opts: ['Ano / Ne', 'Opakujte / Konec', 'Rozumím / Nerozumím', 'Povoleno / Zakázáno'], a: 0, ex: 'Doc 9432: AFFIRM = ano, NEGATIVE = ne.', src: RTF },
+    { id: 't-co18', q: 'Kdy se vysílá naslepo (transmitting blind)?', opts: ['Když nemáš obousměrné spojení – hlášení dvakrát, s úmyslem', 'Vždy na RADIO letišti', 'Jen v noci', 'Nikdy'], a: 0, ex: 'SERA.14083 / Doc 9432.', src: SERA },
   ] },
 
   { id: 'th-aerodynamika', code: '080', title: 'Základy letu', icon: '🪽', desc: 'Vztlak, odpor, pády, stabilita, zatáčky', questions: [
@@ -106,6 +115,10 @@ export const THEORY_DECKS = [
     { id: 't-ae12', q: 'Úplavová turbulence je nejsilnější za letadlem…', opts: ['Těžkým, čistým (bez klapek) a pomalým', 'Lehkým a rychlým', 'Při přistání s plnými klapkami', 'Vždy stejná'], a: 0, ex: 'FAA AIM 7-4. Víry klesají a unášejí se větrem.', src: AIM },
     { id: 't-ae13', q: 'Přistáváš za velkým letadlem. Jak se vyhnout víru?', opts: ['Drž se nad jeho sestupem a dosedni až za jeho bodem dosednutí', 'Leť pod jeho sestupem', 'Dosedni před ním', 'Na tom nezáleží'], a: 0, ex: 'FAA AIM 7-4-6.', src: AIM },
     { id: 't-ae14', q: 'Klapky při stejné rychlosti…', opts: ['Zvětší vztlak i odpor a sníží pádovou rychlost', 'Jen zvětší odpor', 'Zvýší pádovou rychlost', 'Nic nezmění'], a: 0, ex: 'FAA PHAK kap. 6.', src: PHAK },
+    { id: 't-ae15', q: 'Proč se nos při přidání výkonu u většiny letadel zvedá?', opts: ['Vyšší rychlost a proud od vrtule na ocasní plochy mění rovnováhu momentů', 'Kvůli palivu', 'Kvůli klapkám', 'Nezvedá'], a: 0, ex: 'FAA AFH kap. 3/4 – proto po změně výkonu vyvaž.', src: PHAK },
+    { id: 't-ae16', q: 'Zatažení klapek nízko nad zemí bez úpravy polohy vede k…', opts: ['Propadu (ztráta vztlaku)', 'Stoupání', 'Zvýšení rychlosti bez změny výšky', 'Ničemu'], a: 0, ex: 'Proto klapky po průletu postupně a nad stanovenou rychlostí/výškou (AFM B23 4.4.13).', src: SRC_B23 },
+    { id: 't-ae17', q: 'B23: násobky zatížení s klapkami 0°?', opts: ['+4 / −2 g', '+3,8 / −1,5 g', '+6 / −3 g', '+2 / 0 g'], a: 0, ex: 'AFM B23 2 (klapky vysunuté +2 / 0 g).', src: SRC_B23 },
+    { id: 't-ae18', q: 'Spirála vs. vývrtka: jak poznáš spirálu?', opts: ['Rychlost rychle roste, křídla nejsou v pádu', 'Rychlost je malá a stálá', 'Letadlo stoupá', 'Nijak'], a: 0, ex: 'Spirála: vyrovnat náklon, pak vybrat, ubrat plyn (FAA AFH kap. 4/5).', src: AFH },
   ] },
 
   { id: 'th-provoz', code: '070', title: 'Provozní postupy', icon: '📋', desc: 'Nouzové situace, SAR, úplav, kontaminace', questions: [
@@ -119,6 +132,13 @@ export const THEORY_DECKS = [
     { id: 't-op8', q: 'Kouř v kabině z elektrické instalace – co obecně?', opts: ['Master/elektrika vypnout (dle AFM), větrat, přistát co nejdřív', 'Nic', 'Zvýšit výkon', 'Topení zapnout'], a: 0, ex: 'AFM B23 3.4.5 (požár v kabině): Master vyp., topení zavřít, hasicí přístroj, přistát.', src: SRC_B23 },
     { id: 't-op9', q: 'Kde hledat střih větru (windshear) nízko?', opts: ['U bouřek, za frontou, v závětří překážek, při inverzi', 'Jen ve FL 300', 'Jen nad mořem', 'Nikde v Evropě'], a: 0, ex: 'FAA AWH. Reakce: plný výkon, průlet.', src: AWH },
     { id: 't-op10', q: 'Před letem musíš podle Part-NCO mimo jiné zjistit…', opts: ['Počasí, NOTAM, palivo, výkony, alternativy – vše relevantní pro let', 'Jen počasí', 'Jen NOTAM', 'Nic, je-li let místní'], a: 0, ex: 'NCO.OP.135 / NCO.GEN.', src: NCO },
+    { id: 't-op11', q: 'Kdy podle AFM B23 přerušit vzlet?', opts: ['Při jakékoli poruše motoru v rozjezdu – plyn zavřít, brzdit', 'Jen při požáru', 'Nikdy po 40 KIAS', 'Jen když to řekne RADIO'], a: 0, ex: 'AFM B23 3.2.1.', src: SRC_B23 },
+    { id: 't-op12', q: 'Vysazení motoru nízko po vzletu – zatáčky?', opts: ['Jen mírné; přistát přibližně přímo před sebe', 'Otočit se na dráhu', 'Strmá zatáčka do větru', 'Nezáleží'], a: 0, ex: 'AFM B23 3.2.2 a 3.6.1 („Shallow turns only“).', src: SRC_B23 },
+    { id: 't-op13', q: 'Kdy podle AFM B23 vypnout Master při nouzovém přistání ve dne?', opts: ['Před dosednutím – pak už nejdou ovládat klapky', 'Hned po poruše', 'Nikdy', 'Po zastavení'], a: 0, ex: 'AFM B23 3.6.1 (WARNING).', src: SRC_B23 },
+    { id: 't-op14', q: 'Minimální účinná výška záchranného systému B23?', opts: ['1000 ft AGL', '300 ft AGL', '3000 ft AGL', 'Není omezena'], a: 0, ex: 'AFM B23 (AEPS).', src: SRC_B23 },
+    { id: 't-op15', q: 'Námraza na drakové konstrukci za letu v B23 – co dělat?', opts: ['Okamžitě opustit podmínky (změna výšky/kurzu, návrat) – lety do námrazy jsou zakázány', 'Pokračovat', 'Stoupat do mraků', 'Snížit rychlost'], a: 0, ex: 'AFM B23 2 a 3.8.8.', src: SRC_B23 },
+    { id: 't-op16', q: 'Přistání s prázdnou pneumatikou hlavního kola (B23)?', opts: ['Držet poškozené kolo co nejdéle nad zemí křidélky, směr nohama', 'Brzdit naplno', 'Přistát co nejrychleji', 'Nic zvláštního'], a: 0, ex: 'AFM B23 3.6.3.', src: SRC_B23 },
+    { id: 't-op17', q: 'Proč je „impossible turn“ (návrat na dráhu po vysazení nízko) nebezpečný?', opts: ['Zatáčka nízko a pomalu s přitahováním = pád a vývrtka bez výšky na vybrání', 'Je zakázaný předpisem', 'Kvůli rádiu', 'Kvůli palivu'], a: 0, ex: 'AFM B23 3.2.2 / FAA AFH kap. 18.', src: SRC_B23 },
   ] },
 
   { id: 'th-vykonnost', code: '030', title: 'Výkonnost a plánování', icon: '📐', desc: 'Hmotnost a těžiště, výkony, palivo', questions: [
@@ -132,6 +152,14 @@ export const THEORY_DECKS = [
     { id: 't-vy8', q: 'Minimální palivo pro let VFR ve dne letounem (Part-NCO)?', opts: ['Do cíle + 30 min (místní let v dohledu letiště: + 10 min)', 'Jen do cíle', 'Do cíle + 45 min a na náhradní letiště', 'Do cíle + 5 min'], a: 0, ex: 'NCO.OP.125. Rozumný plán navíc počítá s pojížděním a nepředvídanými okolnostmi.', src: NCO },
     { id: 't-vy9', q: 'Překročení MTOW znamená…', opts: ['Let mimo osvědčení: delší vzlet, horší stoupání, vyšší pádová rychlost, přetížená konstrukce', 'Jen vyšší spotřebu', 'Nic, je to rezerva', 'Kratší přistání'], a: 0, ex: 'FAA PHAK kap. 10.', src: PHAK },
     { id: 't-vy10', q: 'Těžiště za zadní hranicí obálky – hlavní nebezpečí?', opts: ['Nestabilita v podélném směru, nemožnost vybrat pád/vývrtku', 'Těžká výškovka', 'Delší vzlet', 'Žádné'], a: 0, ex: 'FAA PHAK kap. 10.', src: PHAK },
+    { id: 't-vy11', q: 'B23: vzletová vzdálenost přes 15 m (MSL, ISA, MTOW, beton)?', opts: ['479 m', '365 m', '391 m', '146 m'], a: 0, ex: 'AFM B23 5.2.4: rozjezd 365 m, přes 15 m 479 m.', src: SRC_B23 },
+    { id: 't-vy12', q: 'B23: přistávací vzdálenost z 15 m (MSL, ISA, MTOW)?', opts: ['391 m', '146 m', '479 m', '600 m'], a: 0, ex: 'AFM B23 5.2.5: z 15 m 391 m, dojezd 146 m.', src: SRC_B23 },
+    { id: 't-vy13', q: 'B23 vzlet z trávy s větrem 10 kt proti: 479 m × 1,14 × 0,70 ≈ ?', opts: ['~382 m', '~546 m', '~479 m', '~300 m'], a: 0, ex: 'AFM B23 5.2.4 – a pak ještě bezpečnostní rezerva (×1,33).', src: SRC_B23 },
+    { id: 't-vy14', q: 'Moment: pilot 80 kg na rameni 1,8 m. Moment?', opts: ['144 kg·m', '81,8 kg·m', '44,4 kg·m', '1440 kg·m'], a: 0, ex: '80 × 1,8 = 144.', src: PHAK },
+    { id: 't-vy15', q: 'Prázdné letadlo 450 kg s momentem 765 kg·m. Těžiště?', opts: ['1,70 m', '0,59 m', '1,50 m', '2,00 m'], a: 0, ex: '765 / 450 = 1,70 m.', src: PHAK },
+    { id: 't-vy16', q: '60 l paliva v kg (0,72 kg/l)?', opts: ['43,2 kg', '60 kg', '83 kg', '36 kg'], a: 0, ex: '60 × 0,72 = 43,2 kg.', src: SRC_B23 },
+    { id: 't-vy17', q: 'Proč počítat těžiště i pro přistání (s menším palivem)?', opts: ['Spálením paliva se těžiště posune – musí zůstat v obálce po celý let', 'Kvůli rádiu', 'Nemusí se', 'Kvůli rychlosti'], a: 0, ex: 'FAA PHAK kap. 10.', src: PHAK },
+    { id: 't-vy18', q: 'Mokrá krátká tráva a přistání: co říká UK CAA Safety Sense 7?', opts: ['Dojezd se může výrazně prodloužit – používej faktory a rezervu', 'Je to jako beton', 'Je kratší', 'Na tom nezáleží'], a: 0, ex: 'UK CAA SS7.', src: UKSS7 },
   ] },
 
   { id: 'th-letadlo', code: '020', title: 'Letadlo obecně', icon: '🔩', desc: 'Motor, palivo, přístroje, elektrika', questions: [
@@ -146,6 +174,12 @@ export const THEORY_DECKS = [
     { id: 't-le9', q: 'Kontrola oleje u Rotaxu 912 (suchá kliková skříň) – správný postup?', opts: ['Se zapalováním VYP protočit vrtulí, až olej „probublá“ do nádrže, pak měřit', 'Měřit hned po zastavení bez protočení', 'Protáčet se zapalováním ZAP', 'Neměřit, je v nádrži vždy'], a: 0, ex: 'Rotax 912 Operators Manual (bezpečnost vrtule!).', src: ROTAX },
     { id: 't-le10', q: 'Porucha alternátoru za letu – co obecně?', opts: ['Snížit odběr (nepotřebné spotřebiče), přistát, baterie vydrží jen omezeně', 'Nic, letí se dál', 'Vypnout motor', 'Zapnout všechno'], a: 0, ex: 'AFM B23 3.8.5.', src: SRC_B23 },
     { id: 't-le11', q: 'Gyroskopický ukazatel kurzu (DI) je potřeba…', opts: ['Pravidelně srovnávat s kompasem (např. každých 15 min)', 'Nikdy nastavovat', 'Nastavit jen na zemi', 'Nastavit podle GPS rychlosti'], a: 0, ex: 'Precese (FAA PHAK kap. 8).', src: PHAK },
+    { id: 't-le12', q: 'Kam se vrací přebytečné palivo z Rotaxu v B23?', opts: ['Do levé nádrže', 'Do pravé', 'Do obou', 'Do karburátoru'], a: 0, ex: 'AFM B23 7.10 – proto start a vzlet na levou nádrž a nepřeplnit ji.', src: SRC_B23 },
+    { id: 't-le13', q: 'Při vypnutém zapalování se vrtule B23 ve vzduchu…', opts: ['Dál točí (větrník) i u pádové rychlosti; stojící vrtule = poškozený motor', 'Hned zastaví', 'Zastaví pod 80 KIAS', 'Otočí se dozadu'], a: 0, ex: 'AFM B23 3.3 NOTE.', src: SRC_B23 },
+    { id: 't-le14', q: 'Max. teplota oleje Rotax 912 v B23?', opts: ['130 °C', '110 °C', '150 °C', '90 °C'], a: 0, ex: 'AFM B23 2 (min. 50 °C, normál 90–110 °C, max. 130 °C).', src: SRC_B23 },
+    { id: 't-le15', q: 'Variometr ukazuje…', opts: ['Rychlost změny výšky (ft/min) ze změny statického tlaku', 'Rychlost letu', 'Výšku nad zemí', 'Náklon'], a: 0, ex: 'FAA PHAK kap. 8.', src: PHAK },
+    { id: 't-le16', q: 'Výškoměr nastavený na QNH ukazuje na zemi…', opts: ['Nadmořskou výšku letiště', 'Nulu', 'Tlakovou výšku', 'Výšku nad zemí'], a: 0, ex: 'QFE → nula na zemi.', src: PHAK },
+    { id: 't-le17', q: 'Ručička otáčkoměru kolísá a motor „dýchá“ v B23 se stavitelnou vrtulí. Kde je postup?', opts: ['AFM 3.8.10 – otáčky/porucha regulátoru vrtule', 'AFM 4.4.7', 'AFM 6', 'Není postup'], a: 0, ex: 'AFM B23 3.8.10.', src: SRC_B23 },
   ] },
 
   { id: 'th-navigace', code: '060', title: 'Navigace', icon: '🗺', desc: 'Mapy, kurzy, vítr, rádio a GNSS', questions: [
@@ -161,5 +195,11 @@ export const THEORY_DECKS = [
     { id: 't-na10', q: 'TAS 100 kt, GS 80 kt. Co platí?', opts: ['Vítr proti asi 20 kt', 'Vítr do zad 20 kt', 'Bezvětří', 'Chyba rychloměru'], a: 0, ex: 'GS = TAS ± složka větru.', src: PHAK },
     { id: 't-na11', q: 'Odhad TAS z IAS: +2 % na každých 1000 ft. IAS 100 kt ve 5000 ft?', opts: ['~110 kt', '~100 kt', '~120 kt', '~105 kt'], a: 0, ex: 'Pravidlo palce (FAA PHAK).', src: PHAK },
     { id: 't-na12', q: 'Izogony jsou čáry…', opts: ['Stejné magnetické deklinace', 'Stejné výšky', 'Stejného tlaku', 'Stejné teploty'], a: 0, ex: 'FAA PHAK kap. 16. Agona = nulová deklinace.', src: PHAK },
+    { id: 't-na13', q: 'Na mapě ICAO 1 : 500 000 změříš 7 cm. Kolik NM?', opts: ['~19 NM (35 km)', '35 NM', '7 NM', '70 NM'], a: 0, ex: '7 × 5 km = 35 km ÷ 1,852 ≈ 19 NM.', src: PHAK },
+    { id: 't-na14', q: 'Vzdálenost 45 NM, GS 90 kt. Čas?', opts: ['30 min', '45 min', '20 min', '50 min'], a: 0, ex: '45/90 h = 0,5 h.', src: PHAK },
+    { id: 't-na15', q: 'Odletěl jsi v 10:05 UTC, úsek 36 NM při GS 108 kt. ETA bodu?', opts: ['10:25 UTC', '10:41 UTC', '10:20 UTC', '10:15 UTC'], a: 0, ex: '36/108 h = 20 min.', src: PHAK },
+    { id: 't-na16', q: 'Vítr z 270° 20 kt, trať 360°, TAS 100 kt. Kam opravíš kurz?', opts: ['Doleva (do větru), asi 11°', 'Doprava, asi 11°', 'Doleva 20°', 'Neopravuji'], a: 0, ex: 'Vítr zleva → kurz do větru. 20 × 60/100 = 12° max.; přesně asin(0,2) ≈ 11,5°.', src: PHAK },
+    { id: 't-na17', q: 'Proč si na trati vybírat výrazné body (řeka, dálnice, přehrada)?', opts: ['Jsou vidět z dálky a jednoznačně – potvrzují polohu a čas', 'Kvůli rádiu', 'Jsou povinné', 'Kvůli palivu'], a: 0, ex: 'FAA PHAK kap. 16 (pilotage).', src: PHAK },
+    { id: 't-na18', q: 'Ztráta signálu GNSS na trati – co dál?', opts: ['Pokračovat podle mapy, kurzu a času (dead reckoning); ohlásit FIS při nejistotě', 'Vrátit se okamžitě', 'Klesnout nízko', 'Kroužit'], a: 0, ex: 'Výcvik VFR navigace stojí na mapě a hodinkách (FAA PHAK kap. 16).', src: PHAK },
   ] },
 ];

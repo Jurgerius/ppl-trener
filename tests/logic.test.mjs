@@ -72,6 +72,7 @@ test('radioSpoken reads numbers the radio way', async () => {
   assert.equal(radioSpoken('SQUAWK 4521', 'cs'), 'SQUAWK čtyry pět dva jedna');
   assert.equal(radioSpoken('NEJVÝŠE 3500 STOP', 'cs'), 'NEJVÝŠE tři tisíce pět set STOP');
   assert.equal(radioSpoken('CONTACT 126.100', 'en'), 'CONTACT one two six decimal one zero zero');
+  assert.equal(radioSpoken('VARY VĚŽ 121,230', 'cs'), 'VARY VĚŽ jedna dva jedna čárka dva tři nula');
   assert.equal(radioSpoken('OKABC, QNH 1009', 'en'), 'oscar kilo alfa bravo charlie, QNH one zero zero niner');
 });
 

@@ -20,7 +20,7 @@ export function speak(text, lang = 'cs', opts = {}) {
   return new Promise((res) => { u.onend = res; u.onerror = res; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); });
 }
 
-// Radio pronunciation: digits one by one (ČTYRY, SEDUM, OSUM / NINER), "decimal" in
+// Radio pronunciation: digits one by one (ČTYRY, SEDUM, OSUM / NINER), ČÁRKA / DECIMAL in
 // frequencies, whole thousands and hundreds for altitudes, callsign in the ICAO alphabet.
 const DIG = {
   cs: ['nula', 'jedna', 'dva', 'tři', 'čtyry', 'pět', 'šest', 'sedum', 'osum', 'devět'],
@@ -34,8 +34,8 @@ const digits = (str, lang) => [...str].map((d) => DIG[lang][+d]).join(' ');
 export function radioSpoken(text, lang = 'cs') {
   const L = lang === 'en' ? 'en' : 'cs';
   return text
-    .replace(/\bOK-?([A-Z]{3})\b/g, (_, l) => ['oscar', 'kilo', ...[...l].map((c) => ICAO[c])].join(' '))
-    .replace(/\b(\d{3})[.,](\d{1,3})\b/g, (_, a, b) => `${digits(a, L)} ${L === 'en' ? 'decimal' : 'celá'} ${digits(b, L)}`)
+    .replace(/\bOK-?([A-Z]{3})\b/g, (_, l) => [L === 'cs' ? 'oskar' : 'oscar', 'kilo', ...[...l].map((c) => ICAO[c])].join(' '))
+    .replace(/\b(\d{3})[.,](\d{1,3})\b/g, (_, a, b) => `${digits(a, L)} ${L === 'en' ? 'decimal' : 'čárka'} ${digits(b, L)}`)
     .replace(/\b(\d{1,2})(\d)00(?= ?(STOP|FEET|FT|METRŮ|METERS)\b)/gi, (_, t, hd) => [THOUSANDS[L](+t), +hd ? HUNDREDS[L](+hd) : ''].filter(Boolean).join(' '))
     .replace(/\b\d{2,}\b/g, (m) => digits(m, L));
 }

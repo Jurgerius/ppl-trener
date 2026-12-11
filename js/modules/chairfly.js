@@ -53,7 +53,7 @@ export const FLIGHTS = [
   ] },
   { id: 'vary-prilet', title: 'Přílet do Karlových Varů (česky)', desc: 'Hlášení a zpětné čtení na řízeném letišti', steps: [
     { cue: 'Pět minut před ECHO. Poslechni si ATIS.', do: 'Zapiš písmeno, dráhu, QNH. Například informace DELTA, dráha 29, QNH 1016.', wait: 8 },
-    { cue: 'Nastav VARY VĚŽ 121 celá 230 a poslouchej.', do: 'Na podložce kostra hlášení.', wait: 5 },
+    { cue: 'Nastav VARY VĚŽ 121 čárka 230 a poslouchej.', do: 'Na podložce kostra hlášení.', wait: 5 },
     { cue: 'První volání.', say: 'VARY VĚŽ, OKABC, BRISTELL B23, Z LÍNĚ BEZ LETOVÉHO PLÁNU DO KARLOVÝCH VAR, POLOHA MANĚTÍN 3000 STOP, VSTUPNÍ BOD ECHO VYPOČÍTANÝ ČAS 35, INFORMACE DELTA, QNH 1016, ŽÁDÁM VSTUP DO CTR', do: 'Mluv klidně, v jednom celku.', wait: 14 },
     { cue: 'OKABC, VARY VĚŽ, VSTUP DO CTR POVOLEN TRATÍ ECHO 1, NEJVÝŠE 3500 STOP, SQUAWK 4521, QNH 1016, DRÁHA 29, HLASTE BRAVO.', say: 'VSTUP DO CTR POVOLEN TRATÍ ECHO 1, NEJVÝŠE 3500 STOP, SQUAWK 4521, QNH 1016, DRÁHA 29, OKABC', do: 'Nastav squawk, zkontroluj QNH.', wait: 12 },
     { cue: 'Nad BRAVO.', say: 'OKABC BRAVO', wait: 5 },
