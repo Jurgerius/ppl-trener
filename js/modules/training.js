@@ -64,6 +64,7 @@ export async function renderHub(view) {
     h('div', { class: 'grid' },
       tile('#/lekce', '🛩', 'Za kniplem', 'Praktické lekce: okruh, přistání, manévry, tipy'),
       tile('#/zkouska', '🎓', 'Zkušební test', 'Teorie PPL: 9 předmětů, hranice 75 %'),
+      tile('#/zidle', '🪑', 'Chair flying', 'Let nanečisto na židli, vedený hlasem'),
       tile('#/mise', '🎬', 'Mise', 'Celý let jako příběh: rozhodnutí, rádio, checklisty'),
       tile('#/okruh', '⟲', 'Okruh LKLN', 'Animace: co dělat a říkat v každé fázi'),
       tile('#/nouzove-pristani', '🌾', 'Nouzové přistání', 'Simulace klouzání a výběru plochy'),

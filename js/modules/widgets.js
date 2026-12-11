@@ -120,7 +120,7 @@ const LEGS = [
   { id: 'z3', t: '3. zatáčka', d: 'Když je práh dráhy asi **45° za tebou**. S větrem do zad na finále točíš dřív.' },
   { id: 'base', t: 'Před poslední zatáčkou', d: 'Ubrat výkon, klesat, klapky postupně. Odhadni výšku: vysoko → točit později, nízko → dřív a přidat výkon. Hlášení dle letiště.' },
   { id: 'z4', t: 'Poslední zatáčka', d: 'Ne níž než ~500 ft nad zemí, **max. 30° náklonu**, koordinovaně. Když přetáčíš osu – nechej to být, oprav mírně, nebo průlet.' },
-  { id: 'finale', t: 'Finále', d: 'Klapky **25°**, **60 KIAS**, vrtule MAX, plyn ~7″ (ot. > 2600). Hlášení „**NA FINÁLE 24**“. Ve 300 ft stabilní – jinak **průlet**.' },
+  { id: 'finale', t: 'Finále', d: 'Klapky **25°**, **60 KIAS**, vrtule MAX, plyn ~7″ (ot. > 2600). Hlášení „**FINÁLE DRÁHY 24**“. Ve 300 ft stabilní – jinak **průlet**.' },
 ];
 function circuitMap() {
   const info = h('div', { class: 'w-out' }, 'Klepni na úsek okruhu.');

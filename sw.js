@@ -1,5 +1,5 @@
 // Offline cache. Bump VERSION when any file changes.
-const VERSION = 'ppl-trener-v7';
+const VERSION = 'ppl-trener-v8';
 const FILES = [
   './',
   './css/app.css',
@@ -25,6 +25,7 @@ const FILES = [
   './js/lib/speech.js',
   './js/lib/store.js',
   './js/modules/atcgen.js',
+  './js/modules/chairfly.js',
   './js/modules/checklists.js',
   './js/modules/circuit.js',
   './js/modules/comeback.js',
