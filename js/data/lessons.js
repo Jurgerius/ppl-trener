@@ -3,7 +3,7 @@
 // { say } what to say / call out, { num: [[label, value]] } key numbers, { widget: id }.
 // Numbers marked AFM come from the Bristell B23 AFM ADxC-73-001 rev. B4; technique comes from the
 // FAA Airplane Flying Handbook unless stated. "Orientačně" marks typical values to agree with the instructor.
-import { SRC_B23 } from './aircraft.js';
+import { SRC_B23, SRC_PS28 } from './aircraft.js';
 
 const AFH = { t: 'FAA Airplane Flying Handbook FAA-H-8083-3C', url: 'https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/00_afh_full.pdf' };
 const PHAK = { t: 'FAA PHAK FAA-H-8083-25C', url: 'https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf' };
@@ -138,6 +138,22 @@ export const LESSONS = [
       { id: 'l-fin-4', q: 'Kdy na B23 dáváš klapky 25°?', opts: ['Na finále (AFM: In final approach – flaps 25°)', 'Po větru', 'Na začátku rozjezdu', 'Až po dosednutí'], a: 0, ex: 'AFM 4.4.12.' },
     ] },
 
+  { id: 'prilet-odlet', group: 'okruh', icon: '🛬', title: 'Přílet do okruhu a odlet z LKLN', mins: 7, src: [LKLN, AFH, VFRM],
+    blocks: [
+      { p: 'Na neřízeném letišti nikdo neřídí, kdo kdy přistane. Bezpečnost stojí na tom, že **všichni dělají okruh stejně a hlásí se**. Proto přílet do okruhu musí být předvídatelný.' },
+      { h: 'Před ATZ (asi 5–10 min předem)', list: ['Poslechni si frekvenci **Líně RADIO 129,005** – kdo je v okruhu, jaká dráha.', 'Nastav QNH, zkontroluj palivo (nádrž), světla, výšku.', 'První volání před vstupem do ATZ: **stanice, volací znak, typ, poloha, výška, úmysl**.', 'Naplánuj, odkud se připojíš do okruhu podle dráhy v používání.'] },
+      { say: 'LÍNĚ RADIO, OKABC, BRISTELL B23, MINUL DOBŘANY, 3000 STOP, VSTUPUJI DO ATZ, ŽÁDÁM INFORMACE PRO PŘISTÁNÍ' },
+      { h: 'Připojení do okruhu', list: ['Nejčastěji do polohy **po větru**, plynule (např. pod úhlem ~45° k poloze po větru) a **už ve výšce okruhu 2200 ft**.', 'Nesestupuj do okruhu shora na hlavu jiného letadla a nepřilétávej rovnou na dlouhé finále, pokud to místní postupy nedovolují.', 'Přesný postup připojení není v příručce LKLN popsán – zeptej se instruktora na místní zvyklosti (body, směr).', 'Pozor na **seskoky padákem** na LKLN – poslouchej hlášení o výsadku.'] },
+      { h: 'Odlet z okruhu', list: ['Hlásit zahájení pojíždění a úmysl (kam letíš).', 'Po vzletu pokračuj v okruhu nebo z něj vyleť podle domluvy/místních zvyklostí; nezatáčej nízko proti provozu v okruhu.', 'Ohlas opuštění okruhu a směr: „OKABC OPOUŠTÍM OKRUH SMĚREM …“.', 'Mimo ATZ přejdi na FIS (PRAHA INFORMATION), pokud ho chceš.'] },
+      { tip: 'Kdo se do okruhu připojuje „stejně jako ostatní“, je nejlépe vidět. Kdo vymýšlí zkratky, je nejméně čitelný – i pro ty, kdo nemají rádio.' },
+      { err: ['Vstup do ATZ bez poslechu frekvence.', 'Klesání do okruhu přímo nad letištěm bez rozhledu.', 'Hlášení bez polohy a výšky.', 'Zapomenuté QNH Líně po letu s jiným nastavením.'] },
+    ],
+    quiz: [
+      { id: 'l-pri-1', q: 'Co musí obsahovat první volání Líně RADIO před vstupem do ATZ?', opts: ['Stanici, volací znak, typ, polohu, výšku, úmysl', 'Jen volací znak', 'Volací znak a „přistávám“', 'Žádost o povolení k přistání'], a: 0, ex: 'RADIO povolení nedává, ale potřebuje vědět, kde jsi, aby tě ostatní našli.' },
+      { id: 'l-pri-2', q: 'V jaké výšce se připojíš do okruhu na LKLN?', opts: ['Ve výšce okruhu 2200 ft AMSL', 'Ve 3000 ft a pak klesnu na finále', 'V 1000 ft AMSL', 'Libovolně'], a: 0, ex: 'Výška okruhu LKLN je 2200 ft AMSL (VFR Příručka).', src: LKLN },
+      { id: 'l-pri-3', q: 'Délka a šířka RWY 06/24 na LKLN?', opts: ['1450 × 60 m', '900 × 30 m', '2000 × 45 m', '1200 × 20 m'], a: 0, ex: 'VFR Příručka LKLN.', src: LKLN },
+    ] },
+
   // ───────────────────────── PŘISTÁNÍ ─────────────────────────
   { id: 'podrovnani', group: 'pristani', icon: '🛬', title: 'Podrovnání a dosednutí', mins: 8, src: [AFH, SRC_B23],
     blocks: [
@@ -254,6 +270,20 @@ export const LESSONS = [
       { id: 'l-ns-2', q: 'Plocha je jistá, ale jsi vysoko. Co uděláš?', opts: ['Klapky, případně skluz; okruh kolem plochy prodloužit', 'Potlačit a zrychlit', 'Vybrat vzdálenější plochu', 'Zapnout motor'], a: 0, ex: 'Vysoko se dá opravit, nízko ne.' },
     ] },
 
+  { id: 'preventivni', group: 'manevry', icon: '🔎', title: 'Preventivní přistání (s motorem)', mins: 6, src: [SRC_B23, AFH],
+    blocks: [
+      { p: 'Preventivní přistání je přistání **s fungujícím motorem** mimo letiště nebo na neznámé ploše – když jsi ztratil orientaci, dochází palivo, zhoršuje se počasí nebo se něco děje s letadlem. Výhoda: máš čas plochu prohlédnout. Rozhodnout se **včas** je víc než polovina úspěchu.' },
+      { h: 'B23 – AFM 3.6.2', list: ['**Rychlost 67 KIAS**', '**Vrtule** – vzletová poloha (plně vpřed)', '**Vyvážit**', '**Plocha** – vybrat (zohlednit vítr)', '**Rádio** – ohlásit místo přistání', '**Nízký průlet** proti větru po pravé straně plochy s klapkami **10°**, důkladně prohlédnout překážky', '**Okruh**', '**Přiblížení**', '**Klapky** dle potřeby', '**Plyn** – volnoběh při dosednutí', 'Po zastavení vše vypnout, palivo zavřít, letadlo zamknout, hledat pomoc.'] },
+      { h: 'Na co se při průletu dívat', list: ['Dráty a sloupy (hlavně v příčném směru – nejsou vidět, dívej se po sloupech).', 'Sklon a povrch: oranice, výška porostu, kameny, voda.', 'Délka s rezervou: AFM přistání přes 50 ft překážku 391 m (suchá zpevněná, MTOW) – tráva ×1,18, mokro ×1,15, a k tomu bezpečnostní rezerva.', 'Příletová trajektorie: stromy, domy, terén.', 'Lidé a zvířata.'] },
+      { tip: 'Nejlepší preventivní přistání je to, které nemusíš udělat. Ale pokud rozhoduješ mezi „ještě zkusím doletět“ a „přistanu na dobrém poli, dokud mám palivo a světlo“ – pole je skoro vždy bezpečnější.' },
+      { err: ['Odkládání rozhodnutí, dokud nedojde palivo nebo světlo.', 'Průlet příliš nízko a pomalu nad plochou s překážkami.', 'Zapomenuté hlášení polohy.', 'Ztráta plochy z očí během okruhu (AFM: sleduj plochu nepřetržitě).'] },
+    ],
+    quiz: [
+      { id: 'l-pre-1', q: 'B23: s jakou konfigurací prohlížíš plochu při preventivním přistání?', opts: ['Nízký průlet proti větru vpravo podél plochy, klapky 10°', 'Ve 2000 ft, klapky 0°', 'Klapky 25°, 50 KIAS', 'Bez průletu'], a: 0, ex: 'AFM B23 3.6.2.', src: SRC_B23 },
+      { id: 'l-pre-2', q: 'Proč projíždět vpravo od plochy?', opts: ['Pilot sedí vlevo – plochu má dobře na očích po levé straně', 'Kvůli větru', 'Kvůli rádiu', 'Je to náhoda'], a: 0, ex: 'Plocha je pak na straně pilota.' },
+      { id: 'l-pre-3', q: 'Kdy je dobrá chvíle na preventivní přistání?', opts: ['Dokud mám palivo, světlo a výšku – ne až v poslední minutě', 'Až motor vysadí', 'Až po setmění', 'Nikdy, vždy doletět'], a: 0, ex: 'Rozhodnutí včas je klíčové (FAA AFH kap. 18).', src: AFH },
+    ] },
+
   // ───────────────────────── TRAŤ ─────────────────────────
   { id: 'navigace', group: 'trat', icon: '🧭', title: 'Navigace v praxi: vítr, čas, 1:60', mins: 9, src: [PHAK],
     blocks: [
@@ -300,6 +330,21 @@ export const LESSONS = [
       { id: 'l-ins-1', q: 'Jak správně předat řízení?', opts: ['„Máš řízení“ – „Mám řízení“ – (potvrzení) „Máš řízení“', 'Pustit knipl', 'Kývnout', 'Říct „teď ty“'], a: 0, ex: 'Trojí potvrzení zabrání situaci, kdy neřídí nikdo.' },
     ] },
 
+  { id: 'ps28-rozdily', group: 'zkouska', icon: '🛩', title: 'Přesedám na PS-28 Cruiser: rozdíly proti B23', mins: 6, src: [SRC_PS28, SRC_B23],
+    blocks: [
+      { p: 'Oba letouny mají Rotax 912 a vypadají podobně, ale **čísla a postupy se liší**. Nejnebezpečnější je přenést zvyk z jednoho na druhý – hlavně rychlosti a klapky.' },
+      { h: 'Rozdíly v číslech', num: [['Vrtule', 'PS-28: pevná · B23: stavitelná (constant speed)'], ['Klapky na vzlet', 'PS-28: **12°** · B23: **10°**'], ['Klapky na přistání', 'PS-28: **30°** · B23: **25°**'], ['VFE', 'PS-28: **75 KIAS** · B23: 82 KIAS'], ['Zvednutí příďového kola / odpoutání', 'PS-28: 30–34 / 40–44 KIAS · B23: 40 / 50'], ['Vx / Vy', 'PS-28: **55 / 62** · B23: 62 / 74'], ['Klouzání', 'PS-28: **60 KIAS** · B23: 67'], ['Přiblížení / finále', 'PS-28: 60 KIAS (klapky 12°, pak 30°) · B23: 60 (klapky 25° na finále)'], ['Průlet', 'PS-28: min. 60, klapky 12°, stoupat od 62 · B23: 65, klapky 10°'], ['Pádová rychlost (0° / plné)', 'PS-28: 37 / 31 KIAS · B23: 51 / 44'], ['Demonstrovaný boční vítr', 'PS-28: **12 kt** · B23: 15 kt'], ['Palivo', 'PS-28: 114 l (113 využitelných), volič LEFT/RIGHT']] },
+      { h: 'Postupy, které se liší', list: ['**Vzlet PS-28**: plný plyn, kontrola otáček **5000 ±100** (bezvětří) – u pevné vrtule je to kontrola výkonu motoru.', '**Přiblížení PS-28**: POH varuje před stažením plynu úplně na volnoběh z velké výšky a na finále – motor podchladí. Klesat se zvýšeným volnoběhem (asi 3000 ot.) a 60–75 KIAS.', '**Čekání na zemi PS-28**: otáčky 2000–2200.', '**BRS PS-28**: pojistku vyjmout před spuštěním, vložit po odstavení (checklist).', '**B23**: páka vrtule – vzlet, průlet a finále **plně vpřed**; výkon nastavuješ plynem i otáčkami.'] },
+      { tip: 'Před letem na jiném typu si **nahlas** projdi rychlosti a klapky: „Vzlet 12, finále 30, Vy 62, klouzání 60.“ A nalep si je do kabiny, pokud to škola dovoluje.' },
+      { err: ['Na PS-28 dávat klapky 30° nad 75 KIAS (zvyk z B23 s VFE 82).', 'Na B23 létat Vy 62 (zvyk z PS-28) – zbytečně strmě a pomalu.', 'Na B23 zapomenout páku vrtule vpřed před průletem.'] },
+    ],
+    quiz: [
+      { id: 'l-ps-1', q: 'PS-28: klapky na vzlet a na přistání?', opts: ['12° a 30°', '10° a 25°', '0° a 30°', '15° a 40°'], a: 0, ex: 'POH PS-28 4.4.2 a 4.11.1.', src: SRC_PS28 },
+      { id: 'l-ps-2', q: 'PS-28: Vy a rychlost klouzání?', opts: ['62 a 60 KIAS', '74 a 67 KIAS', '55 a 60 KIAS', '62 a 75 KIAS'], a: 0, ex: 'POH PS-28 4.7 a 4.9.', src: SRC_PS28 },
+      { id: 'l-ps-3', q: 'PS-28: VFE?', opts: ['75 KIAS', '82 KIAS', '90 KIAS', '65 KIAS'], a: 0, ex: 'POH PS-28 4.4.3 (max. rychlost s klapkami 75 KIAS).', src: SRC_PS28 },
+      { id: 'l-ps-4', q: 'PS-28: proč neklesat dlouho na úplném volnoběhu?', opts: ['Motor se podchladí a může ztratit výkon', 'Kvůli hluku', 'Kvůli rádiu', 'Kvůli palivoměru'], a: 0, ex: 'POH PS-28 4.10 CAUTION: klesat se zvýšeným volnoběhem ~3000 ot.', src: SRC_PS28 },
+      { id: 'l-ps-5', q: 'Demonstrovaný boční vítr PS-28?', opts: ['12 kt', '15 kt', '20 kt', '8 kt'], a: 0, ex: 'POH PS-28 5.7.', src: SRC_PS28 },
+    ] },
   { id: 'zkouska-kriteria', group: 'zkouska', icon: '🎓', title: 'Co hodnotí zkoušející (a instruktor)', mins: 5, src: [FEM],
     blocks: [
       { p: 'Přezkoušení odbornosti (prodloužení SEP) i kontrolní let hodnotí podobné věci jako zkouška PPL. Tolerance pro jednomotorová letadla podle AMC1 FCL.235:' },
