@@ -7,6 +7,7 @@ import { checklistCards } from '../data/checklists.js';
 import { emergencyCards } from '../data/emergency.js';
 import { TOPICS } from '../data/topics.js';
 import { LESSONS } from '../data/lessons.js';
+import { numberCards } from '../data/aircraft.js';
 import { THEORY_DECKS } from '../data/theory.js';
 import { SITUATIONS } from '../data/situations.js';
 
@@ -18,6 +19,7 @@ export function allItems() {
   for (const d of FLASH_DECKS) for (const c of d.cards) items.push({ ...c, deck: d.id, kind: 'flash' });
   for (const c of checklistCards(ac)) items.push({ ...c, deck: 'checklist-' + ac, kind: 'flash' });
   for (const c of emergencyCards(ac)) items.push({ ...c, deck: 'pamet-' + ac, kind: 'flash' });
+  for (const c of numberCards(ac)) items.push({ ...c, deck: 'cisla-' + ac, kind: 'flash' });
   for (const l of LESSONS) for (const q of l.quiz) items.push({ ...q, src: q.src || l.src, deck: 'lekce', kind: 'mc' });
   return items;
 }
@@ -32,6 +34,7 @@ function decks() {
     ...FLASH_DECKS.map((d) => ({ id: d.id, title: d.title, icon: d.icon, desc: d.desc, kind: 'karticky' })),
     { id: 'checklist-' + ac, title: 'Checklisty zpaměti', icon: '☑', desc: 'Výzva → odpověď', kind: 'karticky' },
     { id: 'pamet-' + ac, title: 'Paměťové úkony', icon: '⚠', desc: 'Nouzové memory items', kind: 'karticky' },
+    { id: 'cisla-' + ac, title: 'Čísla zpaměti', icon: '🔢', desc: 'Rychlosti a limity tvého letadla', kind: 'karticky' },
   ];
 }
 

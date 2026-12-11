@@ -113,3 +113,15 @@ export const AIRCRAFT = {
     ],
   },
 };
+
+// Flash cards "numbers by heart" generated from the speed and limit tables above.
+export function numberCards(ac) {
+  const a = AIRCRAFT[ac];
+  if (!a) return [];
+  const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
+  const src = a.src;
+  return [
+    ...a.speeds.map(([label, v, note]) => ({ id: `num-${ac}-s-${slug(label)}`, f: `${a.short || a.name}: ${label}?`, b: `**${v}${typeof v === 'number' ? ' KIAS' : ''}**`, ex: note || '', src })),
+    ...a.limits.map(([label, v]) => ({ id: `num-${ac}-l-${slug(label)}`, f: `${a.short || a.name}: ${label}?`, b: v, src })),
+  ];
+}
