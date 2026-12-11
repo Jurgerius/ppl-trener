@@ -180,7 +180,7 @@ details.acc[open] summary { border-bottom: 1px solid var(--line); margin-bottom:
 ol.steps { padding-left: 1.3rem; line-height: 1.55; }
 ol.steps li { margin-bottom: .35rem; }
 .mem { color: var(--bad); font-weight: 700; }
-textarea, input[type=text], select { width: 100%; background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .7rem; font: inherit; }
+textarea, input[type=text], input[type=number], select { width: 100%; background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: .6rem .7rem; font: inherit; }
 label.sw { display: flex; align-items: center; gap: .6rem; padding: .5rem 0; }
 .diff ins { background: color-mix(in srgb, var(--ok) 30%, transparent); text-decoration: none; border-radius: 4px; padding: 0 2px; }
 .diff del { background: color-mix(in srgb, var(--bad) 30%, transparent); border-radius: 4px; padding: 0 2px; }

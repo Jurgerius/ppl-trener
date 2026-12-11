@@ -80,3 +80,15 @@ test('every theory subject has a cheat-sheet topic', async () => {
   const { TOPICS } = await import('../js/data/topics.js');
   for (const d of THEORY_DECKS) assert.ok(TOPICS.find((t) => t.id === d.id), 'topic ' + d.id);
 });
+
+test('go/no-go uses personal minimums', async () => {
+  const { goNoGo, DEFAULT_MINIMA, IMSAFE_ITEMS } = await import('../js/lib/gonogo.js');
+  const ok = { ceilingFt: 4000, visKm: 10, windDir: 236, windKt: 8, gustKt: 0, rwyHdg: 236, reserveMin: 60, daysSince: 10, imsafe: Object.fromEntries(IMSAFE_ITEMS.map((k) => [k, true])), notam: true, wb: true, docs: true };
+  const r = goNoGo(DEFAULT_MINIMA, ok);
+  assert.ok(r.go && r.warn.length === 0);
+  assert.ok(!goNoGo(DEFAULT_MINIMA, { ...ok, windDir: 326, windKt: 12 }).go); // 12 kt straight across
+  assert.ok(!goNoGo(DEFAULT_MINIMA, { ...ok, reserveMin: 25 }).go);
+  assert.ok(!goNoGo(DEFAULT_MINIMA, { ...ok, daysSince: 400 }).go);
+  assert.ok(!goNoGo(DEFAULT_MINIMA, { ...ok, imsafe: { ...ok.imsafe, 'jsem odpočatý': false } }).go);
+  assert.ok(goNoGo(DEFAULT_MINIMA, { ...ok, windDir: 56, windKt: 6 }).warn.some((w) => /do zad/.test(w)));
+});

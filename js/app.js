@@ -21,6 +21,7 @@ const routes = [
   { re: /^\/zkouska\/([\w-]+)$/, tab: 'trenink', title: 'Zkušební test', load: () => import('./modules/exam.js'), fn: 'renderOne', back: '#/zkouska' },
   { re: /^\/zidle$/, tab: 'trenink', title: 'Chair flying', load: () => import('./modules/chairfly.js'), back: '#/trenink' },
   { re: /^\/zidle\/([\w-]+)$/, tab: 'trenink', title: 'Chair flying', load: () => import('./modules/chairfly.js'), back: '#/zidle' },
+  { re: /^\/minima$/, tab: 'home', title: 'Go / No-go', load: () => import('./modules/minima.js'), back: '#/' },
   { re: /^\/okruh$/, tab: 'trenink', title: 'Okruh LKLN', load: () => import('./modules/circuit.js'), back: '#/trenink' },
   { re: /^\/nouze$/, tab: 'nouze', title: 'Nouzové postupy', load: () => import('./modules/emergency.js'), fn: 'renderList' },
   { re: /^\/nouze\/([\w-]+)$/, tab: 'nouze', title: 'Nouzový postup', load: () => import('./modules/emergency.js'), fn: 'renderOne', back: '#/nouze' },

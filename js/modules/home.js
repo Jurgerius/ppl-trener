@@ -12,6 +12,7 @@ export async function render(view) {
     ['#/navrat', '🧭', 'Návrat do vzduchu', 'Plán po pauze, strach, chair flying'],
     ['#/lekce', '🛩', 'Za kniplem', 'Praktické lekce s ukázkami a tipy', 'emph'],
     ['#/mise', '🎬', 'Mise', 'Celé lety: rozhodnutí, rádio, checklisty'],
+    ['#/minima', '🚦', 'Go / No-go', 'Osobní minima a rozhodnutí před letem'],
     ['#/priprava', '🗺️', 'Předletová příprava', 'Počasí, NOTAM, palivo, hmotnost'],
     ['#/obchuzka', '🔍', 'Obchůzka letadla', 'Interaktivní walk-around'],
     ['#/checklisty', '☑', 'Checklisty', `${ac.name}: od startu po odstavení`],
