@@ -8,6 +8,10 @@ Funguje v mobilu i v počítači, jde nainstalovat jako aplikace a po prvním na
 
 | Oddíl | Obsah |
 |---|---|
+| **Za kniplem** | 23 praktických lekcí: pojíždění ve větru, motorová zkouška, okruh LKLN úsek po úseku, přílet a odlet, vzlet a prvních 60 s, finále a energie, podrovnání a chyby, boční vítr, průlet, krátká a měkká plocha, poloha a výkon, zatáčky, pády, simulovaná porucha motoru, preventivní přistání, navigace, rychlé počty, řízené letiště LKKV, rozdíly PS-28 proti B23, první let s instruktorem a kritéria zkoušky. Každá lekce má čísla z AFM, tipy, typické chyby a kvíz. |
+| **Interaktivní ukázky** | 13 widgetů: kormidla při pojíždění, zkouška zapalování, mapa okruhu, boční vítr, matice energie na finále, pohled z kabiny s PAPI, profil podrovnání, výkon podle fáze, náklon a násobek, dosah klouzání, trojúhelník rychlostí, pravidlo 1 : 60, hustotní výška. |
+| **Teorie a zkušební test** | Všech 9 předmětů PPL(A) – otázky se zdrojem a tahák ke každému. Zkušební test po předmětech nebo mix (hranice 75 %, rozbor odpovědí). Rozhodovací situace „Co teď?“. |
+| **Chair flying** | Hlasem vedený let nanečisto: okruh LKLN v B23, porucha motoru po vzletu, přílet do Karlových Varů. |
 | **Checklisty** | 17 checklistů B23 a 9 checklistů PS-28 podle letových příruček. Režimy: projít, zpaměti, seřadit. Obchůzka letadla na nákresu, předletová příprava, rychlosti s animovaným rychloměrem, hmotnost a vyvážení B23. |
 | **Rádio** | 14 scénářů: LKLN RADIO, FIS, LKKV TWR (česky i anglicky), průlet CTR Vary, LKPR (Ruzyně RADAR → TWR), MAYDAY, PAN PAN. Režimy: výběr, skládání z bloků, psaní, mluvení mikrofonem. Hlas věže přes syntézu řeči. Dril na zpětné čtení a frazeologie CZ/EN. |
 | **Okruh** | Animovaný okruh LKLN (RWY 24/06): letadlo letí a na klíčových místech se ptá, co uděláš a co řekneš. |
