@@ -10,6 +10,8 @@ const PHAK = { t: 'FAA PHAK FAA-H-8083-25C', url: 'https://www.faa.gov/regulatio
 const FEM = { t: 'EASA Flight Examiner Manual PPL(A), AMC1 FCL.235', url: 'https://www.easa.europa.eu/en/downloads/132056/en' };
 const VFRM = { t: 'ŘLP ČR VFR Příručka', url: 'https://aim.rlp.cz/vfrmanual/actual/enr_6_cz.html' };
 const LKLN = { t: 'VFR Příručka – LKLN', url: 'https://aim.rlp.cz/vfrmanual/actual/lkln_text_cz.html' };
+const LKKV = { t: 'VFR Příručka – LKKV', url: 'https://aim.rlp.cz/vfrmanual/actual/lkkv_text_cz.html' };
+const SERA = { t: 'SERA (EU) 923/2012', url: 'https://www.easa.europa.eu/en/downloads/136676/en' };
 
 export const LESSON_GROUPS = [
   { id: 'zem', title: 'Na zemi' },
@@ -302,6 +304,27 @@ export const LESSONS = [
       { id: 'l-nav-4', q: 'Spotřeba 18 l/h, let 1 h 20 min + rezerva 30 min. Minimum paliva?', opts: ['33 l', '24 l', '18 l', '40 l'], a: 0, ex: '1 h 50 min × 18 l/h = 33 l (bez pojíždění a nepředvídaného).' },
     ] },
 
+  { id: 'rizene', group: 'trat', icon: '🗼', title: 'Řízené letiště v praxi: Karlovy Vary', mins: 9, src: [LKKV, SERA],
+    blocks: [
+      { p: 'Na řízeném letišti se rozdíl proti Líním dá shrnout jednou větou: **bez povolení nikam** – do CTR, na dráhu, přes dráhu ani ke vzletu. Řídící ti pomůže, ale potřebuje od tebe stručné a přesné hlášení. Dobrá zpráva: fráze se opakují, takže se dají natrénovat.' },
+      { h: 'LKKV v číslech', num: [['Letiště', '1989 ft AMSL, RWY 11/29 (108°/288°), 2150 × 30 m'], ['ATIS', '127,640 (anglicky)'], ['Vary VĚŽ / TOWER', '121,230'], ['PRAHA RADAR', '118,650 / 124,050'], ['Vstupní body', 'NOVEMBER (Velká Nejda), ECHO (hráz Žlutice), SIERRA (Bečov), WHISKEY (Loket)'], ['Příletové tratě', 'NOVEMBER 1: N → ALFA · ECHO/SIERRA/WHISKEY 1: → BRAVO (Stanovice)']] },
+      { h: 'Kdy volat', list: ['Do **3500 ft AMSL včetně**: spojení s **VARY VĚŽ 121,230** nejméně **3 minuty před vstupem do CTR**.', 'Nad 3500 ft: **PRAHA RADAR 118,650** nejméně 3 minuty před vstupem do TMA.', 'Mimo provozní dobu věže se CTR a TMA neuplatňuje (prostor E a G) – info dává ATIS. **Bez informace považuj CTR za aktivní.**'] },
+      { h: 'Příprava, než zmáčkneš tlačítko', list: ['**ATIS** si poslechni dřív – zapiš písmeno, dráhu, QNH.', 'Na kolenní podložku si napiš kostru hlášení: kdo, typ, odkud–kam, poloha, výška, vstupní bod + čas, informace, QNH, žádost.', 'Připrav si místo na zápis: **trasa / výška / squawk / QNH** – to ti řídící dá.', 'Poslouchej frekvenci aspoň chvíli, ať neskočíš do cizí výměny.'] },
+      { say: 'VARY VĚŽ, OKABC, BRISTELL B23, Z LÍNĚ BEZ LETOVÉHO PLÁNU DO KARLOVÝCH VAR, POLOHA MANĚTÍN 3000 STOP, VSTUPNÍ BOD ECHO VYPOČÍTANÝ ČAS 35, INFORMACE DELTA, QNH 1016, ŽÁDÁM VSTUP DO CTR' },
+      { h: 'Zpětné čtení – co vždy', list: ['Tratě a body („ECHO 1, BRAVO“), výšky („NE VÝŠE 3500 STOP“), **squawk**, **QNH**, **dráhu**, povolení ke vstupu na dráhu, vzletu, přistání, přeletu dráhy, frekvence.', 'Volací znak na **konec** zpětného čtení.', 'Když nerozumíš: **„OPAKUJTE“ / „SAY AGAIN“**. Když nemůžeš vyhovět: **„NEMOHU“ / „UNABLE“** + důvod.', 'Jen ROGER nestačí u povolení – ty musíš zopakovat.'] },
+      { h: 'Když něco nejde podle plánu', list: ['Nemáš povolení ke vstupu? **Vyčkávej mimo CTR** (kruh u vstupního bodu) a znovu se ozvi.', 'Řídící neodpovídá? Zkus znovu, zkontroluj frekvenci a hlasitost; pak zvaž ztrátu spojení (7600, SERA.14083).', 'Dostaneš něco nečekaného (např. „VYČKÁVEJTE NAD BRAVO“)? Nejdřív letět, pak zopakovat.', 'Pokyn, že po TWY A máš vzlétat z křižovatky RWY 29: když to tvoje letadlo nezvládne, **řekni to před pojížděním** (místní pravidlo LKKV).'] },
+      { h: 'Okruh na LKKV', p: 'V okruhu nepřelétávat obydlená území obcí Olšová Vrata, Kolová a Pila (je-li to proveditelné) a sledovat okruhy podle mapy VFRC – vždy podle pokynů věže. Stranu okruhu pro každou dráhu si ověř na mapě VFRC.' },
+      { tip: 'Nejčastější chyba po pauze není špatná fráze, ale **dlouhé váhání** před tlačítkem. Řekni to, co máš na papíře, i když to není dokonalé. Řídící raději slyší krátké nedokonalé hlášení než nic.' },
+      { link: ['#/vary', '🗼 Trénuj zpětné čtení s nekonečným trenažérem Vary VĚŽ'] },
+      { link: ['#/mise/vary', '🎬 Mise: celý let Líně → Karlovy Vary'] },
+    ],
+    quiz: [
+      { id: 'l-riz-1', q: 'Letíš ve 3000 ft k LKKV. Kdy a s kým navážeš spojení?', opts: ['Vary VĚŽ 121,230 nejméně 3 min před vstupem do CTR', 'PRAHA RADAR 1 min před TMA', 'Až nad vstupním bodem', 'Karlovy Vary ATIS'], a: 0, ex: 'VFR Příručka LKKV.', src: LKKV },
+      { id: 'l-riz-2', q: 'Nedostal jsi povolení ke vstupu do CTR a blížíš se k ECHO. Co uděláš?', opts: ['Vyčkávám mimo CTR a znovu se ozvu', 'Vletím, vždyť jsem volal', 'Klesnu pod CTR', 'Vypnu odpovídač'], a: 0, ex: 'Do prostoru D bez povolení nesmíš (SERA.6001, VFR Příručka).', src: SERA },
+      { id: 'l-riz-3', q: 'Kam patří tvůj volací znak ve zpětném čtení?', opts: ['Na konec', 'Na začátek', 'Nikam', 'Doprostřed'], a: 0, ex: 'ICAO Doc 9432 / SERA.14055.' },
+      { id: 'l-riz-4', q: 'Přes který bod vede přílet ECHO 1?', opts: ['ECHO → BRAVO', 'ECHO → ALFA', 'ECHO → NOVEMBER', 'Přímo na finále'], a: 0, ex: 'VFR Příručka LKKV: ECHO 1 = ECHO – BRAVO (Stanovice).', src: LKKV },
+      { id: 'l-riz-5', q: 'Věž je mimo provozní dobu a ATIS nevíš. Jak se k CTR chovat?', opts: ['Považovat ji za aktivní', 'Jako by neexistovala', 'Jako prostor G', 'Jako prostor C'], a: 0, ex: 'VFR Příručka LKKV 1.1.', src: LKKV },
+    ] },
   { id: 'vypocty', group: 'trat', icon: '🧮', title: 'Rychlé počty v hlavě', mins: 5, src: [PHAK],
     blocks: [
       { h: 'Užitečné převody', num: [['1 NM', '1,852 km'], ['1 kt', '1,852 km/h'], ['1 m', '3,28 ft'], ['1 ft', '0,305 m'], ['1 hPa', '~27–30 ft výšky u země'], ['1 USG', '3,785 l'], ['Palivo', '0,72 kg/l (AVGAS/autobenzín, AFM B23)']] },

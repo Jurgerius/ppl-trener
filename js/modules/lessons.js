@@ -23,6 +23,7 @@ export async function renderList(view) {
 
 function block(b) {
   if (b.widget) return widget(b.widget);
+  if (b.link) return h('a', { class: 'card emph', href: b.link[0], style: { display: 'block', margin: '.6rem 0' } }, b.link[1]);
   const out = [];
   if (b.h) out.push(h('h3', {}, b.h));
   if (b.p) out.push(h('p', { html: md(b.p) }));
