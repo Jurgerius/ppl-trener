@@ -71,7 +71,17 @@ test('radioSpoken reads numbers the radio way', async () => {
   const { radioSpoken } = await import('../js/lib/speech.js');
   assert.equal(radioSpoken('SQUAWK 4521', 'cs'), 'SQUAWK čtyry pět dva jedna');
   assert.equal(radioSpoken('NEJVÝŠE 3500 STOP', 'cs'), 'NEJVÝŠE tři tisíce pět set STOP');
-  assert.equal(radioSpoken('CONTACT 126.100', 'en'), 'CONTACT one two six decimal one zero zero');
+  // ICAO Annex 10: the two trailing zeros of a six-digit frequency are not sent.
+  assert.equal(radioSpoken('CONTACT 126.100', 'en'), 'CONTACT one two six decimal one');
+  // ENR 6.1.2.1 examples: whole hundreds and thousands.
+  assert.equal(radioSpoken('800 STOP', 'cs'), 'osum set STOP');
+  assert.equal(radioSpoken('3 400 STOP', 'cs'), 'tři tisíce čtyry sta STOP');
+  assert.equal(radioSpoken('12 000 STOP', 'cs'), 'jeden dva tisíce STOP');
+  assert.equal(radioSpoken('1200 METRŮ', 'cs'), 'jeden tisíc dva sta METRŮ');
+  assert.equal(radioSpoken('DOHLEDNOST 700', 'cs'), 'DOHLEDNOST sedum set');
+  assert.equal(radioSpoken('12000 FEET', 'en'), 'one two thousand FEET');
+  assert.equal(radioSpoken('500 FEET ABOVE', 'en'), 'fife hundred FEET ABOVE');
+  assert.equal(radioSpoken('SQUAWK 7000', 'cs'), 'SQUAWK sedum tisíc');
   assert.equal(radioSpoken('VARY VĚŽ 121,230', 'cs'), 'VARY VĚŽ jedna dva jedna čárka dva tři nula');
   assert.equal(radioSpoken('OKABC, QNH 1009', 'en'), 'oscar kilo alfa bravo charlie, QNH one zero zero niner');
 });

@@ -111,11 +111,11 @@ const GEN = {
     ? { atc: `${CS}, PROVEĎTE PRŮLET, OPAKUJI, PROVEĎTE PRŮLET`, rb: `PROVÁDÍM PRŮLET, ${CS}`, must: ['průlet', 'okabc'], why: 'Okamžitě: plný výkon, poloha pro stoupání, klapky postupně – a pak teprve rádio. Odpověď: „PROVÁDÍM PRŮLET“.', q: 'Co máš udělat?', ok: 'Průlet (go-around)', bad: ['Přistát', 'Vyčkávat nad BRAVO', 'Uvolnit dráhu'] }
     : { atc: `${CS}, GO AROUND, I SAY AGAIN, GO AROUND`, rb: `GOING AROUND, ${CS}`, must: ['going around', 'okabc'], why: 'Fly first (full power, climb attitude, flaps in stages), then reply GOING AROUND.', q: 'Co máš udělat?', ok: 'Průlet (go-around)', bad: ['Přistát', 'Vyčkávat nad BRAVO', 'Uvolnit dráhu'] }),
   predDrahou: (L, c) => (L === 'cs'
-    ? { atc: `${CS}, VYČKEJTE PŘED DRÁHOU ${c.rwy}`, rb: `VYČKÁVÁM PŘED DRÁHOU ${c.rwy}, ${CS}`, must: ['vyčkávám', c.rwy, 'okabc'], why: 'Pokyn vyčkat před dráhou se opakuje vždy – je to ochrana proti vjetí na dráhu.', q: 'Smíš vjet na dráhu?', ok: 'Ne, vyčkat před ní', bad: ['Ano, vstoupit a čekat', 'Ano, vzlétnout'] }
-    : { atc: `${CS}, HOLD SHORT OF RUNWAY ${c.rwy}`, rb: `HOLDING SHORT RUNWAY ${c.rwy}, ${CS}`, must: ['holding short', c.rwy, 'okabc'], why: 'Hold short instructions are always read back.', q: 'Smíš vjet na dráhu?', ok: 'Ne, vyčkat před ní', bad: ['Ano, vstoupit a čekat', 'Ano, vzlétnout'] }),
+    ? { atc: `${CS}, VYČKEJTE V BLÍZKOSTI DRÁHY ${c.rwy}`, rb: `VYČKÁVÁM V BLÍZKOSTI DRÁHY ${c.rwy}, ${CS}`, must: ['vyčkávám', c.rwy, 'okabc'], why: 'Pokyn vyčkat (v blízkosti dráhy) se opakuje vždy – je to ochrana proti vjetí na dráhu. VFR Příručka: „VYČKÁVÁM“ nebo „VYČKÁVÁM V BLÍZKOSTI …“.', q: 'Smíš vjet na dráhu?', ok: 'Ne, vyčkat před ní', bad: ['Ano, vstoupit a čekat', 'Ano, vzlétnout'] }
+    : { atc: `${CS}, HOLD SHORT OF RUNWAY ${c.rwy}`, rb: `HOLDING SHORT OF RUNWAY ${c.rwy}, ${CS}`, must: ['holding short', c.rwy, 'okabc'], why: 'Hold short instructions are always read back.', q: 'Smíš vjet na dráhu?', ok: 'Ne, vyčkat před ní', bad: ['Ano, vstoupit a čekat', 'Ano, vzlétnout'] }),
   vstupNaDrahu: (L, c) => (L === 'cs'
-    ? { atc: `${CS}, VSTUPTE NA DRÁHU ${c.rwy} A ČEKEJTE`, rb: `VSTUPUJI NA DRÁHU ${c.rwy} A ČEKÁM, ${CS}`, must: [['vstupuji', 'vstoupit'], c.rwy, ['čekám', 'čekat'], 'okabc'], why: 'Vstup na dráhu NENÍ povolení ke vzletu. VFR Příručka uvádí odpověď „VSTOUPIT NA DRÁHU … A ČEKAT“.', q: 'Smíš vzlétnout?', ok: 'Ne, jen vstoupit a čekat', bad: ['Ano', 'Ne, vyčkat před dráhou'] }
-    : { atc: `${CS}, RUNWAY ${c.rwy}, LINE UP AND WAIT`, rb: `LINING UP AND WAITING RUNWAY ${c.rwy}, ${CS}`, must: [['lining up', 'line up'], c.rwy, 'okabc'], why: 'Line up and wait is not a take-off clearance. VFR Manual ENR 6 shows the readback “LINE UP RUNWAY … AND WAIT”.', q: 'Smíš vzlétnout?', ok: 'Ne, jen vstoupit a čekat', bad: ['Ano', 'Ne, vyčkat před dráhou'] }),
+    ? { atc: `${CS}, VSTUPTE NA DRÁHU ${c.rwy} A ČEKEJTE`, rb: `VSTOUPIT NA DRÁHU ${c.rwy} A ČEKAT, ${CS}`, must: [['vstupuji', 'vstoupit'], c.rwy, ['čekám', 'čekat'], 'okabc'], why: 'Vstup na dráhu NENÍ povolení ke vzletu. VFR Příručka uvádí odpověď „VSTOUPIT NA DRÁHU … A ČEKAT“.', q: 'Smíš vzlétnout?', ok: 'Ne, jen vstoupit a čekat', bad: ['Ano', 'Ne, vyčkat před dráhou'] }
+    : { atc: `${CS}, RUNWAY ${c.rwy}, LINE UP AND WAIT`, rb: `LINE UP RUNWAY ${c.rwy} AND WAIT, ${CS}`, must: [['lining up', 'line up'], c.rwy, 'okabc'], why: 'Line up and wait is not a take-off clearance. VFR Manual ENR 6 shows the readback “LINE UP RUNWAY … AND WAIT”.', q: 'Smíš vzlétnout?', ok: 'Ne, jen vstoupit a čekat', bad: ['Ano', 'Ne, vyčkat před dráhou'] }),
   vzlet: (L, c) => {
     const w = wind(c.rwy);
     return L === 'cs'
@@ -130,7 +130,7 @@ const GEN = {
     // VFR Manual LKKV departures: RWY 11 left to NOVEMBER, right to the others; RWY 29 the opposite.
     const left = (c.rwy === '11') === (x === 'NOVEMBER');
     return L === 'cs'
-      ? { atc: `${CS}, PO VZLETU TOČTE ${left ? 'VLEVO' : 'VPRAVO'} NA ${x}, NEJVÝŠE 3500 STOP, HLASTE ${x}`, rb: `PO VZLETU ${left ? 'VLEVO' : 'VPRAVO'} NA ${x}, NEJVÝŠE 3500 STOP, OZNÁMÍM ${x}, ${CS}`, must: [left ? 'vlevo' : 'vpravo', x.toLowerCase(), '3500', 'okabc'], why: 'Odletový pokyn se směrem zatáčky, bodem a výškou se opakuje (VFR Příručka: „PO VZLETU TOČIT DOPRAVA NA NOVEMBER – STOUPAT…“). Na LKKV: z 11 vlevo na NOVEMBER, vpravo na ostatní; z 29 obráceně.', q: 'Přes který bod opouštíš CTR?', ok: x, bad: EXITS.filter((e) => e !== x).slice(0, 3) }
+      ? { atc: `${CS}, PO VZLETU TOČTE ${left ? 'DOLEVA' : 'DOPRAVA'} NA ${x}, NEJVÝŠE 3500 STOP, HLASTE ${x}`, rb: `PO VZLETU TOČIT ${left ? 'DOLEVA' : 'DOPRAVA'} NA ${x}, NEJVÝŠE 3500 STOP, OZNÁMÍM ${x}, ${CS}`, must: [left ? 'doleva' : 'doprava', x.toLowerCase(), '3500', 'okabc'], why: 'Odletový pokyn se směrem zatáčky, bodem a výškou se opakuje (VFR Příručka: „PO VZLETU TOČIT DOPRAVA NA NOVEMBER – STOUPAT…“). Na LKKV: z 11 vlevo na NOVEMBER, vpravo na ostatní; z 29 obráceně.', q: 'Přes který bod opouštíš CTR?', ok: x, bad: EXITS.filter((e) => e !== x).slice(0, 3) }
       : { atc: `${CS}, AFTER DEPARTURE TURN ${left ? 'LEFT' : 'RIGHT'} TO ${x}, NOT ABOVE 3500 FEET, REPORT ${x}`, rb: `AFTER DEPARTURE TURN ${left ? 'LEFT' : 'RIGHT'} TO ${x}, NOT ABOVE 3500 FEET, WILCO, ${CS}`, must: [left ? 'left' : 'right', x.toLowerCase(), '3500', 'okabc'], why: 'Read back the turn, exit point and altitude restriction.', q: 'Přes který bod opouštíš CTR?', ok: x, bad: EXITS.filter((e) => e !== x).slice(0, 3) };
   },
   frekvence: (L) => {
@@ -141,10 +141,11 @@ const GEN = {
       : { atc: `${CS}, CONTACT ${f[0]} ${fs}`, rb: `${f[0]} ${fs}, ${CS}`, must: [f[1], 'okabc'], why: 'Read back the new frequency.', q: 'Na jakou frekvenci přejdeš?', ok: f[1], bad: nearNumbers(f[1].replace('.', '')).map((x) => x.slice(0, 3) + '.' + x.slice(3)) };
   },
   provoz: (L) => {
+    const hod = (n) => (n === 1 ? 'na 1 hodině' : `na ${n} hodinách`);
     const t = pick(TYPES), oc = r(1, 12), mi = r(2, 5), rel = pick(L === 'cs' ? ['STEJNÁ VÝŠKA', '500 STOP NAD VÁMI', '500 STOP POD VÁMI'] : ['SAME LEVEL', '500 FEET ABOVE', '500 FEET BELOW']);
     return L === 'cs'
-      ? { atc: `${CS}, PROVOZ ${t} NA ${oc} HODINÁCH, ${mi} MÍLE, ${rel}`, rb: `PROVOZ VIDÍM, ${CS}`, must: [['vidím', 'negativ'], 'okabc'], why: 'Odpověz, jestli provoz vidíš: „PROVOZ VIDÍM“ / „NEGATIV KONTAKT“ (VFR Příručka).', q: 'Kde je provoz?', ok: `na ${oc} hodinách`, bad: [`na ${(oc + 5) % 12 || 12} hodinách`, `na ${(oc + 3) % 12 || 12} hodinách`] }
-      : { atc: `${CS}, TRAFFIC ${oc} O’CLOCK, ${mi} MILES, ${t}, ${rel}`, rb: `TRAFFIC IN SIGHT, ${CS}`, must: [['in sight', 'negative contact'], 'okabc'], why: 'Say TRAFFIC IN SIGHT or NEGATIVE CONTACT.', q: 'Kde je provoz?', ok: `na ${oc} hodinách`, bad: [`na ${(oc + 5) % 12 || 12} hodinách`, `na ${(oc + 3) % 12 || 12} hodinách`] };
+      ? { atc: `${CS}, PROVOZ ${t} ${hod(oc).toUpperCase()}, ${mi} ${mi < 5 ? 'MÍLE' : 'MIL'}, ${rel}`, rb: `PROVOZ VIDÍM, ${CS}`, must: [['vidím', 'negativ'], 'okabc'], why: 'Odpověz, jestli provoz vidíš: „PROVOZ VIDÍM“ / „NEGATIV KONTAKT“ (VFR Příručka).', q: 'Kde je provoz?', ok: hod(oc), bad: [hod((oc + 5) % 12 || 12), hod((oc + 3) % 12 || 12)] }
+      : { atc: `${CS}, TRAFFIC ${oc} O’CLOCK, ${mi} MILES, ${t}, ${rel}`, rb: `TRAFFIC IN SIGHT, ${CS}`, must: [['in sight', 'negative contact'], 'okabc'], why: 'Say TRAFFIC IN SIGHT or NEGATIVE CONTACT.', q: 'Kde je provoz?', ok: hod(oc), bad: [hod((oc + 5) % 12 || 12), hod((oc + 3) % 12 || 12)] };
   },
 };
 
@@ -170,7 +171,7 @@ export async function render(view) {
   const seg = (opts, get, set) => h('div', { class: 'seg' }, opts.map(([v, t]) => h('button', { class: get() === v ? 'on' : '', onclick: (e) => { set(v); [...e.currentTarget.parentElement.children].forEach((b) => b.classList.toggle('on', b === e.currentTarget)); next(); } }, t)));
 
   view.append(
-    h('p', { class: 'muted' }, 'Nekonečný trénink řízeného letiště: Karlovy Vary VĚŽ / TOWER (CTR třídy D). Pokyny se generují náhodně z ověřených tratí a bodů LKKV a z frazeologie VFR Příručky; čísla (QNH, kódy, vítr) jsou vymyšlená.'),
+    h('p', { class: 'muted' }, 'Nekonečný trénink řízeného letiště: Vary VĚŽ / TOWER na LKKV (CTR třídy D). Pokyny se generují náhodně z ověřených tratí a bodů LKKV a z frazeologie VFR Příručky; čísla (QNH, kódy, vítr) jsou vymyšlená.'),
     h('div', { class: 'row', style: { flexWrap: 'wrap', gap: '.5rem' } },
       seg([['cs', 'Česky'], ['en', 'English'], ['mix', 'Mix']], () => L, (v) => { L = v; }),
       seg([['rb', 'Zpětné čtení'], ['listen', 'Jen poslech']], () => mode, (v) => { mode = v; }),

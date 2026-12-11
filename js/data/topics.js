@@ -71,7 +71,7 @@ export const TOPICS = [
   ], src: [AWH, WMO, PHAK] },
   { id: 'th-komunikace', icon: '📡', title: 'Tahák: Komunikace', desc: 'Readback, tíseň, ztráta spojení, čitelnost', blocks: [
     { h: 'Zpětné čtení – vždy', list: ['Dráha, QNH, kód odpovídače, kurzy, výšky/hladiny, povolení (vstup, vzlet, přistání, přelet dráhy), frekvence. Volací znak na konec.'] },
-    { h: 'Slova', list: ['**ROGER** přijal jsem · **WILCO** rozumím a vyhovím · **STANDBY** počkejte · **SAY AGAIN / OPAKUJTE** · **UNABLE / NEMOHU**.', 'Čitelnost 1 nečitelné … 5 dokonale.'] },
+    { h: 'Slova', list: ['**ROGER** přijal jsem · **WILCO** rozumím a vyhovím · **STANDBY** počkejte · **SAY AGAIN / OPAKUJTE** · **UNABLE / NEJSEM SCHOPEN**.', 'Čitelnost 1 nečitelné … 5 dokonale.'] },
     { h: 'Nouze', list: ['**MAYDAY ×3** tíseň, **PAN PAN ×3** naléhavost.', 'Obsah: volaná stanice, volací znak, povaha nouze, úmysl, poloha, výška, kurz.', 'Nouzový kmitočet **121,500**.', 'Ztráta spojení: **7600**, pokračovat VMC, přistát na nejbližším vhodném letišti, vysílat naslepo, sledovat světelné signály.'] },
     { h: 'RADIO vs. VĚŽ', p: 'Stanice RADIO (např. Líně RADIO) nedává povolení – jen informace. Věž (VARY VĚŽ) povoluje vstup do CTR, na dráhu, vzlet a přistání.' },
   ], src: [RTF, SERA, VFRM] },
