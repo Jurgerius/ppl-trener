@@ -101,3 +101,14 @@ test('great circle and nav leg', async () => {
   const l = fm.navLeg(0, 30, 100, 0, 10, 5, 18);
   assert.ok(Math.abs(l.gs - 90) < 1e-9 && Math.abs(l.min - 20) < 1e-9 && Math.abs(l.fuel - 6) < 1e-9 && l.mh === 355);
 });
+
+test('carburettor icing risk and rate-one bank', async () => {
+  const { relHumidity, carbIceRisk, rateOneBank, turn } = await import('../js/lib/flightmath.js');
+  assert.equal(Math.round(relHumidity(20, 20)), 100);
+  assert.equal(carbIceRisk(15, relHumidity(15, 13)), 'high');
+  assert.equal(carbIceRisk(25, relHumidity(25, 20)), 'possible');
+  assert.equal(carbIceRisk(30, relHumidity(30, 5)), 'low');
+  const b = rateOneBank(100);
+  assert.ok(b > 14 && b < 17);
+  assert.ok(Math.abs(turn(b, 100).rateDps - 3) < 1e-9);
+});

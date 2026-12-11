@@ -354,6 +354,53 @@ export const LESSONS = [
     ] },
 
   // ───────────────────────── TRAŤ ─────────────────────────
+  { id: 'namraza-karburatoru', group: 'trat', icon: '🧊', title: 'Námraza karburátoru: poznat, použít ohřev, nepanikařit', mins: 7, src: [SRC_B23, SRC_PS28, PHAK],
+    blocks: [
+      { p: 'Rotax 912 v B23 i PS-28 má karburátory. V karburátoru se vzduch rozpínáním a odpařováním paliva prudce ochladí, takže **led se může tvořit i v létě a za jasného nebe**. FAA PHAK: nejpravděpodobnější je **pod 21 °C a při vlhkosti nad 80 %**, ale může nastat **i při 38 °C a 50 %**.' },
+      { widget: 'carb-ice' },
+      { h: 'Jak ji poznáš', list: [
+        '**B23 (stavitelná vrtule)**: otáčky drží regulátor vrtule, takže první příznak je **pokles plnicího tlaku** (FAA PHAK) a výkonu. AFM B23 3.2.3: pokles výkonu a **růst teplot motoru**.',
+        '**PS-28 (pevná vrtule)**: první příznak je **pokles otáček** bez pohnutí plynem, později nepravidelný chod.',
+        'Letadlo pomalu ztrácí rychlost nebo výšku a ty pořád „přidáváš“, aniž bys věděl proč.'] },
+      { h: 'Postup B23 (AFM 3.2.3)', list: ['**Ohřev karburátoru – ZAPNOUT (vytáhnout)**.', 'Pokud to jde, **opustit oblast** námrazy.', 'Po **1–2 minutách** zkontrolovat výkon, postupně až na cestovní.', 'Když se výkon neobnoví: **přistát, jakmile je to prakticky možné**, případně nouzové přistání (AFM 3.6).'] },
+      { h: 'Postup PS-28 (POH 3.18)', list: ['Opustit oblast: otočit se, nebo změnit výšku do teplejšího vzduchu.', '**CARBURETOR AIR – PULL HOT**.', 'Topení kabiny ON, zvýšit otáčky.', 'Když se výkon neobnoví: nejbližší letiště, preventivní nebo nouzové přistání.'] },
+      { h: 'Co se stane po zapnutí ohřevu', p: 'Teplý vzduch je řidší, takže **výkon nejdřív ještě trochu klesne** (otáčky / plnicí tlak). Pokud led byl, motor může chvíli **běžet nepravidelně**, jak taje voda – **nevypínej ohřev**. Pak se výkon zvedne nad původní hodnotu (FAA PHAK). Kdyby ohřev nic nezměnil a vypnul jsi ho po pár sekundách, led se dál tvoří.' },
+      { h: 'Kdy ohřev preventivně', list: ['**Dlouhé klesání se sníženým výkonem** – oba manuály to doporučují (B23 AFM: v podmínkách možné námrazy; PS-28 POH: při delším klesání).', '**Před přistáním** v B23 podle checklistu při OAT < 10 °C nebo podle potřeby (AFM 4.4.12) – v teplém vzduchu ne.', 'Ve **viditelné vlhkosti** (mlha, déšť, pod oblaky) pravidelná kontrola (AFM B23).', 'Na **vzlet** ohřev **vypnutý** – plný výkon (AFM).'] },
+      { tip: 'Na motorové zkoušce si zapamatuj pokles při zapnutí ohřevu (B23 min. 150 ot., PS-28 max. 100 ot.). Za letu pak víš, jak „normální“ reakce vypadá.' },
+      { err: ['Ohřev zapnout jen na pár sekund a při prvním zhoršení chodu ho vypnout.', 'Ohřev zapnutý na vzletu (ztráta výkonu).', 'Ohřev v horku „pro jistotu“ celou dobu – AFM B23: zbytečně tepelně zatěžuje motor.', 'Hledat poruchu všude jinde, jen ne v karburátoru.'] },
+    ],
+    quiz: [
+      { id: 'l-nk-1', q: 'B23 v cestovním letu: plnicí tlak pomalu klesá, otáčky stejné, plyn jsi neměnil. Nejpravděpodobnější příčina?', opts: ['Námraza karburátoru – ohřev zapnout', 'Vadná vrtule', 'Prázdná nádrž', 'Chyba přístroje, nic nedělat'], a: 0, ex: 'Se stavitelnou vrtulí drží otáčky regulátor, námraza se projeví poklesem plnicího tlaku (FAA PHAK).', src: PHAK },
+      { id: 'l-nk-2', q: 'Zapneš ohřev a motor chvíli běží hůř. Co uděláš?', opts: ['Nechám ohřev zapnutý – taje led, po chvíli se výkon zvedne', 'Ohřev hned vypnu', 'Vypnu zapalování', 'Přidám plnou páku sytiče'], a: 0, ex: 'Nepravidelný chod je voda z tajícího ledu. Ohřev nechat (FAA PHAK, AFM B23 3.2.3: kontrola po 1–2 min).', src: PHAK },
+      { id: 'l-nk-3', q: 'OAT 25 °C, rosný bod 20 °C. Je námraza karburátoru možná?', opts: ['Ano – i při vyšších teplotách s vlhkostí nad 50 %', 'Ne, nad 20 °C nikdy', 'Jen pod nulou', 'Jen v oblacích'], a: 0, ex: 'Vlhkost ~74 %, teplota pod 38 °C → možná (FAA PHAK).', src: PHAK },
+      { id: 'l-nk-4', q: 'PS-28: jaký je typický první příznak námrazy karburátoru?', opts: ['Pokles otáček', 'Pokles plnicího tlaku při stálých otáčkách', 'Růst otáček', 'Rozsvícení ALT'], a: 0, ex: 'Pevná vrtule: otáčky klesají (FAA PHAK).', src: PHAK },
+    ] },
+
+  { id: 'vlet-do-imc', group: 'trat', icon: '☁', title: 'Zhoršené počasí a nechtěný vlet do mraku: obrat o 180°', mins: 8, src: [AFH, PHAK, SRC_B23],
+    blocks: [
+      { p: 'Pokračování VFR letu do zhoršeného počasí patří mezi **nejsmrtelnější** nehody všeobecného letectví (FAA PHAK, AFH). Pilot bez přístrojové praxe ztratí prostorovou orientaci během desítek sekund. Nejlepší postup je **nevletět**: otočit se včas, dokud vidíš zem a horizont.' },
+      { h: 'Než to přijde: hranice předem', list: ['Na zemi si stanov **bod obratu**: „Když základna klesne pod X ft nad terénem nebo dohlednost pod Y km, otáčím.“', 'Sleduj **trend**, ne jen stav: tmavne, mrholí, kopce se ztrácejí → otáčej teď.', 'Plán B: kam se vrátím, kde přistanu preventivně.', 'Řekni to nahlas: „Otáčím, počasí.“ Je to rozhodnutí velitele, ne prohra.'] },
+      { link: ['#/minima', '🚦 Nastav si osobní minima'] },
+      { h: 'Když už jsi v mraku (FAA AFH, kap. o nouzových postupech)', list: [
+        '**1. Věř přístrojům**, ne pocitu. Pocit zatáčky lže (vestibulární iluze).',
+        '**2. Křídla vodorovně** podle umělého horizontu. Ruce lehce na kniplu.',
+        '**3. Drž výšku a výkon** – žádné prudké změny. Rychlost v cestovním rozsahu.',
+        '**4. Standardní zatáčka o 180°**: náklon jen do standardní rychlosti (asi 15° při 100 kt), plynule, se šlapáním koordinovaně. Trvá **1 minutu**.',
+        '**5. Vyrovnat** na opačném kurzu a letět ven z mraku. Pak klesat jen tam, kde víš, že je terén nízko.',
+        '**6. Mluv**: PRAHA INFORMATION nebo 121,5 – pomoc s kurzem a terénem. Squawk 7700 v nouzi.'] },
+      { widget: 'rate-one' },
+      { h: 'Spirála smrti – jak ji poznáš a vybereš', p: 'Křídlo pomalu klesne, nos jde dolů, **rychlost a otáčky rostou**, výškoměr klesá a přitažení jen utahuje zatáčku. Výběr (FAA AFH): **ubrat výkon, srovnat křídla podle horizontu, pak teprve plynule vybrat** do vodorovného letu. Nikdy nepřitahovat v náklonu.' },
+      { h: 'B23: pomůcky v kabině', list: ['Garmin s umělým horizontem a záložní EFIS – v případě rozporu platí podle AFM 3.8.9 EFIS.', 'Autopilot (pokud ho máš a umíš) může držet křídla a výšku – **domluv si s instruktorem**, kdy a jak ho použít, a natrénuj to za VMC.', 'AFM B23: letadlo je schválené **jen pro VMC**; let do známé námrazy je zakázán.'] },
+      { tip: 'Natrénuj si s instruktorem „180° pod kapucí“ – je to součást přezkoušení (oddíl 3: obrat o 180° podle přístrojů). Jedna hodina s instruktorem na tohle je nejlepší pojistka, jakou si koupíš.' },
+      { err: ['„Ještě kousek, za kopcem bude líp.“', 'Klesat pod základnu nad kopcovitým terénem.', 'Strmá zatáčka v mraku → spirála.', 'Dívat se ven a uvnitř střídavě v mraku – vede k dezorientaci.', 'Nic neříct FIC, protože „je to trapné“.'] },
+    ],
+    quiz: [
+      { id: 'l-imc-1', q: 'Vletěl jsi do mraku. Co je první?', opts: ['Křídla vodorovně podle umělého horizontu, držet výšku', 'Ostrá zatáčka zpět', 'Klesat, dokud neuvidím zem', 'Stoupat plným výkonem'], a: 0, ex: 'FAA AFH: řízení podle přístrojů, nejdřív vodorovný let, pak plynulá standardní zatáčka.', src: AFH },
+      { id: 'l-imc-2', q: 'Jak dlouho trvá obrat o 180° standardní zatáčkou?', opts: ['1 minutu', '30 sekund', '2 minuty', '3 minuty'], a: 0, ex: 'Standardní zatáčka = 3 °/s → 180° za 60 s.' },
+      { id: 'l-imc-3', q: 'Rychlost roste, výška klesá, letadlo je v náklonu. Jak vybereš?', opts: ['Ubrat výkon, srovnat křídla, pak plynule vybrat', 'Přitáhnout', 'Přidat výkon a přitáhnout', 'Vysunout klapky'], a: 0, ex: 'Spirála: přitažení v náklonu jen utahuje zatáčku (FAA AFH).', src: AFH },
+      { id: 'l-imc-4', q: 'Jaký náklon dává standardní zatáčku při 100 kt?', opts: ['Asi 15°', '45°', '5°', '30°'], a: 0, ex: 'tan φ = v·ω/g → ~15° (pravidlo TAS/10 + 7 ≈ 17°).' },
+    ] },
+
   { id: 'navigace', group: 'trat', icon: '🧭', title: 'Navigace v praxi: vítr, čas, 1:60', mins: 9, src: [PHAK],
     blocks: [
       { p: 'Na trati po pauze nejvíc pomáhá jednoduchost: kurz, čas, výrazné body a pravidlo 1 : 60. GPS je výborná pomůcka, ale **mapa a hodinky** musí fungovat i bez ní.' },

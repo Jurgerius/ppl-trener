@@ -1,6 +1,6 @@
 // Interactive widgets embedded in the "Za kniplem" lessons. widget(id) returns a DOM element.
 import { h, svg, md, shuffle } from '../lib/dom.js';
-import { windComponents, windTriangle, oneInSixty, densityAltitude, turn, taxiControls, papi, glideReach, magCheck, norm360, gcDistNm, gcBearing, dms, navLeg } from '../lib/flightmath.js';
+import { windComponents, windTriangle, oneInSixty, densityAltitude, turn, taxiControls, papi, glideReach, magCheck, norm360, gcDistNm, gcBearing, dms, navLeg, relHumidity, carbIceRisk, rateOneBank } from '../lib/flightmath.js';
 
 const r0 = (x) => Math.round(x);
 const r1 = (x) => Math.round(x * 10) / 10;
@@ -477,6 +477,43 @@ function navlog() {
     h('div', { class: 'callout warn', style: { marginTop: '.5rem' } }, 'Cvičení: úseky jsou přímé čáry mezi body z VFR Příručky (souřadnice LKLN, LKKV, ECHO, BRAVO). Skutečnou trať ověř na mapě ICAO (prostory, terén, výšky). Deklinaci vezmi z aktuální mapy. Spotřebu z AFM 5.3.2 / provozních údajů letadla – 18 l/h je jen výchozí číslo.'));
 }
 
-const W = { 'taxi-wind': taxiWind, magcheck: magWidget, 'circuit-map': circuitMap, xwind, energy, 'sight-picture': sightPicture, flare, 'pitch-power': pitchPower, bank, glide, 'wind-triangle': windTri, 'one-in-sixty': oneSixty, 'density-alt': densityAlt, navlog };
+
+// ── Carburettor icing risk ──────────────────────────────────
+function carbIce() {
+  let t = 12, td = 9;
+  const out = h('div', { class: 'w-out' });
+  const upd = () => {
+    if (td > t) td = t;
+    const rh = relHumidity(t, td);
+    const risk = carbIceRisk(t, rh);
+    out.className = 'w-out ' + (risk === 'high' ? 'bad' : risk === 'possible' ? 'warn' : 'ok');
+    out.innerHTML = md(`Relativní vlhkost **${Math.round(rh)} %** (rozdíl T − Td = ${t - td} °C).\n` +
+      (risk === 'high' ? '**Vysoké riziko** námrazy karburátoru (pod 21 °C a vlhkost nad 80 %). Na klesání a se sníženým výkonem ohřev karburátoru, za letu ho pravidelně kontroluj.'
+        : risk === 'possible' ? '**Námraza je možná** – v karburátoru se vzduch ochladí i o desítky stupňů. Sleduj otáčky / plnicí tlak a teploty, na delším klesání ohřev.'
+          : 'Nízké riziko, ale nula to není. Příznaky hlídej vždy.'));
+  };
+  const s1 = slider('Teplota (T)', -10, 38, 1, t, (v) => { t = v; upd(); }, (v) => v + ' °C');
+  const s2 = slider('Rosný bod (Td)', -15, 30, 1, td, (v) => { td = v; upd(); }, (v) => v + ' °C');
+  upd();
+  return box('Riziko námrazy karburátoru z METARu', s1.el, s2.el, out,
+    h('div', { class: 'src' }, 'FAA PHAK kap. 7: nejpravděpodobnější pod 21 °C a nad 80 % vlhkosti, možná i při 38 °C a 50 %. Vlhkost z Magnusova vzorce. Tip: v METARu je T/Td, např. 12/09.'));
+}
+
+// ── Rate-one turn (inadvertent IMC 180°) ─────────────────────
+function rateOne() {
+  let tas = 100;
+  const out = h('div', { class: 'w-out ok' });
+  const upd = () => {
+    const b = rateOneBank(tas);
+    const r = turn(b, tas).radiusM;
+    out.innerHTML = md(`Standardní zatáčka (3 °/s) při ${tas} kt: náklon **${Math.round(b)}°** (pravidlo TAS/10 + 7 = ${Math.round(tas / 10 + 7)}°), poloměr **${(r / 1000).toFixed(1)} km**.\n` +
+      `Obrat o 180° trvá **1 minutu**. Na umělém horizontu drž náklon ~${Math.round(b)}° a výšku – nic víc.`);
+  };
+  const s = slider('Pravá vzdušná rychlost', 60, 130, 5, tas, (v) => { tas = v; upd(); }, (v) => v + ' kt');
+  upd();
+  return box('Standardní zatáčka o 180°', s.el, out, h('div', { class: 'src' }, 'Fyzika zatáčky: tan φ = v·ω / g. FAA AFH: v IMC mírná zatáčka standardní rychlostí, ne strmá.'));
+}
+
+const W = { 'taxi-wind': taxiWind, magcheck: magWidget, 'circuit-map': circuitMap, xwind, energy, 'sight-picture': sightPicture, flare, 'pitch-power': pitchPower, bank, glide, 'wind-triangle': windTri, 'one-in-sixty': oneSixty, 'density-alt': densityAlt, navlog, 'carb-ice': carbIce, 'rate-one': rateOne };
 export const WIDGET_IDS = Object.keys(W);
 export function widget(id) { return W[id] ? W[id]() : h('div', { class: 'callout warn' }, 'Neznámý widget ' + id); }

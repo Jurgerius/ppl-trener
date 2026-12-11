@@ -93,3 +93,22 @@ export function navLeg(tc, distNm, tas, wDir, wKt, varE, lph) {
   const min = (distNm / w.gs) * 60;
   return { wca: w.wca, th: w.th, mh: norm360(w.th - varE), gs: w.gs, min, fuel: (min / 60) * lph };
 }
+
+// Relative humidity (%) from temperature and dew point (°C), Magnus formula.
+export function relHumidity(t, td) {
+  const e = (x) => Math.exp((17.625 * x) / (243.04 + x));
+  return Math.min(100, (100 * e(td)) / e(t));
+}
+
+// Carburettor icing risk after FAA PHAK ch. 7: most likely below 21 °C (70 °F) with RH above 80 %;
+// possible up to 38 °C (100 °F) with RH as low as 50 %. Returns 'high' | 'possible' | 'low'.
+export function carbIceRisk(t, rh) {
+  if (t < 21 && rh > 80) return 'high';
+  if (t <= 38 && rh >= 50) return 'possible';
+  return 'low';
+}
+
+// Bank angle (deg) for a rate-one turn (3 °/s) at the given TAS (kt).
+export function rateOneBank(tasKt) {
+  return Math.atan((tasKt * 0.514444 * 3 * RAD) / 9.81) / RAD;
+}
